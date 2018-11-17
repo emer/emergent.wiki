@@ -1,4 +1,6 @@
-History of emergent software
+# History
+
+This page provides a brief history of **emergent**
 
 # 11/2018: Emergent transitions to Go
 
@@ -8,7 +10,7 @@ The new version is much more open and general-purpose, allowing interoperation o
 
 * [Emergent Wiki](https://grey.colorado.edu/emergent/index.php/Main_Page)
 
-This version of *emergent* is written in C++, using building on the PDP++ foundation from 1995, with a completely revamped GUI developed by Brad Aisa using the Qt GUI toolkit, and the Coin3D version of the SGI's original OpenInventor 3D toolkit.
+This version of *emergent* is written in C++, building on the PDP++ foundation from 1995, with a completely revamped GUI developed by Brad Aisa using the Qt GUI toolkit, and the Coin3D version of the SGI's original OpenInventor 3D toolkit.
 
 Although we put a ton of effort into this project, we have become increasingly dissatisfied with both C++ and Qt, and the Coin3D 3D scenegraph is ancient, inefficient, unsupported, and likely to be obsolete and unusable on modern hardware at any point (it only supports the oldest legacy OpenGL 1.1 standard).  Also, there are many great advances in neural network software and hardware these days (e.g., PyTorch, GPU's), that emergent was unable to take advantage of.  Thus, we have decided to completely reboot the entire enterprise from the ground up, with a much more open, general-purpose design and approach.
 
