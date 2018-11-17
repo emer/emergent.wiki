@@ -31,3 +31,10 @@ Here are some opinions about the state of C++ that motivated the move to Go:
 PDP++ was developed by Randall O'Reilly, Chad Dawson, and Jay McClelland, at CMU, and then continued to be developed by O'Reilly at CU Boulder.  It was written in C++ and used the InterViews GUI toolkit, which was 2D, and only ran under X11.
 
 It featured the TypeAccess reflection system and CSS (C-super-script) scripting language, which have been there from the very start.
+
+# 1988 - 1993 or so: X3DNet
+
+Randall O'Reilly wrote a simulator in C++ and X11 in college and early grad school, which featured the original use of the 3D-looking network layer layout.  
+
+![X3DNet Network](https://github.com/emer/emergent/wiki/History/X3DNet.png?raw=true "Screenshot of X3DNet Network")
+
