@@ -36,7 +36,5 @@ It featured the TypeAccess reflection system and CSS (C-super-script) scripting 
 
 Randall O'Reilly wrote a simulator in C++ and X11 in college and early grad school, which featured the original use of the 3D-looking network layer layout.  
 
-![X3DNet Network](https://grey.colorado.edu/emergent/index.php/File:actwin.png?raw=true "Screenshot of X3DNet Network")
-
-![X3DNet Network](https://github.com/emer/emergent/wiki/History/X3DNet.png?raw=true "Screenshot of X3DNet Network")
+![X3DNet Network](x3dnet.png?raw=true "Screenshot of X3DNet Network")
 
