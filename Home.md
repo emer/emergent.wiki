@@ -1,4 +1,4 @@
-= Welcome to the emergent wiki! =
+# Welcome to the emergent wiki!
 
 User info:
 * [[Install]] -- how to install and first run the software
