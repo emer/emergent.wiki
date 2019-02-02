@@ -12,7 +12,7 @@ Beyond those, we have the following more specific cases:
 ## Accessors
 
 Generally provide 2 methods for accessing elements in cases that might fail (e.g., by name):
-* `ThingByName` *thing
-* `ThingByNameCheck` (*thing, error)
+* `ThingByName(name string)` *thing
+* `ThingByNameCheck(name string)` (*thing, error)
 
 We should adopt this convention for GoKi too...
