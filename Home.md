@@ -5,7 +5,9 @@ User info:
 
 Developer info:
 * [[Design]] -- overall design notes
+* [[Naming]] -- naming conventions
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
 * [[History]] -- Historical info about previous versions of emergent.
+
