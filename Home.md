@@ -1,10 +1,11 @@
-Welcome to the emergent wiki!
+# Welcome to the emergent wiki!
 
 User info:
-* [[Install|Install]] -- how to install and first run the software
+* [[Install]] -- how to install and first run the software
 
 Developer info:
-* [[Design|Design]] -- overall design notes
+* [[Design]] -- overall design notes
 
 Misc:
-* [[History|History]] -- Historical info about previous versions of emergent
+* [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
+* [[History]] -- Historical info about previous versions of emergent.
