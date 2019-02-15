@@ -36,7 +36,3 @@ In file included from ../../../../../golang.org/x/mobile/gl/work.go:28:
 ```
 > xcode-select --install
 ```
-
-
-
-* 
