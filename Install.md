@@ -26,4 +26,17 @@ GOBIN=/path/to/writable/bin go get -u github.com/emer/emergent/...   # ignore wa
 
 * You may get a bunch of warnings about "text-based stub file... libraries out of sync" -- these appear to be harmless and can safely be ignored.  This appears to be a particular problem with recent xcode versions and no obvious remedy is currently available.
 
+* OpenGL on Mojave(?): if you get the following kind of error, install xcode.  The following command SHOULD work, but if it does not, then install xcode from the app store (free, but a long download):
+```
+In file included from ../../../../../golang.org/x/mobile/gl/work.go:28:
+./work.h:22:10: fatal error: 'OpenGL/gl3.h' file not found
+#include <OpenGL/gl3.h>
+```
 
+```
+> xcode-select --install
+```
+
+
+
+* 
