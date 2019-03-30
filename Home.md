@@ -6,6 +6,7 @@ User info:
 Developer info:
 * [[Design]] -- overall design notes
 * [[Naming]] -- naming conventions
+* [[VirtEnv]] -- notes on virtual environment plans
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
