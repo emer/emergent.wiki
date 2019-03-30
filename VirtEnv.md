@@ -1,6 +1,6 @@
-= VirtEnv =
+# VirtEnv
 
-== Physics Engine ==
+## Physics Engine
 
 In C++ emergent we used ODE, but often encountered instability and likely there are better options.  Then the question is how to interface with Go..
 
