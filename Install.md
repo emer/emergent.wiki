@@ -1,13 +1,10 @@
-# Standard Go Install
+# First, install GoGi
+
+Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.
+
+# Then install emergent
 
 The simplest way to install is via standard Go install procedures (at some point we may have binary packages, and are looking into the vendoring vgo stuff) -- something like this:
-
-* Install Go itself:  https://golang.org/doc/install
-
-* One step direct install to a bin directory of your choice:
-```bash
-GOBIN=/path/to/writable/bin go get -u github.com/emer/emergent/...   # ignore warnings and just see if it builds
-```
 
 * If that doesn't work, here's some individual steps.  First get the source:
 ```bash
