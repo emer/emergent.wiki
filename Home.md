@@ -2,6 +2,7 @@
 
 User info:
 * [[Install]] -- how to install and first run the software
+* Email List: https://grey.colorado.edu/cgi-bin/mailman/listinfo/emergent-users 
 
 Developer info:
 * [[Design]] -- overall design notes
