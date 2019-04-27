@@ -33,3 +33,14 @@ Typically in Go you want to install at the level of a specific final executable 
 ```
 
 To make your own simulations, copy the `ra25.go` code to your own repository, and modify accordingly, then you can just do go build to make it.  Also, you can look at the revision history of this file after you've copied, to see any updates we've made (bug fixes, new features).
+
+# `go build` options
+
+You can run `go build` either specifying a particular .go file, or without (i.e., just `go build` as in above instructions).
+
+* If you have multiple .go files in same dir that all contribute to one executable, then you have to run `go build`, and the resulting executable will be named *after the directory*.
+
+* If you have multiple .go files and each should be built as a separate executable, then you have to run `go build file.go` and the executable will be named after the file.
+
+* If you only have one .go file, you can decide what you prefer.
+
