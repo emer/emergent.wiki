@@ -29,3 +29,6 @@ We generally provide 2 methods for accessing elements in cases that might fail (
 
 The first one should be used if you *know* the thing should exist -- in which case you can convert the return value (which is often an abstract interface type) directly into the type you know it should be.  That is much more efficient.  The second one should be used if it is acceptable for the thing not to exist -- you can then print out or popup a dialog for the error value.
 
+# Leabra-specific naming issues
+
+See the [Leabra README](https://github.com/emer/leabra/blob/master/README.md) for specific naming conventions for that algorithm.
