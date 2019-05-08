@@ -7,7 +7,7 @@ First, we follow all the general Go conventions:
 And here are some additions for the GoKi framework:
 * https://github.com/goki/ki/wiki/Naming
 
-The two most important from the GoKi page are:
+The three most important from the GoKi page are:
 
 ## Formal names vs. Nicknames
 
@@ -28,6 +28,13 @@ We generally provide 2 methods for accessing elements in cases that might fail (
 * `ThingByNameTry(name string)` (*thing, error)
 
 The first one should be used if you *know* the thing should exist -- in which case you can convert the return value (which is often an abstract interface type) directly into the type you know it should be.  That is much more efficient.  The second one should be used if it is acceptable for the thing not to exist -- you can then print out or popup a dialog for the error value.
+
+## Changes from C++ emergent
+
+This is the principle from the Ki naming page:
+* avoid adding generic terms like `Item`, `Data`, `State`, `Run`, `Compute`, etc to names -- you'll find that they are usually superfluous -- almost everything a computer does involves these things, so just focus on what uniquely applies to the particular case you're trying to name.
+
+In C++ emergent, we used "Data" and "Compute" extensively, and have now removed all uses thereof, to the great benefit of making the code much more succinct and clear.  The first version of the ra25.go example project still violated this principle, but has now been fixed..
 
 # Leabra-specific naming issues
 
