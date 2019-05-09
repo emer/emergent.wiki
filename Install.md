@@ -18,9 +18,9 @@ Typically in Go you want to install at the level of a specific final executable 
 > go get github.com/emer/leabra    # ignore any warnings about no go files, etc.
 ```
 
-* Go to the `examples/leabra25ra` directory and make sure all dependencies are installed (and updated)
+* Go to the `examples/ra25` directory and make sure all dependencies are installed (and updated)
 ```bash
-> cd ~/go/src/github.com/emer/leabra/examples/leabra25ra    # use `$GOPATH` instead of `~/go` if you have that set
+> cd ~/go/src/github.com/emer/leabra/examples/ra25    # use `$GOPATH` instead of `~/go` if you have that set
 > go get [-u] ./...    # the -u (update existing) may be needed but will take a lot longer -- try without first..
 ```
 
@@ -29,7 +29,7 @@ Typically in Go you want to install at the level of a specific final executable 
 * Finally, build and run the executable:
 ```bash
 > go build     # any errors here are likely fatal.. file an issue (again, install gogi first!)
-> ./leabra25ra  # this will run the program
+> ./ra25  # this will run the program
 ```
 
 To make your own simulations, copy the `ra25.go` code to your own repository, and modify accordingly, then you can just do go build to make it.  Also, you can look at the revision history of this file after you've copied, to see any updates we've made (bug fixes, new features).
