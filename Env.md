@@ -46,13 +46,13 @@ There are also various "meta data" methods that describe the kinds of State and 
 
 In general, the Env *always* represents the *current* state of the environment.  Thus, whenever you happen to query it via State or Counter calls, it should tell you what the current state of things is, as of the last Step function.
 
-To accommodate fully dynamic, unpredictable environments, the Env thus cannot tell you in general when something important like a Counter state has changed *until after it actually changes*.  This means that when you call the Step function, and query the Counter and find that it has changed, the current state of the env has already moved on.  Thus, per the basic operation described above, you must *first* check for changed counters after calling Step, and process any relevant changes in counter states, before moving on to process the current env state, which again is now the start of something new.
+To accommodate fully dynamic, unpredictable environments, the Env thus cannot tell you in advance when something important like a Counter state will change *until after it actually changes*.  This means that when you call the Step function, and query the Counter and find that it has changed, the current state of the env has already moved on.  Thus, per the basic operation described above, you must *first* check for changed counters after calling Step, and process any relevant changes in counter states, before moving on to process the current env state, which again is now the start of something new.
 
 For this reason, the `Counter` function returns the previous counter value, along with the current, and a bool to tell you if this counter changed:  theoretically, the state could have changed but the counter values are the same, e.g., if a counter has a Max of 1 and is thus always 0.  The `Ctr` struct maintains all this for you automatically and makes it very easy to support this interface.
 
 # TimeScales
 
-To facilitate consistency and interoperability, we have defined a set of standard time scale terms that envs are encouraged to use (this list can be extended in specific end-user packages, but others won't know about those extensions.. please email if you have something that should be here!).
+To facilitate consistency and interoperability, we have defined a set of standard time scale terms that envs are encouraged to use (this list can be extended in specific end-user packages, but others won't know about those extensions.. please file an issue if you have something that should be here!).
 
 These time scales are specifically NOT designed to address biological or other kinds of time-scales of relevance to models, and are instead *only* intended to capture environmental time scales of interest.  The list is generally in short-to-long timescale order, but the last two (Scene and Episode) are alternative, more naturalistic terms that could be at shorter scales just beyond Event.
 
@@ -96,7 +96,7 @@ The `env.FixedTable` implementation supports this paradigm (with appropriately c
 ## Reinforcement learning
 
 * State Elements:
-    + "State" = main environment state.  "_State" can be used 
+    + "State" = main environment state.  "_State" suffix can be used for additional state elements.
     + "Reward" = reward value -- first cell of which should be overall primary scalar reward, but if higher-dimensional, other dimensions can encode different more specific "US outcome" states, or other Element names could be used (non-standardized but "Food", "Water", "Health", "Points", "Money", etc are obvious choices).
 
 * Action Elements:
