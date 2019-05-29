@@ -15,3 +15,9 @@ In C++ emergent we used ODE, but often encountered instability and likely there 
 
 * PhysX -- NVIDIA owned -- https://github.com/NVIDIAGameWorks/PhysX
     + widely used, has GPU support
+    
+* [MuJoCo](http://www.mujoco.org/index.html) used in [OpenAI Gym](https://gym.openai.com/docs/) 
+    + commercial, has trial and personal license, not open source...
+    + uses joint-based coordinates and a soft convex model so everything is smooth and differentiable, allowing for a Newton solver to converge very quickly, but produces "slip" artifiacts.  Netwon method is very computationally intensive but converges in 5 iterations where others may take 1000's..
+    + specifically targeted at robotics where joints are the it.
+

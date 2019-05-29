@@ -8,6 +8,7 @@ Coding Simulations:
 * [[Design]] -- overall design notes.
 * [[Naming]] -- naming conventions.
 * [[Params]] -- the emer system for managing parameters.
+* [[Env]] -- an interface to encapsulate environments.
 * [[VirtEnv]] -- notes on virtual environment plans.
 
 Misc:
