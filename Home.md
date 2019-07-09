@@ -2,7 +2,7 @@
 
 Getting Started:
 * [[Install]] -- how to install and first run the software.
-* Email List: https://grey.colorado.edu/cgi-bin/mailman/listinfo/emergent-users 
+* Email List: https://groups.google.com/forum/#!forum/emergent-users 
 
 Coding Simulations:
 * [[Design]] -- overall design notes.
