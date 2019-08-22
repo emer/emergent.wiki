@@ -4,6 +4,9 @@ Getting Started:
 * [[Install]] -- how to install and first run the software.
 * Email List: https://groups.google.com/forum/#!forum/emergent-users 
 
+End-user Help:
+* [[NetView]] -- tips for using the network viewer
+
 Coding Simulations:
 * [[Design]] -- overall design notes.
 * [[Naming]] -- naming conventions.
