@@ -18,4 +18,4 @@ Coding Simulations:
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
 * [[History]] -- Historical info about previous versions of emergent.
-
+* [[Standards]] -- Notes on various neural network standards that we should consider interoperating with..
