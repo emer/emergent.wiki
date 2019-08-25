@@ -9,4 +9,5 @@ In general, the above are focused on spiking models and defining ODE-level model
 
 # Backprop neural networks
 
+These are standards for defining computational graphs among tensor-valued layers:
 * NNEF and ONNX: https://www.khronos.org/blog/nnef-and-onnx-similarities-and-differences
