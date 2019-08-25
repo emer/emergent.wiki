@@ -12,6 +12,7 @@ Coding Simulations:
 * [[Naming]] -- naming conventions.
 * [[Params]] -- the emer system for managing parameters.
 * [[Env]] -- an interface to encapsulate environments.
+* [[Weights]] -- saving and loading weight values: formats, etc
 * [[VirtEnv]] -- notes on virtual environment plans.
 
 Misc:
