@@ -14,6 +14,7 @@ Coding Simulations:
 * [[Env]] -- an interface to encapsulate environments.
 * [[Weights]] -- saving and loading weight values: formats, etc
 * [[VirtEnv]] -- notes on virtual environment plans.
+* [[DMem]] -- distributed memory computation (aka MPI)
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
