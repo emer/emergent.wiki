@@ -17,3 +17,6 @@ Also a few libraries for using infiniband directly:
 * https://github.com/Mellanox/rdmamap
 * https://github.com/jsgilmore/ib
 * https://github.com/Mellanox/libvma
+
+Some discussion:
+https://groups.google.com/forum/#!topic/golang-nuts/t7Vjpfu0sjQ
