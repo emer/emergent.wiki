@@ -13,6 +13,7 @@ Coding Simulations:
 * [[Params]] -- the emer system for managing parameters.
 * [[Env]] -- an interface to encapsulate environments.
 * [[Weights]] -- saving and loading weight values: formats, etc
+* [[Prjns]] -- all about projections -- types, how to access, etc
 * [[VirtEnv]] -- notes on virtual environment plans.
 * [[DMem]] -- distributed memory computation (aka MPI)
 
