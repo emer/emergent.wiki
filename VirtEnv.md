@@ -1,5 +1,7 @@
 # VirtEnv
 
+See [eve](https://github.com/emer/eve) Emergent Virtual Engine for work in progress.
+
 ## Physics Engine
 
 In C++ emergent we used ODE, but often encountered instability and likely there are better options.  Then the question is how to interface with Go..
