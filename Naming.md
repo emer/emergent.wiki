@@ -36,6 +36,16 @@ This is the principle from the Ki naming page:
 
 In C++ emergent, we used "Data" and "Compute" extensively, and have now removed all uses thereof, to the great benefit of making the code much more succinct and clear.  The first version of the ra25.go example project still violated this principle, but has now been fixed..
 
+## Standard receiver names
+
+For methods, the Go standard is to use a consistent, short abbreviation of the type for the receiver variable.  We typically use 2 letters to make it easier to search-and-replace vs. a single letter.
+
+To make code more portable for copy-paste programming, the following standard names are always used instead of renaming for each type:
+
+* `ly` for all Layer methods, even if it is a specific kind of layer (e.g., GPiThalLayer)
+* `pj` for all Prjns
+* `ev` for for all `env.Env` environments
+
 # Leabra-specific naming issues
 
 See the [Leabra README](https://github.com/emer/leabra/blob/master/README.md) for specific naming conventions for that algorithm.
