@@ -16,6 +16,7 @@ Coding Simulations:
 * [[Prjns]] -- all about projections -- types, how to access, etc
 * [[VirtEnv]] -- notes on virtual environment plans.
 * [[DMem]] -- distributed memory computation (aka MPI)
+* [[GUI]] -- misc gui tips for using [GoGi](https://github.com/goki/gi)
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
