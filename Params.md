@@ -12,11 +12,11 @@ A good strategy is to have a "Base" Set that has all the best parameters so far,
 
 Critically, all of this is entirely up to the particular model program(s) to determine and control -- the `params` package just provides the basic data structures for holding all of the parameters, and the IO / and Apply infrastructure.
 
-Within a `params.Set`, multiple different `params.Sheet`'s can be organized, with each CSS-style sheet achieving a relatively complete parameter styling of a given element of the overal model, e.g., "Network", "Sim", "Env".  Or Network could be further broken down into "Learn" vs. "Act" etc, or according to different brain areas ("Hippo", "PFC", "BG", etc).  Again, this is entirely at the discretion of the modeler and must be performed under explict program control, especially because order is so critical.
+Within a `params.Set`, multiple different `params.Sheet`'s can be organized, with each CSS-style sheet achieving a relatively complete parameter styling of a given element of the overall model, e.g., "Network", "Sim", "Env".  Or Network could be further broken down into "Learn" vs. "Act" etc, or according to different brain areas ("Hippo", "PFC", "BG", etc).  Again, this is entirely at the discretion of the modeler and must be performed under explicit program control, especially because order is so critical.
 
 Each `params.Sheet` consists of a collection of [params.Sel](https://godoc.org/github.com/emer/emergent/params#Sel) elements which actually finally contain the parameters.  The `Sel` field specifies a CSS-style selector determining over what scope the parameters should be applied:
 
-* `Type` = name of a type -- anything having this type name will get these params.
+* `Type` = name of a type -- anything having this type name will get these params.  This matches *either* the specific Go type of an object (e.g., `MatrixLayer`) or the more generic `styler.TypeName()` (e.g., `Layer`) type name.  Thus, fully generic parameters can be set with e.g., the `Layer` selector, and then more subtype-specific parameters can be set using the Go type.
 
 * `.Class` = anything with a given class label (each object can have multiple Class labels and thus receive multiple parameter settings, but again, order matters!)
 
