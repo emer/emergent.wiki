@@ -6,6 +6,25 @@ Currently the only implemented one is in the `leabra` repository.  Thus, you nee
 
 In general, `emergent` works by compiling programs into executables which you then run like any other executable.  This is very different from the C++ version of emergent which was a single monolithic program attempting to have all functionality built-in.  Instead, the new model is the more prevalent approach of writing more specific code to achieve more specific goals, which is more flexible and allows individuals to be more in control of their own destiny..
 
+# Go Modules
+
+Recent versions of Go have switched to using the modules system by default, and you probably want to turn that back off before building.  Here's some links to information about modules:
+
+* https://blog.golang.org/using-go-modules
+* https://github.com/golang/go/wiki/Modules
+
+Basically, they provide a nice way to *guarantee* (as much as is possible) that a given version of a software package will build and work, by specifying all the versions of all of the dependencies of that package that enable it to build and work properly.  However, the downside is that this only works for a "frozen" version tagged snapshot of the package, and *not necessarily for the current GitHub version*.  Also, it installs all of the dependencies in a secret hiding location, making it hard to see and use all that other source code.  We regularly update the `go.mod` modules information for all of the `emer` and `GoKi` packages that we develop, *but only when a new version is released*.  If using modules, you generally must use that tagged version and not the current HEAD version on GitHub (i.e., `git checkout <version>` e.g., `git checkout v1.0.0`)
+
+The non-module version of Go just installs all the code under the single master `~/go/src/github.com/...` (i.e., `GOPATH`) tree, and it is easy to find everything there.  However, that is always the current bleeding-edge version of the code, which generally works but sometimes may not.  The instructions etc here all assume that you've got the non-module install.
+
+To turn modules off, add this line to your `~/.bashrc` or `~/.bash_profile` or whatever is run when your shell starts:
+
+```bash
+export GO111MODULE=off
+```
+
+you can also make aliases to toggle this on and off if you want to switch between modes.
+
 # First, install GoGi
 
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, which won't be installed with the generic `go get` command.
