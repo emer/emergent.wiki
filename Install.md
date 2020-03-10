@@ -27,6 +27,8 @@ you can also make aliases to toggle this on and off if you want to switch betwee
 
 # First, install GoGi
 
+Note: Due to `gonum` dependencies, you must use Go version 1.13 or newer!
+
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, which won't be installed with the generic `go get` command.
 
 # Then install leabra
