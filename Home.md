@@ -14,9 +14,10 @@ Coding Simulations:
 * [[Env]] -- an interface to encapsulate environments.
 * [[Weights]] -- saving and loading weight values: formats, etc
 * [[Prjns]] -- all about projections -- types, how to access, etc
-* [[VirtEnv]] -- notes on virtual environment plans.
+* [[VirtEnv]] -- notes on virtual environment plans
 * [[DMem]] -- distributed memory computation (aka MPI)
 * [[GUI]] -- misc gui tips for using [GoGi](https://github.com/goki/gi)
+* [[Embed]] -- how to embed weights, etc in an executable
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
