@@ -6,6 +6,7 @@ Getting Started:
 
 End-user Help:
 * [[NetView]] -- tips for using the network viewer
+* [[Tutorials]] -- helpful guides
 
 Coding Simulations:
 * [[Design]] -- overall design notes.
