@@ -102,9 +102,6 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
     7.  Number of runs.
     
     8.  NZeroStop
-    
-    9.  ???
-
 4)  Design training and testing data.
 
 5)  Modify Training and Testing Data Tables to match the structure of
