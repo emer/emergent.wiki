@@ -142,7 +142,7 @@ IDE, also has this functionality\]
 Use comments at the beginning of the file to document what the program
 is doing.
 
-<span class="underline" </span>
+
 
 ## Parameters for Network, Layers, and Projections
 
