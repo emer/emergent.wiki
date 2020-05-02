@@ -748,9 +748,9 @@ func (ss *Sim) ApplyInputs(en env.Env) {
 // going to the same layers, but good practice and cheap anyway
 
 // the for loop goes through the list of layers[lays] and takes the
-relevant data for that layer from the training or testing tables and
-applies it to the network before the program starts to let activation
-spread through the network.
+// relevant data for that layer from the training or testing tables and
+// applies it to the network before the program starts to let activation
+// spread through the network.
 
     lays := []string{"Input", "Output"}
 
