@@ -151,12 +151,10 @@ and the Network***
 
 ### ParamSets
 
-// ParamSets is the default set of parameters -- Base is always applied,
-and others can be optionally
-
+// ParamSets is the default set of parameters -- Base is always applied, and others can be optionally
 // selected to apply on top of that
 
-// Although this is the first major part of the program, this is not
+Although this is the first major part of the program, this is not
 where I would typically start. I would first set up the simulation and
 configure the Network.
 
@@ -405,16 +403,14 @@ var ParamSets = params.Sets{
 		
 		{Sel: "Layer", Desc: "needs some special inhibition and learning params",
 			Params: params.Params{
-				"Layer.Learn.AvgL.Gain": "1.5", // this is critical! 2.5 def doesn't
-work
+				"Layer.Learn.AvgL.Gain": "1.5", // this is critical! 2.5 def doesn't work
 				"Layer.Inhib.Layer.Gi": "1.3",
 				"Layer.Inhib.ActAvg.Init": "0.5",
 				"Layer.Inhib.ActAvg.Fixed": "true",
 				"Layer.Act.Gbar.L": "0.1",
 						}},
 						
-	   	{Sel: ".Back", Desc: "top-down back-projections MUST have lower
-relative weight scale, otherwise network hallucinates",
+	   	{Sel: ".Back", Desc: "top-down back-projections MUST have lower relative weight scale, otherwise network hallucinates",
 			Params: params.Params{
 				"Prjn.WtScale.Rel": "0.3",
 		}},
@@ -574,8 +570,7 @@ between two layers
 ```Go
     type OneToOne struct {
 
-       NCons int `desc:"number of recv connections to make (0 for entire size
-of recv layer)"`
+       NCons int `desc:"number of recv connections to make (0 for entire size of recv layer)"`
 
        SendStart int `desc:"starting unit index for sending connections"`
 
@@ -668,9 +663,9 @@ func (ss *Sim) ConfigEnv() {
     ss.TrainEnv.Dsc = "training params and state"
     ss.TrainEnv.Table = etable.NewIdxView(ss.Pats)
 
-    //ss.TrainEnv.Sequential = true // Training is normally random, if you
-uncommented, this would have training go sequentially through the
-Training data, as in the srn.
+    // ss.TrainEnv.Sequential = true // Training is normally random, if you
+    // uncommented, this would have training go sequentially through the
+    // Training data, as in the srn.
 
     ss.TrainEnv.Validate()
     ss.TrainEnv.Run.Max = ss.MaxRuns // note: we are not setting epoch max -- do that manually
@@ -685,16 +680,14 @@ Training data, as in the srn.
     ss.TestEnv.Nm = "TestEnv"
     ss.TestEnv.Dsc = "testing params and state"
     ss.TestEnv.Table = etable.NewIdxView(ss.Pats)
-    ss.TestEnv.Sequential = true // insures testing goes sequentially
-through the Testing Data
+    ss.TestEnv.Sequential = true // insures testing goes sequentially through the Testing Data
     ss.TestEnv.Validate()
 
 // note: to create a train / test split of pats, do this:
 
 // all := etable.NewIdxView(ss.Pats)
 
-// splits, _ := split.Permuted(all, []float64{.8, .2},
-[]string{"Train", "Test"})
+// splits, _ := split.Permuted(all, []float64{.8, .2}, []string{"Train", "Test"})
 
 // ss.TrainEnv.Table = splits.Splits[0]
 
@@ -720,14 +713,11 @@ If you embed the data into the executable, you would use the OpenPatAsset comman
 ```Go
 func (ss *Sim) OpenPats() {
 
-    // ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training
-patterns")
+    // ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training patterns")
 
-    // ss.OpenPatAsset(ss.Hard, "hard.tsv", "Hard", "Hard Training
-patterns")
+    // ss.OpenPatAsset(ss.Hard, "hard.tsv", "Hard", "Hard Training patterns")
 
-    // ss.OpenPatAsset(ss.Impossible, "impossible.tsv", "Impossible",
-"Impossible Training patterns")
+    // ss.OpenPatAsset(ss.Impossible, "impossible.tsv", "Impossible", "Impossible Training patterns")
 
     ss.Easy.OpenCSV("easy.tsv", etable.Tab)
 
@@ -747,18 +737,14 @@ Need to make sure you give the proper layer names for training and testing when 
 ```Go
 // ApplyInputs applies input patterns from given environment.
 
-// It is good practice to have this be a separate method with
-appropriate
-
-// args so that it can be used for various different contexts (training,
-testing, etc).
+// It is good practice to have this be a separate method with appropriate
+// args so that it can be used for various different contexts (training, testing, etc).
 
 func (ss *Sim) ApplyInputs(en env.Env) {
 
     ss.Net.InitExt() 
     
 // clear any existing inputs -- not strictly necessary if always
-
 // going to the same layers, but good practice and cheap anyway
 
 // the for loop goes through the list of layers\[lays\] and takes the
@@ -809,8 +795,7 @@ func (ss *Sim) LogTrnEpc(dt *etable.Table) {
 
      dt.SetNumRows(row + 1)
 
-     epc := ss.TrainEnv.Epoch.Prv // this is triggered by increment so use
-previous value
+     epc := ss.TrainEnv.Epoch.Prv // this is triggered by increment so use previous value
 
      nt := float64(ss.TrainEnv.Table.Len()) // number of trials in view
 
@@ -881,8 +866,7 @@ for _, lnm := range ss.LayStatNms {
 
 }
 
-// note: essential to use Go version of update when called from another
-goroutine
+// note: essential to use Go version of update when called from another goroutine
 
      ss.TrnEpcPlot.GoUpdate()
 
@@ -923,8 +907,7 @@ func (ss *Sim) ConfigTrnEpcLog(dt *etable.Table) {
 
      dt.SetMetaData("name", "TrnEpcLog")
 
-     dt.SetMetaData("desc", "Record of performance over epochs of
-training")
+     dt.SetMetaData("desc", "Record of performance over epochs of training")
 
      dt.SetMetaData("read-only", "true")
 
@@ -1028,8 +1011,7 @@ func main() {
 
 }  else {
 
-      gimain.Main(func() { // this starts gui -- requires valid OpenGL display
-      connection (e.g., X11)
+      gimain.Main(func() { // this starts gui -- requires valid OpenGL display connection (e.g., X11)
 
    guirun()
 
@@ -1049,11 +1031,11 @@ func main() {
 ```Go
 func guirun() {
 
-		TheSim.Init()
+	TheSim.Init()
 
-		win := TheSim.ConfigGui()
+	win := TheSim.ConfigGui()
 
-		win.StartEventLoop()
+	win.StartEventLoop()
 
 }
 
@@ -1261,8 +1243,7 @@ func (ss *Sim) ConfigPats() {
 
     InTwoTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
-    InThreeTsr *etensor.Float32 `view:"-" desc:"for holding layer
-    values"`
+    InThreeTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
     InFourTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 ```
@@ -1481,9 +1462,7 @@ as in example below.**
 
 `inp1 := ss.Net.LayerByName("InputOne").(leabra.LeabraLayer).AsLeabra()`
 
-// assigns this layer to the variable inp1, so it can be
-
-// referenced below
+// assigns this layer to the variable inp1, so it can be referenced below
 
 ……
 
@@ -1493,16 +1472,13 @@ this simply allows you to refer to popcode.OneD{} by a shorter name, by assignin
 
 ……
 ```Go
-inp1.UnitVals(&ss.TmpVals, "ActM") // this writes Act value from the
-layer
+inp1.UnitVals(&ss.TmpVals, "ActM") // this writes Act value from the layer
 
 // referenced by inp1 into the slice of floats.
 
-iva1 := pc.Decode(ss.TmpVals) // this Decodes the slice into a single
-float32
+iva1 := pc.Decode(ss.TmpVals) // this Decodes the slice into a single float32
 
-dt.SetCellFloat("InAct1M", row, float64(iva1)) // this changes the
-float32 to float64 and writes to column in Log.
+dt.SetCellFloat("InAct1M", row, float64(iva1)) // this changes the float32 to float64 and writes to column in Log.
 
 ```
 This block can be duplicated as necessary.
@@ -1518,8 +1494,7 @@ code.**
 ```Go
 func (ss *Sim) LogTstTrl(dt *etable.Table) {
 
-     epc := ss.TrainEnv.Epoch.Prv // this is triggered by increment so use
-     previous value
+     epc := ss.TrainEnv.Epoch.Prv // this is triggered by increment so use previous value
 
      inp1 := ss.Net.LayerByName("InputOne").(leabra.LeabraLayer).AsLeabra()
 
@@ -1572,8 +1547,7 @@ func (ss *Sim) LogTstTrl(dt *etable.Table) {
 // Decodes the scalar value layers into a float32 scalar value and then
 changes to a
 
-// float64 and writes to the cell in the named column in the appropriate
-row.
+// float64 and writes to the cell in the named column in the appropriate row.
 
       inp1.UnitVals(&ss.TmpVals, "ActM")
 
@@ -1607,8 +1581,7 @@ row.
 
       dt.SetCellTensor("OutTarg", row, ovt)
 
-// note: essential to use Go version of update when called from another
-goroutine
+// note: essential to use Go version of update when called from another goroutine
 
       ss.TstTrlPlot.GoUpdate()
 
