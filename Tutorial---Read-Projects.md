@@ -1544,9 +1544,7 @@ func (ss *Sim) LogTstTrl(dt *etable.Table) {
 
      ovt := ss.ValsTsr("Output")
 
-// Decodes the scalar value layers into a float32 scalar value and then
-changes to a
-
+// Decodes the scalar value layers into a float32 scalar value and then changes to 
 // float64 and writes to the cell in the named column in the appropriate row.
 
       inp1.UnitVals(&ss.TmpVals, "ActM")
