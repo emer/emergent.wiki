@@ -310,27 +310,27 @@ people.
 
 Act: {	**XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function**
    	    
-  	 OptThresh: { Send: 0.1 Delta: 0.005 }
+  OptThresh: { Send: 0.1 Delta: 0.005 }
   	 
  **Init: { Decay: 1 Vm: 0.4 Act: 0 Ge: 0 } // Decay indicates proportion of activation that decays trial to trial**
        
-   	 Dt: { Integ: 1 VmTau: 3.3 GTau: 1.4 AvgTau: 200 }
+  Dt: { Integ: 1 VmTau: 3.3 GTau: 1.4 AvgTau: 200 }
    	
   **Gbar: { E: 1 L: 0.1 I: 1 K: 1 } // conductances, especially important are excitatory and inhibitiory**
   	 
-  	 Erev: { E: 1 L: 0.3 I: 0.25 K: 0.25 }
+  Erev: { E: 1 L: 0.3 I: 0.25 K: 0.25 }
   	 
-  	 Clamp: { Hard: true Range: { Min: 0 Max: 0.95 } Gain: 0.2 Avg: false AvgGain: 0.2 }
+  Clamp: { Hard: true Range: { Min: 0 Max: 0.95 } Gain: 0.2 Avg: false AvgGain: 0.2 }
   	 
   **Noise: { Dist: Uniform Mean: 0 Var: 0 Par: 0 Type: NoNoise Fixed: true }**
   	 
-  	 VmRange: { Min: 0 Max: 2 }
+  VmRange: { Min: 0 Max: 2 }
   	 
-  	 KNa: { On: false Rate: 0.8 Fast: { On: true Rise: 0.05 Max: 0.1 Tau: 50}
+  KNa: { On: false Rate: 0.8 Fast: { On: true Rise: 0.05 Max: 0.1 Tau: 50}
   	 
-  	 Dt: 0.02 } Med: { On: true Rise: 0.02 Max: 0.1 Tau: 200 Dt: 0.005 }
+  Dt: 0.02 } Med: { On: true Rise: 0.02 Max: 0.1 Tau: 200 Dt: 0.005 }
   	 
-  	 Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001
+  Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001
 } }
 }
 
@@ -342,21 +342,19 @@ Inhib: {
 **Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
 // same parameters for pools of units
 
-	Self: { On: false Gi: 0.4 Tau: 1.4 }
+Self: { On: false Gi: 0.4 Tau: 1.4 }
 
-	ActAvg: { Init: 0.5 Fixed: true UseExtAct: false UseFirst: true Tau: 100
-	Adjust: 1 }
+ActAvg: { Init: 0.5 Fixed: true UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
 
 }
 
 Learn: {
 
-	ActAvg: { SSTau: 2 STau: 2 MTau: 10 LrnM: 0.1 Init: 0.15 }
+  ActAvg: { SSTau: 2 STau: 2 MTau: 10 LrnM: 0.1 Init: 0.15 }
 
-	AvgL: { Init: 0.4 Gain: 1.5 Min: 0.2 Tau: 10 LrnMax: 0.5 LrnMin: 0.0001
-	ErrMod: true ModMin: 0.01 }
+  AvgL: { Init: 0.4 Gain: 1.5 Min: 0.2 Tau: 10 LrnMax: 0.5 LrnMin: 0.0001 ErrMod: true ModMin: 0.01 }
 
-	CosDiff: { Tau: 100 }
+  CosDiff: { Tau: 100 }
 
 }
 
@@ -380,13 +378,13 @@ training.
 **XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }**
 // whether both Hebbian and error correcting learning are used.
 
-	WtSig: { Gain: 6 Off: 1 SoftBound: true }
+  WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
-	Norm: { On: false DecayTau: 1000 NormMin: 0.001 LrComp: 0.15 Stats: false }
+  Norm: { On: false DecayTau: 1000 NormMin: 0.001 LrComp: 0.15 Stats: false }
 
 **Momentum: { On: false MTau: 10 LrComp: 0.1 }**
 
-	WtBal: { On: false AvgThr: 0.25 HiThr: 0.4 HiGain: 4 LoThr: 0.4 LoGain: 6 }
+  WtBal: { On: false AvgThr: 0.25 HiThr: 0.4 HiGain: 4 LoThr: 0.4 LoGain: 6 }
 
 }
 ```Go
@@ -399,7 +397,7 @@ var ParamSets = params.Sets{
 
   {Name: "Base", Desc: "these are the best params", Sheets:params.Sheets{
 
-	"Network": \&params.Sheet{
+	"Network": &params.Sheet{
 		
 		{Sel: "Prjn", Desc: "no extra learning factors",
 			Params: params.Params{
@@ -410,7 +408,7 @@ var ParamSets = params.Sets{
 		
 		{Sel: "Layer", Desc: "needs some special inhibition and learning params",
 			Params: params.Params{
-				"Layer.Learn.AvgL.Gain": "1.5", // this is critical\! 2.5 def doesn't
+				"Layer.Learn.AvgL.Gain": "1.5", // this is critical! 2.5 def doesn't
 work
 				"Layer.Inhib.Layer.Gi": "1.3",
 				"Layer.Inhib.ActAvg.Init": "0.5",
@@ -428,7 +426,7 @@ relative weight scale, otherwise network hallucinates",
 
   {Name: "Hebbian", Desc: "Hebbian-only learning params", Sheets: params.Sheets{
 
-	"Network": \&params.Sheet{
+	"Network": &params.Sheet{
 	
 		{Sel: "Prjn", Desc: "",
 			Params: params.Params{
@@ -442,7 +440,7 @@ relative weight scale, otherwise network hallucinates",
 {Name: "ErrorDriven", Desc: "Error-driven-only learning params",
 	Sheets: params.Sheets{
 
-	"Network": \&params.Sheet{
+	"Network": &params.Sheet{
 
 	{Sel: "Prjn", Desc: "",
 			Params: params.Params{
@@ -458,7 +456,9 @@ relative weight scale, otherwise network hallucinates",
 
 ## Variables Listed for the Sim struc 
 
-		type Sim struct {`]
+```Go	
+	type Sim struct { 
+```
 
 This defines which variables are part of the simulation data structure
 (Struc), as well as defining which variables show up in the control
@@ -478,16 +478,16 @@ detailed statistics*
 ```Go
 // New creates new blank elements and initializes defaults
 
-	func (ss \*Sim) New() {
+	func (ss *Sim) New() {
 ```
 *Need to give specific LayStatsNm here for layers on which you record
 detailed statistics*
 
-<span class="underline"</span>
+
 
 ## Configuring the Network
 ```Go
-	func (ss \*Sim) ConfigNet(net \*leabra.Network) {
+	func (ss *Sim) ConfigNet(net *leabra.Network) {
 
 	  net.InitName(net, "PatAssoc")
 ```
@@ -547,7 +547,7 @@ starting values.
 
 	err := net.Build()
 
-	if err \!= nil {
+	if err != nil {
 
 	log.Println(err)
 
@@ -577,12 +577,12 @@ between two layers
 ```Go
     type OneToOne struct {
 
-       NCons int \`desc:"number of recv connections to make (0 for entire size
-of recv layer)"\`
+       NCons int `desc:"number of recv connections to make (0 for entire size
+of recv layer)"`
 
-       SendStart int \`desc:"starting unit index for sending connections"\`
+       SendStart int `desc:"starting unit index for sending connections"`
 
-       RecvStart int \`desc:"starting unit index for recv connections"\`
+       RecvStart int `desc:"starting unit index for recv connections"`
 
 }
 ```
@@ -592,13 +592,13 @@ If needed, these three above parameters are defined in a program after one creat
 NewOneToOne as in the example below
 
 ```Go
-  func NewOneToOne() \*OneToOne {
+  func NewOneToOne() *OneToOne {
 
-  return \&OneToOne{}
+  return &OneToOne{}
 
   }
 
-  func (ot \*OneToOne) Name() string {
+  func (ot *OneToOne) Name() string {
 
   return "OneToOne"
 
@@ -608,7 +608,7 @@ NewOneToOne as in the example below
 ### Setting up one to one projection in ConfigNet
 
 ```Go
-  func (ss \*Sim) ConfigNet(net \*leabra.Network) {
+  func (ss *Sim) ConfigNet(net *leabra.Network) {
       net.InitName(net, "PatAssoc")
       inp := net.AddLayer2D("Input", 2, 11, emer.Input)
       hid := net.AddLayer2D("Hidden", 6, 6, emer.Hidden)
@@ -649,7 +649,7 @@ Because the PosEval layer only has one node and the Output Layer has two and bec
 ## Setting up Training and Testing Environment
 
   ```Go 
-  func (ss \*Sim) ConfigEnv() {
+  func (ss *Sim) ConfigEnv() {
   ````
 
 This is where you would config the training (and testing environment),
@@ -658,7 +658,7 @@ giving information about training and testing tables.
 *<span class="underline">Configure Training and Testing Trials</span>*
 
 ```Go
-func (ss \*Sim) ConfigEnv() {
+func (ss *Sim) ConfigEnv() {
     if ss.MaxRuns == 0 { // allow user override
         ss.MaxRuns = 10
     }
@@ -696,12 +696,12 @@ through the Testing Data
 
 // all := etable.NewIdxView(ss.Pats)
 
-// splits, \_ := split.Permuted(all, \[\]float64{.8, .2},
-\[\]string{"Train", "Test"})
+// splits, _ := split.Permuted(all, []float64{.8, .2},
+[]string{"Train", "Test"})
 
-// ss.TrainEnv.Table = splits.Splits\[0\]
+// ss.TrainEnv.Table = splits.Splits[0]
 
-// ss.TestEnv.Table = splits.Splits\[1\]
+// ss.TestEnv.Table = splits.Splits[1]
 
     ss.TrainEnv.Init(0)
     ss.TestEnv.Init(0)
@@ -721,7 +721,7 @@ If you embed the data into the executable, you would use the OpenPatAsset comman
 <https://github.com/emer/emergent/wiki/Embed>
 
 ```Go
-func (ss \*Sim) OpenPats() {
+func (ss *Sim) OpenPats() {
 
     // ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training
 patterns")
@@ -756,7 +756,7 @@ appropriate
 // args so that it can be used for various different contexts (training,
 testing, etc).
 
-func (ss \*Sim) ApplyInputs(en env.Env) {
+func (ss *Sim) ApplyInputs(en env.Env) {
 
     ss.Net.InitExt() 
     
@@ -769,15 +769,15 @@ relevant data for that layer from the training or testing tables and
 applies it to the network before the program starts to let activation
 spread through the network.
 
-    lays := \[\]string{"Input", "Output"}
+    lays := []string{"Input", "Output"}
 
-        for \_, lnm := range lays {
+        for _, lnm := range lays {
 
            ly := ss.Net.LayerByName(lnm).(leabra.LeabraLayer).AsLeabra()
 
            pats := en.State(ly.Nm)
 
-              if pats \!= nil {
+              if pats != nil {
 
               ly.ApplyExt(pats)
 
@@ -806,7 +806,7 @@ logs.
 
 // computes epoch averages prior to logging.
 
-func (ss \*Sim) LogTrnEpc(dt \*etable.Table) {
+func (ss *Sim) LogTrnEpc(dt *etable.Table) {
 
      row := dt.Rows
 
@@ -835,7 +835,7 @@ previous value
 
      ss.SumCosDiff = 0
 
-     if ss.FirstZero \< 0 && ss.EpcPctErr == 0 {
+     if ss.FirstZero < 0 && ss.EpcPctErr == 0 {
 
          ss.FirstZero = epc
 
@@ -876,11 +876,11 @@ function following.
 
      dt.SetCellFloat("CosDiff", row, ss.EpcCosDiff)
 
-for \_, lnm := range ss.LayStatNms {
+for _, lnm := range ss.LayStatNms {
 
      ly := ss.Net.LayerByName(lnm).(leabra.LeabraLayer).AsLeabra()
 
-     dt.SetCellFloat(ly.Nm+" ActAvg", row, float64(ly.Pools\[0\].ActAvg.ActPAvgEff))
+     dt.SetCellFloat(ly.Nm+" ActAvg", row, float64(ly.Pools[0].ActAvg.ActPAvgEff))
 
 }
 
@@ -889,7 +889,7 @@ goroutine
 
      ss.TrnEpcPlot.GoUpdate()
 
-     if ss.TrnEpcFile \!= nil {
+     if ss.TrnEpcFile != nil {
 
      if ss.TrainEnv.Run.Cur == 0 && epc == 0 {
 
@@ -922,7 +922,7 @@ The preceding function, LogTrnEpc, then records Epoch level data to this
 etable.
 
 ```Go
-func (ss \*Sim) ConfigTrnEpcLog(dt \*etable.Table) {
+func (ss *Sim) ConfigTrnEpcLog(dt *etable.Table) {
 
      dt.SetMetaData("name", "TrnEpcLog")
 
@@ -951,7 +951,7 @@ training")
 
 }
 
-    for \_, lnm := range ss.LayStatNms {
+    for _, lnm := range ss.LayStatNms {
 
     sch = append(sch, etable.Column{lnm + " ActAvg", etensor.FLOAT64, nil, nil})
 
@@ -984,7 +984,7 @@ you wish.
 // ConfigGui configures the GoGi gui interface for this simulation,
 
 ```Go
-func (ss \*Sim) ConfigGui() \*gi.Window {
+func (ss *Sim) ConfigGui() *gi.Window {
 
      width := 1600
 
@@ -994,9 +994,9 @@ func (ss \*Sim) ConfigGui() \*gi.Window {
 
      gi.SetAppName("ra25")
 
-     gi.SetAppAbout(\`This demonstrates a basic Leabra model. See \<a
-href="https://github.com/emer/emergent"\>emergent on
-GitHub\</a\>.\</p\>\`)
+     gi.SetAppAbout(`This demonstrates a basic Leabra model. See <a
+href="https://github.com/emer/emergent">emergent on
+GitHub</a>.</p>`)
 
      win := gi.NewMainWindow("ra25", "Leabra Random Associator", width,
 height)
@@ -1024,7 +1024,7 @@ func main() {
 
      TheSim.Config()
 
-   if len(os.Args) \1 {
+   if len(os.Args) 1 {
 
      TheSim.CmdArgs() // simple assumption is that any args = no gui -- could
      add explicit arg if you want
@@ -1064,7 +1064,7 @@ func guirun() {
 **This is the function that will be called if you run at the command line.**
 
 ```Go
-func (ss \*Sim) CmdArgs() {
+func (ss *Sim) CmdArgs() {
 
      ss.NoGui = true
 
@@ -1076,46 +1076,46 @@ func (ss \*Sim) CmdArgs() {
 
      var note string
 
-     flag.StringVar(\&ss.ParamSet, "params", "", "ParamSet name to use --
+     flag.StringVar(&ss.ParamSet, "params", "", "ParamSet name to use --
      must be valid name as listed in compiled-in params or loaded params")
 
-     flag.StringVar(\&ss.Tag, "tag", "", "extra tag to add to file names
+     flag.StringVar(&ss.Tag, "tag", "", "extra tag to add to file names
      saved from this run")
 
-     flag.StringVar(\&note, "note", "", "user note -- describe the run params
+     flag.StringVar(&note, "note", "", "user note -- describe the run params
      etc")
 
-     flag.IntVar(\&ss.MaxRuns, "runs", 10, "number of runs to do (note that
+     flag.IntVar(&ss.MaxRuns, "runs", 10, "number of runs to do (note that
      MaxEpcs is in paramset)")
 
-     flag.BoolVar(\&ss.LogSetParams, "setparams", false, "if true, print a
+     flag.BoolVar(&ss.LogSetParams, "setparams", false, "if true, print a
      record of each parameter that is set")
 
-     flag.BoolVar(\&ss.SaveWts, "wts", false, "if true, save final weights
+     flag.BoolVar(&ss.SaveWts, "wts", false, "if true, save final weights
      after each run")
 
-     flag.BoolVar(\&saveEpcLog, "epclog", true, "if true, save train epoch
+     flag.BoolVar(&saveEpcLog, "epclog", true, "if true, save train epoch
      log to file")
 
-     flag.BoolVar(\&saveRunLog, "runlog", true, "if true, save run epoch log
+     flag.BoolVar(&saveRunLog, "runlog", true, "if true, save run epoch log
      to file")
 
-     flag.BoolVar(\&nogui, "nogui", true, "if not passing any other args and
+     flag.BoolVar(&nogui, "nogui", true, "if not passing any other args and
      want to run nogui, use nogui")
 
      flag.Parse()
 
      ss.Init()
 
-     if note \!= "" {
+     if note != "" {
 
-         fmt.Printf("note: %s\\n", note)
+         fmt.Printf("note: %sn", note)
 
 }
 
-     if ss.ParamSet \!= "" {
+     if ss.ParamSet != "" {
 
-         fmt.Printf("Using ParamSet: %s\\n", ss.ParamSet)
+         fmt.Printf("Using ParamSet: %s \n", ss.ParamSet)
 
 }
 
@@ -1127,7 +1127,7 @@ func (ss \*Sim) CmdArgs() {
 
          ss.TrnEpcFile, err = os.Create(fnm)
 
-         if err \!= nil {
+         if err != nil {
 
          log.Println(err)
 
@@ -1135,7 +1135,7 @@ func (ss \*Sim) CmdArgs() {
 
 }     else {
 
-          fmt.Printf("Saving epoch log to: %v\\n", fnm)
+          fmt.Printf("Saving epoch log to: %v \n", fnm)
 
            defer ss.TrnEpcFile.Close()
 
@@ -1151,7 +1151,7 @@ func (ss \*Sim) CmdArgs() {
 
           ss.RunFile, err = os.Create(fnm)
 
-       if err \!= nil {
+       if err != nil {
 
            log.Println(err)
 
@@ -1159,7 +1159,7 @@ func (ss \*Sim) CmdArgs() {
 
 }       else {
 
-             fmt.Printf("Saving run log to: %v\\n", fnm)
+             fmt.Printf("Saving run log to: %v \n", fnm)
 
              defer ss.RunFile.Close()
 
@@ -1169,11 +1169,11 @@ func (ss \*Sim) CmdArgs() {
 
       if ss.SaveWts {
 
-           fmt.Printf("Saving final weights per run\\n")
+           fmt.Printf("Saving final weights per run \n")
 
 }
 
-           fmt.Printf("Running %d Runs\\n", ss.MaxRuns)
+           fmt.Printf("Running %d Runs \n", ss.MaxRuns)
 
            ss.Train()
 
@@ -1198,7 +1198,7 @@ possibilities for doing so.
     see example in Animal Classification program.
 
 ```Go
-func (ss \*Sim) ConfigPats() {
+func (ss *Sim) ConfigPats() {
 
      dt := ss.Pats
 
@@ -1216,9 +1216,9 @@ func (ss \*Sim) ConfigPats() {
 
          {"Name", etensor.STRING, nil, nil},
 
-         {"Input", etensor.FLOAT32, \[\]int{5, 5}, \[\]string{"Y", "X"}},
+         {"Input", etensor.FLOAT32, []int{5, 5}, []string{"Y", "X"}},
 
-         {"Output", etensor.FLOAT32, \[\]int{5, 5}, \[\]string{"Y", "X"}},
+         {"Output", etensor.FLOAT32, []int{5, 5}, []string{"Y", "X"}},
 
          }, 25)
 
@@ -1232,13 +1232,13 @@ func (ss \*Sim) ConfigPats() {
 // correct structure that can be edited in Excel or a similar program. 
 // Could make other choices.
 
-     patgen.PermutedBinaryRows(dt.Cols\[1\], 6, 1, 0)
+     patgen.PermutedBinaryRows(dt.Cols[1], 6, 1, 0)
 
-     patgen.PermutedBinaryRows(dt.Cols\[2\], 6, 1, 0)
+     patgen.PermutedBinaryRows(dt.Cols[2], 6, 1, 0)
 
 // this saves the resulting data table.
 
-     dt.SaveCSV("random\_5x5\_25\_gen.csv", etable.Tab, etable.Headers)
+     dt.SaveCSV("random_5x5_25_gen.csv", etable.Tab, etable.Headers)
 
 }
 ```
@@ -1260,14 +1260,14 @@ func (ss \*Sim) ConfigPats() {
     define what you need.
 
 ```Go
-    InOneTsr \*etensor.Float32 \`view:"-" desc:"for holding layer values"\`
+    InOneTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
-    InTwoTsr \*etensor.Float32 \`view:"-" desc:"for holding layer values"\`
+    InTwoTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
-    InThreeTsr \*etensor.Float32 \`view:"-" desc:"for holding layer
-    values"\`
+    InThreeTsr *etensor.Float32 `view:"-" desc:"for holding layer
+    values"`
 
-    InFourTsr \*etensor.Float32 \`view:"-" desc:"for holding layer values"\`
+    InFourTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 ```
 
 2)  Include Function to construct the Tensors, if they don't already
@@ -1279,29 +1279,29 @@ func (ss \*Sim) ConfigPats() {
     layers)
     
 ```Go
-func (ss \*Sim) ConfigInputTsrs() {
+func (ss *Sim) ConfigInputTsrs() {
 
       if ss.InOneTsr == nil {
 
-         ss.InOneTsr = etensor.NewFloat32(\[\]int{11, 1}, nil, nil)
+         ss.InOneTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
 
 }
 
       if ss.InTwoTsr == nil {
 
-         ss.InTwoTsr = etensor.NewFloat32(\[\]int{11, 1}, nil, nil)
+         ss.InTwoTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
 
 }
 
       if ss.InThreeTsr == nil {
 
-         ss.InThreeTsr = etensor.NewFloat32(\[\]int{11, 1}, nil, nil)
+         ss.InThreeTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
 
 }
 
        if ss.InFourTsr == nil {
 
-          ss.InFourTsr = etensor.NewFloat32(\[\]int{11, 1}, nil, nil)
+          ss.InFourTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
 
 }
 
@@ -1339,9 +1339,9 @@ pc.Defaults sets defaults for popcode functions; can be found in
 popcode.go file.
 
 v := float32(pats.FloatVal1D(0)) \[turns single value Tensor in
-pats into float32 single value\]
+pats into float32 single value]
 
-pc.Encode(\&ss.InOneTsr.Values, v, 11) \[encodes float32 value in v
+pc.Encode(&ss.InOneTsr.Values, v, 11) [encodes float32 value in v
 into an 11 element tensor which is then applied to the relevant network.
 Encode needs the & prepended to indicate that this is a pointer to an
 underlying value.
@@ -1352,7 +1352,7 @@ the value is not being modified.
  Note that ly refers to the Layer
 
 ```Go
-func (ss \*Sim) ApplyInputs(en env.Env) {
+func (ss *Sim) ApplyInputs(en env.Env) {
 
      ss.Net.InitExt() // clear any existing inputs -- not strictly
 necessary if always
@@ -1363,21 +1363,21 @@ necessary if always
 
      pc.Defaults()
 
-     lays := \[\]string{"InputOne", "InputTwo", "InputThree", "InputFour", "Output"}
+     lays := []string{"InputOne", "InputTwo", "InputThree", "InputFour", "Output"}
 
-     for \_, lnm := range lays {
+     for _, lnm := range lays {
 
           ly := ss.Net.LayerByName(lnm).(leabra.LeabraLayer).AsLeabra()
 
           pats := en.State(ly.Nm)
 
-     if pats \!= nil {
+     if pats != nil {
 
      if ly.Nm == "InputOne" {
 
            v := float32(pats.FloatVal1D(0))
 
-           pc.Encode(\&ss.InOneTsr.Values, v, 11)
+           pc.Encode(&ss.InOneTsr.Values, v, 11)
 
            ly.ApplyExt(ss.InOneTsr)
 
@@ -1387,7 +1387,7 @@ necessary if always
 
            v := float32(pats.FloatVal1D(0))
 
-           pc.Encode(\&ss.InTwoTsr.Values, v, 11)
+           pc.Encode(&ss.InTwoTsr.Values, v, 11)
 
            ly.ApplyExt(ss.InTwoTsr)
 
@@ -1397,7 +1397,7 @@ necessary if always
 
             v := float32(pats.FloatVal1D(0))
 
-            pc.Encode(\&ss.InThreeTsr.Values, v, 11)
+            pc.Encode(&ss.InThreeTsr.Values, v, 11)
 
             ly.ApplyExt(ss.InThreeTsr)
 
@@ -1407,7 +1407,7 @@ necessary if always
 
              v :=float32(pats.FloatVal1D(0))
 
-             pc.Encode(\&ss.InFourTsr.Values, v, 11)
+             pc.Encode(&ss.InFourTsr.Values, v, 11)
 
              ly.ApplyExt(ss.InFourTsr)
 
@@ -1462,7 +1462,7 @@ Type Sim struct {
 
 …
 
-     TmpVals \[\]float32
+     TmpVals []float32
 
 …
 
@@ -1496,7 +1496,7 @@ this simply allows you to refer to popcode.OneD{} by a shorter name, by assignin
 
 ……
 ```Go
-inp1.UnitVals(\&ss.TmpVals, "ActM") // this writes Act value from the
+inp1.UnitVals(&ss.TmpVals, "ActM") // this writes Act value from the
 layer
 
 // referenced by inp1 into the slice of floats.
@@ -1519,7 +1519,7 @@ code.**
 // log always contains number of testing items
 
 ```Go
-func (ss \*Sim) LogTstTrl(dt \*etable.Table) {
+func (ss *Sim) LogTstTrl(dt *etable.Table) {
 
      epc := ss.TrainEnv.Epoch.Prv // this is triggered by increment so use
      previous value
@@ -1540,7 +1540,7 @@ func (ss \*Sim) LogTstTrl(dt \*etable.Table) {
 
      row := trl
 
-     if dt.Rows \<= row {
+     if dt.Rows <= row {
 
          dt.SetNumRows(row + 1)
 
@@ -1562,11 +1562,11 @@ func (ss \*Sim) LogTstTrl(dt \*etable.Table) {
 
       dt.SetCellFloat("CosDiff", row, ss.TrlCosDiff)
 
-     for \_, lnm := range ss.LayStatNms {
+     for _, lnm := range ss.LayStatNms {
 
           ly := ss.Net.LayerByName(lnm).(leabra.LeabraLayer).AsLeabra()
 
-          dt.SetCellFloat(ly.Nm+" ActM.Avg", row, float64(ly.Pools\[0\].ActM.Avg))
+          dt.SetCellFloat(ly.Nm+" ActM.Avg", row, float64(ly.Pools[0].ActM.Avg))
 
 }
 
@@ -1578,25 +1578,25 @@ changes to a
 // float64 and writes to the cell in the named column in the appropriate
 row.
 
-      inp1.UnitVals(\&ss.TmpVals, "ActM")
+      inp1.UnitVals(&ss.TmpVals, "ActM")
 
       iva1 := pc.Decode(ss.TmpVals)
 
       dt.SetCellFloat("InAct1", row, float64(iva1))
 
-      inp2.UnitVals(\&ss.TmpVals, "ActM")
+      inp2.UnitVals(&ss.TmpVals, "ActM")
 
       iva2 := pc.Decode(ss.TmpVals)
 
       dt.SetCellFloat("InAct2", row, float64(iva2))
 
-      inp3.UnitVals(\&ss.TmpVals, "ActM")
+      inp3.UnitVals(&ss.TmpVals, "ActM")
    
       iva3 := pc.Decode(ss.TmpVals)
 
       dt.SetCellFloat("InAct3", row, float64(iva3))
 
-      inp4.UnitVals(\&ss.TmpVals, "ActM")
+      inp4.UnitVals(&ss.TmpVals, "ActM")
 
       iva4 := pc.Decode(ss.TmpVals)
 
@@ -1622,7 +1622,7 @@ goroutine
 the correct types for the Cells in the Log.**
 
 ```Go
-func (ss \*Sim) ConfigTstTrlLog(dt \*etable.Table) {
+func (ss *Sim) ConfigTstTrlLog(dt *etable.Table) {
 
      out := ss.Net.LayerByName("Output").(leabra.LeabraLayer).AsLeabra()
 
@@ -1656,7 +1656,7 @@ func (ss \*Sim) ConfigTstTrlLog(dt \*etable.Table) {
 
 }
 
-      for \_, lnm := range ss.LayStatNms {
+      for _, lnm := range ss.LayStatNms {
 
          sch = append(sch, etable.Column{lnm + " ActM.Avg", etensor.FLOAT64, nil,
                nil})
