@@ -19,6 +19,7 @@ Coding Simulations:
 * [[DMem]] -- distributed memory computation (aka MPI)
 * [[GUI]] -- misc gui tips for using [GoGi](https://github.com/goki/gi)
 * [[Embed]] -- how to embed weights, etc in an executable
+* [[Tutorial Building Projects]] -- Overview of Building Projects
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
