@@ -132,10 +132,7 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
 
 # Sections of Code That You Are Most Likely to Want to Modify:
 
-**Helpful hint**: Text editors, such as BBedit (Mac only) and Sublime
-text (Mac, Windows and Linux), and IDEs such as Xcode and Visual Studio,
-have the ability to easily find functions. \[Presumably Gide, O'Reilly's
-IDE, also has this functionality\]
+**Helpful hint**: Text editors, such as BBedit (Mac only) and Sublime Text (Mac, Windows and Linux), have the ability to easily find functions, as well as doing syntax coloring. Full featured IDEs such as Xcode, GoLand, Visual Studio Code and Gide can be used to develop in Go, and Visual Studio Code, PyCharm and Gide can be used for developing in python. Gide was developed by Randy O’Reilly and was written in Go. You can get the code at https://github.com/goki/gide/ and compile it like any Go program. The other programs are commercial but most, if not all have free versions.
 
 ## Comments at the Beginning of the File
 
