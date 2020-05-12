@@ -134,6 +134,25 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
 
 **Helpful hint**: Text editors, such as BBedit (Mac only) and Sublime Text (Mac, Windows and Linux), have the ability to easily find functions, as well as doing syntax coloring. Full featured IDEs such as Xcode, GoLand, Visual Studio Code and Gide can be used to develop in Go, and Visual Studio Code, PyCharm and Gide can be used for developing in python. Gide was developed by Randy O’Reilly and was written in Go. You can get the code at https://github.com/goki/gide/ and compile it like any Go program. The other programs are commercial but most, if not all, have free versions.
 
+**Warning**: There are two ways to read data and weight files into an emergent project.
+  
+1. You can read the data and weights in from an external file that is properly set up.  See the Wiki for descriptions of how Training and Testing files should be formatted. There are separate instructions for how to format weight files. The description for how to create code for reading in data can be found in the **Defining/Opening Training, Testing Data files** section of this tutorial
+
+2. You can "embed" the data and weight files into the executable. The description of how to do that can be found in the Wiki at: 
+
+https://github.com/emer/emergent/wiki/Embed
+
+
+It is important to be aware that the *ra25* example reads in data from an external file, whereas most, if not all, of the sims for the textbook embed the data and weights in the executable. This difference has critical implications for how you execute a project once it is compiled.  
+
+
+
+**Read from external file**: If you read data from external data files, as in the *ra25* project, then when you execute the executable you need to type ./projectname at the command line in the Terminal window when you are in the relevant folder, so it knows to look for the data files in the current folder. Double clicking the executable will start the program, but it will not read in the data files, and typically when you *Init* the program it will crash.
+
+**Read from embedded data**: If you have embedded the data in the executable, then you do not need the ./  . You can either type the projectname at the command line or double click on the binary/executable.
+
+***One other reminder***: When you type *go build filename.go* at the command line when you are in the relevant folder it will build **only** that file.  But many of the projects rely on multiple *go* files that need to be compiled into a single executable. If you compile only the single file, the build process will typically give you an error. To compile all the files in a folder into a single executable you should type simply *go build* which will compile everything into a single executable with the name of the main project file.  
+
 ## Comments at the Beginning of the File
 
 Use comments at the beginning of the file to document what the program
