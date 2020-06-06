@@ -105,3 +105,45 @@ The `env.FixedTable` implementation supports this paradigm (with appropriately c
 * Counters:
     + "Event" = main inner-loop counter, what `Step()` advances.
     + All others are optional but might be useful depending on the paradigm. e.g., Block might be used for a level in a video game, and Sequence for a particular move sequence within a level.
+
+# Example Code
+
+## Simplest Working Env Example
+
+See this example in the Leabra repository: https://github.com/emer/leabra/tree/master/examples/env
+
+## Action
+
+Here's an example of how to use the Action function, by reading the Act values from a given layer, and sending that to the environment.  The Action is usually called after the minus phase (3rd Quarter) in a Leabra model, to generate a plus-phase reward or target input, or after the trial to affect the generation of the next input State on the next trial.  In either case, just write a function like that below, and call it at the appropriate point within your `AlphaCyc` method.
+
+```go
+func (ss *Sim) MatchAction(train bool) {
+	var en *CDTEnv
+	if train {
+		en = &ss.TrainEnv
+	} else {
+		en = &ss.TestEnv
+	}
+	ly := ss.Net.LayerByName("Match").(leabra.LeabraLayer).AsLeabra()
+	tsr := ss.ValsTsr("Match") // see ra25 example for this method for a reusable map of tensors
+	ly.UnitValsTensor(tsr, "Act") // read the acts into tensor
+	en.Action("Match", tsr) // pass tensor to env, computes reward
+}
+```
+
+Here's the Action method on the Env, which receives the tensor state input and processes it to set the value of the Reward tensor, which is a State that can be read from the Env and applied to the corresponding layer in the network:
+
+```go
+func (ev *CDTEnv) Action(element string, input etensor.Tensor) {
+	switch element {
+	case "Match":
+		mact := tsragg.Max(input) // gets max activation value
+		// fmt.Printf("match act: %v\n", mact)
+		if mact < .5 {
+			ev.Reward.Values[0] = 0  // Reward is an etensor.Float32, Shape 1d
+		} else {
+			ev.Reward.Values[0] = 1
+		}
+	}
+}
+```
