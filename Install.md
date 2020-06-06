@@ -24,7 +24,7 @@ $ go build    # this installs all the dependencies for you!  do *not* type go ge
 $ ./ra25 &
 ```
 
-All of the other packages in `emer` will be installed into:
+When you do `go build` above, all of the other packages in `emer` will be installed into:
 * `~/go/pkg/mod/github.com/emer/`
 So you can look in there for all the code -- the modules mode names the directories with the specific version that is installed, so look for the most recent version!
 
