@@ -114,7 +114,7 @@ See this example in the Leabra repository: https://github.com/emer/leabra/tree/m
 
 ## Action
 
-Here's an example of how to use the Action function, by reading the Act values from a given layer, and sending that to the environment.  The Action is usually called after the minus phase (3rd Quarter) in a Leabra model, to generate a plus-phase reward or target input, or after the trial to affect the generation of the next input State on the next trial.  In either case, just write a function like that below, and call it at the appropriate point within your `AlphaCyc` method.
+Here's an example of how to use the Action function, by reading the Act values from a given layer, and sending that to the environment. (This example is from a model of change detection in a working memory task, so things like the name of the function `MatchAction`, the environment type `*CDTEnv`, and the layer name `Match` should be set as appropriate for your model.) The Action is usually called after the minus phase (3rd Quarter) in a Leabra model, to generate a plus-phase reward or target input, or after the trial to affect the generation of the next input State on the next trial.  In either case, just write a function like that below, and call it at the appropriate point within your `AlphaCyc` method. 
 
 ```go
 func (ss *Sim) MatchAction(train bool) {
@@ -131,7 +131,7 @@ func (ss *Sim) MatchAction(train bool) {
 }
 ```
 
-Here's the Action method on the Env, which receives the tensor state input and processes it to set the value of the Reward tensor, which is a State that can be read from the Env and applied to the corresponding layer in the network:
+Here's the Action method on the Env, which receives the tensor state input and processes it to set the value of the Reward tensor, which is a State that can be read from the Env and applied to the corresponding layer in the network.  Obviously, one can write whatever function is needed to set or compute a desired State:
 
 ```go
 func (ev *CDTEnv) Action(element string, input etensor.Tensor) {
