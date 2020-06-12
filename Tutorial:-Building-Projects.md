@@ -463,14 +463,14 @@ var ParamSets = params.Sets{
 ```
 
 
-## Variables Listed for the Sim struc 
+## Variables Listed for the Sim struct 
 
 ```Go	
 	type Sim struct { 
 ```
 
 This defines which variables are part of the simulation data structure
-(Struc), as well as defining which variables show up in the control
+(struct), as well as defining which variables show up in the control
 panel in NetView. Many of the variables listed here can be accessed or
 modified in the left hand panel in NetView, depending on settings. These
 variables might also have to be modified or defined elsewhere.
@@ -748,7 +748,7 @@ func (ss *Sim) OpenPats() {
 
 ## Setting Up ApplyInputs to Ensure Correct Layers are Referenced
 
-Need to make sure you give the proper layer names for training and testing when you create a new network. This goes in the highlighted string beginning with "lays"
+Need to make sure you give the proper layer names for training and testing when you create a new network. This goes in the string beginning with "lays"
 
 ```Go
 // ApplyInputs applies input patterns from given environment.
