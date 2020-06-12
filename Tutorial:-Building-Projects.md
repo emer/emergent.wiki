@@ -63,7 +63,7 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
     5.  What kind of layer are they: Input, Hidden, Target (for
         Training) or Compare (for Testing, learning off).
     
-    6.  Update and add layer names in relevant places in program.
+    6.  Update and add layer names in relevant places in program(described in following pages)
     
     7.  How are the layers connected to other layers?
         
@@ -102,6 +102,7 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
     7.  Number of runs.
     
     8.  NZeroStop
+
 4)  Design training and testing data.
 
 5)  Modify Training and Testing Data Tables to match the structure of
@@ -114,9 +115,7 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
     
     2.  Automatic
         
-        1.  Run ConfigPats function in Animal Classification or at end
-            of this file, that should create a table which you can then
-            save and enter data into. Can extend to more layers.
+        1.  Run ConfigPats function in Animal Classification or described near end of this tutorial, that should create a table which you can then save and enter data into. Can extend to more layers.
             Currently what it does is it generate 25 rows of randomly
             generated data, with 5 X 5 Layers for both Input and Output.
             This can be modified as necessary.
