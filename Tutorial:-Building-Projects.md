@@ -8,8 +8,8 @@
 * [Parameters for Network, Layers, and Projections
 4](#parameters-for-network-layers-and-projections)
 * [ParamSets 4](#paramsets)
-* [Variables Listed for the Sim struc
-8](#variables-listed-for-the-sim-struc)
+* [Variables Listed for the Sim struct
+8](#variables-listed-for-the-sim-struct)
 * [Configuring the Network 9](#configuring-the-network)
 * [Configuring a One to One Projection
 10](#configuring-a-one-to-one-projection)
