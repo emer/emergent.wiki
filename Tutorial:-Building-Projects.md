@@ -1245,7 +1245,7 @@ func (ss *Sim) ConfigPats() {
 
 ### Encoding a Single Scalar Value into a Distributed Representation and Applying It to a Layer.
 
-\[Based on Rohrlich's code for encoding scalar value layers (popcode).
+\[Based on John Rohrlich's code for encoding scalar value layers (popcode)]
 
 
 
