@@ -199,11 +199,11 @@ be specified in terms of the
 
   - the *Type* of an object (e.g., Layer applies to all layers). 
 
-The name of a Layer is defined as part of creating the layers in your
+The **Layer Names** defined as part of creating the layers in your
 network in the ConfigNet part of the program. Names of individual layers
 are always defined when you configure the network.
 
-Projection names are automatically named by the program by concatenating
+**Projection Names** are automatically named by the program by concatenating
 "SendingLayerName" + To + "ReceivingLayerName" (e.g., InputToHidden).
 Names of a Projection can also be explicitly defined in the ConfigNet
 part of the program.
