@@ -16,7 +16,7 @@ Coding Simulations:
 * [[Weights]] -- saving and loading weight values: formats, etc
 * [[Prjns]] -- all about projections -- types, how to access, etc
 * [[VirtEnv]] -- notes on virtual environment plans
-* [[DMem]] -- distributed memory computation (aka MPI)
+* [[MPI]] -- Message Passing Interface distributed memory computation
 * [[GUI]] -- misc gui tips for using [GoGi](https://github.com/goki/gi)
 * [[Embed]] -- how to embed weights, etc in an executable
 * [[Tutorial: Building Projects]] -- Overview of Building Projects
