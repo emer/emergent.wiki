@@ -12,6 +12,8 @@ Note: Due to `gonum` dependencies, you must use Go version 1.13 or newer!
 
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, and we don't want to maintain multiple copies of that information!
 
+It is a good idea to also install our version of the `stringer` utility, which is used to generate string names for constant values that serve as "enum" types in Go (e.g., for a fixed list of options in a drop-down menu to choose among): https://github.com/goki/stringer -- this version also generates a `FromString` method that converts a string back into its corresponding numerical value.
+
 # Then install leabra (Modules version)
 
 We're assuming you've read the discussion of go modules in the GoGi install page.  In contrast to prior instructions, **we now recommend you just use go modules!** -- it is much easier for "end user" use..
