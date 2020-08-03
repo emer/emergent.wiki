@@ -30,6 +30,14 @@ When you do `go build` above, all of the other packages in `emer` will be instal
 * `~/go/pkg/mod/github.com/emer/`
 So you can look in there for all the code -- the modules mode names the directories with the specific version that is installed, so look for the most recent version!
 
+To see all of the versions available for each `emer` package, do this:
+
+```bash
+$ go list -m -versions github.com/emer...
+```
+
+In general, the last version of each should be mutually compatible, but sometimes we are working on "bleeding edge" changes in some of the less core packages, so there *may* be some breakage there..
+
 # Making your own models
 
 To make your own simulations, copy the `ra25.go` code to your own repository, and modify accordingly.  Also see the [CCN Textbook sims](https://github.com/CompCogNeuro/sims) for many other examples -- finding the closest example in there is probably the best place to start.
