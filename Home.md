@@ -21,6 +21,9 @@ Coding Simulations:
 * [[Embed]] -- how to embed weights, etc in an executable
 * [[Tutorial: Building Projects]] -- Overview of Building Projects
 
+Advanced:
+* [[Compartments]] -- how to treat different Prjns as separate neural compartments
+
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
 * [[History]] -- Historical info about previous versions of emergent.
