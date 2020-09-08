@@ -64,3 +64,40 @@ You can run `go build` either specifying a particular .go file, or without (i.e.
 
 * If you only have one .go file, you can decide what you prefer.
 
+# If you want to update your emergent installation 
+
+
+Given that the emergent code and its supporting code (e.g., goki) is being continually developed, you may want to periodically update your installation to take advantage of the newest "tagged" changes and bug fixes.
+
+If you are using go modules and you created your own individual repository for creating your own models, following the instructions above, here is how to do it.
+
+First, you should find and open the go.mod file that is at the top level of your repository.  You should see something like this, which lists the current installed versions of the different packages.  
+
+```bash
+require (
+	github.com/emer/emergent v1.1.9
+	github.com/emer/etable v1.0.13
+	github.com/emer/leabra v1.1.9
+	github.com/goki/gi v1.0.14
+	github.com/goki/ki v1.0.4
+	github.com/goki/mat32 v1.0.2
+)
+```
+
+You then need to find out the different "tagged" versions of the different packages to see if there are more recent ones and if so, what they are.  To do that you can use the following commands in the terminal.  The first one lists all the different versions for each package in github.com/emer and the second command lists the different versions for the different packages in github.com/goki, where goki has the code that implements the GUI for emergent, as well as other packages such as the mat32 package.
+
+Get current version numbers of emergent packages
+
+```bash
+$ go list -m -versions github.com/emer...
+```
+
+Get current version numbers of goki packages
+
+```bash
+$ go list -m -versions github.com/goki...
+```
+
+Use the results to determine which version you want and then edit the version numbers and save the updated go.mod file. 
+ 
+The next time you build a project in your repository, it will then update the various packages in your installation to match the versions listed in go.mod.  Obviously, if you want to update the installation immediately, then simply build a project in your repository.  
