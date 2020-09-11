@@ -29,7 +29,7 @@ def TestItemCB2(recv, send, sig, data):
 
 initializes the win wrapper for the `recv` argument, which is a generic handle in this case.
 
-* Go slices and Python lists can interoperate, but sometimes you need to pass the Go slice instead of a Python list.  In this case, you can initialize a new slice like this:
+* Go slices and Python lists can often interoperate (and Python syntax can be used to access the Go slice just like a Python list), but *when calling a Go function that takes a slice argument*, you need to pass the Go slice instead of a Python list.  In this case, you can initialize a new slice like this:
 ```Python
 ss.LayStatNms  = go.Slice_string(["Hidden1", "Hidden2", "Output"])
 ```
