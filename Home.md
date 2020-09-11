@@ -19,6 +19,7 @@ Coding Simulations:
 * [[GUI]] -- misc gui tips for using [GoGi](https://github.com/goki/gi)
 * [[Embed]] -- how to embed weights, etc in an executable
 * [[Tutorial: Building Projects]] -- Overview of Building Projects
+* [[Python]] -- how to write simulations in Python.
 
 Advanced:
 * [[Threads]] -- How to allocate layers to separate processing threads (goroutines) for parallel processing
