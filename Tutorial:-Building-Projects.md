@@ -30,12 +30,11 @@
 * [Creating a Program That Can Run Without the GUI
 18](#creating-a-program-that-can-run-without-the-gui)
 * [Configuring Input DataTables 20](#configuring-input-datatables)
-* [Creating a Scalar Value Layer, using popcode: turns single scalar value
-into distributed representation 21](#creating-a-scalar-value-layer)
+* [Creating a Scalar Value Layer 21](#creating-a-scalar-value-layer)
 * [Encoding a Single Scalar Value into a Distributed Representation and
-Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation)
+Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation-and-applying-it-to-a-layer)
 * [Decoding from Scalar Value Layer to Single Scalar Value and Saving to
-Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value)
+Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
 
 # Steps in Building a Model
 
