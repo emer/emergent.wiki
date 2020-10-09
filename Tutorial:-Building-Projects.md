@@ -82,9 +82,9 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-savin
     
     2.  Learning rate on projections?
         
-        1.  Different from default for whole model?
+        1.  Should the learning rate for the whole model be different from default?
         
-        2.  Different from default for just some projections?
+        2.  Or should just some of the projections be different from default?
         
         3.  Should learning be on or off?
     
@@ -104,17 +104,19 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-savin
 
 4)  Design training and testing data.
 
-5)  Modify Training and Testing Data Tables to match the structure of
+5)  Create Training and Testing Data Tables to match the structure of
     your network
     
     1.  Manual
         
-        1.  Save as tab-delimited text file (tsv file) and then manually
-            edit Headers and entries.
+        1.  Copy an already created tab-delimited text file (tsv file), such as the one
+            in the _ra25_ program and then manually edit Headers and entries.
     
     2.  Automatic
         
-        1.  Run ConfigPats function in Animal Classification or described near end of this tutorial, that should create a table which you can then save and enter data into. Can extend to more layers.
+        1.  Run (or edit and then run) the ConfigPats function in _ra25_ example or 
+            described near end of this tutorial, that should create a tab-delimited text file (tsv) 
+            which you can then save and enter data into. Can extend to more layers.
             Currently what it does is it generate 25 rows of randomly
             generated data, with 5 X 5 Layers for both Input and Output.
             This can be modified as necessary.
@@ -131,7 +133,7 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-savin
 # Sections of Code That You Are Most Likely to Want to Modify:
 
 ### Helpful hints
-**Text editors and IDEs**. Text editors, such as BBedit (Mac only) and Sublime Text (Mac, Windows and Linux), have the ability to easily find functions, as well as doing syntax coloring. Full featured IDEs such as Xcode, GoLand, Visual Studio Code and Gide can be used to develop in Go, and Visual Studio Code, PyCharm and Gide can be used for developing in python. Gide was developed by Randy O’Reilly and was written in Go. You can get the code at https://github.com/goki/gide/ and compile it like any Go program. The other programs are commercial but most, if not all, have free versions.
+**Text editors and IDEs**. Text editors, such as BBedit (Mac only) and Sublime Text (Mac, Windows and Linux), have the ability to easily find functions, as well as doing syntax coloring (as do the Full featured IDEs). Full featured IDEs such as Xcode, GoLand, Visual Studio Code and Gide (developed by O'Reilly) can be used to develop in Go, and Visual Studio Code, PyCharm and Gide can be used for developing in python. Gide was developed by Randy O’Reilly and was written in Go. You can get the code at https://github.com/goki/gide/ and compile it like any Go program. The other programs are commercial but most, if not all, have free versions.
 
 **Warning: Reading data and weight files**. There are two ways you can configure your program to read data and weight files into an emergent project.
   
