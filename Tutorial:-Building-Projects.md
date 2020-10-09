@@ -796,6 +796,8 @@ so that it has the proper structure for the intended data. We use the
 example of the TrainEpcLog, but the basic ideas generalize to the other
 logs.
 
+This function first calculates a number of variables, such as the SSE for the current Epoch (EpcSSE), and then writes the relevant data to the TrainEpcLog.
+
 ### Example: TrainEpcLog
 ```Go
 // LogTrnEpc adds data from current epoch to the TrnEpcLog table.
@@ -900,15 +902,15 @@ for _, lnm := range ss.LayStatNms {
 
 ### Configuring a Log 
 
-This function configures the Train Epoch Log. It first gives all the
+This function configures the Train Epoch Log. If you want to record variables that are not in the example or project from which you are building this, or you want to delete variables, you need to edit this configuration function.   It first gives all the
 meta data such as the table name and then defines the etable Schema,
 which defines the structure of the table. "sch" holds the table
 structure and gives the name of the column, and the data type that will
-be stored in it, such as INT64 or FLOAT64. The first part below lists
+be stored in it, such as INT64 or FLOAT64. The first part defines a column for 
 each individual variable. It is then followed by a "for" loop that loops
 through the list of Layers in the network that you are recording
 (LayStatNms) and creates a variable for ActAvg for each layer
-(concatenates Layer name with Variable name) and specifies the data type
+(concatenates Layer name with Variable name), creates a column in the Log, specifies the data type,
 and appends this to the "sch" schema structure. The last command sets
 the Schema (structure) of the table from "sch".
 
@@ -1179,15 +1181,15 @@ program uses, with the appropriate headers and structure. There are two
 possibilities for doing so.
 
 1)  One possibility is to explicitly create the structure and column
-    names for a datatable and then create a .tsv (tab delimited text
-    file). See examples of the sim programs, such as err\_hidden, or
+    names for a datatable in a .tsv (tab delimited text
+    file) in a program like Excel or modify an existing datatable. See examples of the sim programs, such as err\_hidden, or
     ra25 for examples of the structure of a Training and Testing file,
     with appropriate headers that define the cell structure of the
     tables.
 
-2)  Can use a ConfigPats program, such as the below, to define the
+2)  Use a ConfigPats program, such as the one below, to define the
     structure of a datatable and the variables you wish to record. Also
-    see example in Animal Classification program.
+    see example in _ra25_. In the _ra25_ program, the ConfigPats function is commented out under the Config function, so the current input data file in the folder will not change.  However, if you uncommented the ConfigPats function and built the program again, then it would create a new version of the input data file. So one could follow the example in the _ra25_ program and in your own program edit ConfigPats to build the structure of an initial data file to your specification, uncomment ConfigPats, build the program and then Init the program, which should create a data table with the specified structure.  Then one could add relevant Training and Testing data to this data table. Once you have created the data table, you would then comment out ConfigPats, build the program again, and when you Init the program it should read in your new data.
 
 ```Go
 func (ss *Sim) ConfigPats() {
