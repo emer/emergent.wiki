@@ -578,14 +578,14 @@ Dogs and Cats project</span>***
 
 The Full projection does not need to be configured as it automatically connects each node in the sending layer to each node in the receiving layer.  However, other projection types, such as OneToOne do need be configured.  For example, for OneToOne you need to specify the number of connections, the starting sending node, and the starting receiving sending node.
 
-Other types of projections can be found at: 
+Other types of projections can be found in the prjn folder in: 
 
-https://github.com/emer/emergent/prjn/
+https://github.com/emer/emergent
 
 ### Definition of one to one projection
 
-This is the definition of the OneToOne projection taken from the
-emergent code: **onetoone.go**
+This is the definition of the parameters for a OneToOne projection taken from the
+emergent code found in the folder specified above: **onetoone.go**
 
 OneToOne implements point-to-point one-to-one pattern of connectivity
 between two layers
@@ -605,21 +605,9 @@ Remember emergent indices always start at 0.
 If needed, these three above parameters are defined in a program after one creates a
 NewOneToOne as in the example below
 
-```Go
-  func NewOneToOne() *OneToOne {
-
-  return &OneToOne{}
-
-  }
-
-  func (ot *OneToOne) Name() string {
-
-  return "OneToOne"
-
-  }
-```
-
 ### Setting up one to one projection in ConfigNet
+
+First we define the layers for the network. Then we define the projections that are going to be used. Finally we connect the layers.
 
 ```Go
   func (ss *Sim) ConfigNet(net *leabra.Network) {
@@ -635,14 +623,14 @@ NewOneToOne as in the example below
 
 Below we create a new onetoone projection for the connection between a NegEval layer that consists of just one node, and an Output layer that consists of two nodes.
 
-Because the single unit in NegEval is connected to just the first unit in the Output layer, one can just assume defaults. Also, because the first unit in NegEval is connected only to the first unit in Output (and vice versa) can just connect with a BidirConnectLayers as we do in the following section where we define the connections
+Because the single unit in NegEval is connected to just the first unit in the Output layer, one can just assume defaults. Also, because the first unit in NegEval is connected only to the first unit in Output (and vice versa) we can just connect with a BidirConnectLayers as we do in the following section where we connect the layers.
 
 ```Go
     neg2out := prjn.NewOneToOne()
 ```
 Here we create a new onetoone projection for the connection between the PosEval layer and the Output layer. Because the single unit in PosEval is connected to the second unit in the Output layer, we **cannot** assume the defaults. So we use RecvStart to define the starting Receiving index (which is 1, the second unit).
 
-Because the PosEval layer only has one node and the Output Layer has two and because the PosEval layer is connected to the second Output node, need to define separate projections for the Forward and Backward direction, and use the ConnectLayers command for each direction, rather than using a BidirConnectLayers.
+Because the PosEval layer only has one node and the Output Layer has two and because the PosEval layer is connected to the second Output node, we need to define separate projections for the Forward and Backward direction, and use the ConnectLayers command for each direction, rather than using a BidirConnectLayers.
 
 ```Go
      pos2out := prjn.NewOneToOne()
