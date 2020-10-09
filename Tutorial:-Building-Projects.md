@@ -519,9 +519,9 @@ And you can have additional layers, with appropriate command.
 	out := net.AddLayer2D("Output", 1, 2, emer.Target)
 ```
 
-The line below simply assigns this function to full, so that the
+The line below simply assigns the function for creating a new Full projection (fully connects the connected layers) to the variable full, so that the
 entire function name does not have to be repeatedly typed out. Could do same
-thing for other kinds of Prjn types, such as one to one.
+thing for other kinds of Prjn types, such as OneToOne.
 
 ```Go
 	full := prjn.NewFull()
@@ -668,6 +668,7 @@ func (ss *Sim) ConfigEnv() {
         ss.MaxEpcs = 50
         ss.NZeroStop = 5
     }
+   // sets Name, Description and the data file that the Training environment uses
 
     ss.TrainEnv.Nm = "TrainEnv"
     ss.TrainEnv.Dsc = "training params and state"
@@ -680,13 +681,15 @@ func (ss *Sim) ConfigEnv() {
     ss.TrainEnv.Validate()
     ss.TrainEnv.Run.Max = ss.MaxRuns // note: we are not setting epoch max -- do that manually
 
-    // sets Name, Description and the data file that the testing environment uses
+   
 ```
 
-// See ss project for example of how you would set up different
-// testing patterns that are different from the training patterns.
+See ss project for example of how you would set up different
+testing patterns that are different from the training patterns.
 
 ```Go
+ // sets Name, Description and the data file that the Testing environment uses
+
     ss.TestEnv.Nm = "TestEnv"
     ss.TestEnv.Dsc = "testing params and state"
     ss.TestEnv.Table = etable.NewIdxView(ss.Pats)
