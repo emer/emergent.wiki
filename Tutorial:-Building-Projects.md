@@ -168,8 +168,8 @@ and the Network***
 
 ### ParamSets
 
-// ParamSets is the default set of parameters -- Base is always applied, and others can be optionally
-// selected to apply on top of that
+ParamSets is the default set of parameters -- Base is always applied, and others can be optionally
+selected to apply on top of that
 
 Although this is the first major part of the program, this is not
 where I would typically start. I would first set up the simulation and
@@ -193,14 +193,14 @@ Can use type, Class or specific name when defining parameters.
 We adopt the CSS (cascading-style-sheets) standard where parameters can
 be specified in terms of the
 
-  - Name of an object (e.g., #Hidden),
+  - *Name* of an object (e.g., #Hidden),
 
   - the *Class* of an object (e.g., .TopDown -- where the class name
     TopDown is manually assigned to relevant elements), and
 
   - the *Type* of an object (e.g., Layer applies to all layers). 
 
-The **Layer Names** defined as part of creating the layers in your
+The **Layer Names** are defined as part of creating the layers in your
 network in the ConfigNet part of the program. Names of individual layers
 are always defined when you configure the network.
 
@@ -220,7 +220,7 @@ defining parameters.
 
 
 The following code sets the result of net.ConnectLayers to a variable pj and then uses SetClass to set different projections to the same class.
-Can then set unique parameters for projections that are in that class.
+Can then set unique parameters for all projections that are in that class with a single reference, instead of having to set the parameters for each projection independently.
 
 
 ```Go
@@ -310,11 +310,10 @@ nodes within a Layer.</span>
    		Prjn.Learn.
 
 Following example is from error\_driven\_hidden listing all the default parameters for the layers and projections in that model. The model  has an Input
-layer, Hidden layer and Output layer. Only kept one example of a Layer
-and one of a Projection, to simplify as they would have been duplicates.  
+layer, Hidden layer and Output layer. In the following example, only kept one example of a Layer
+and one of a Projection to simplify description, as they would have been duplicates.  
 
-Bolded options are ones that are probably of most interest to
-people.
+Bolded options are ones that are probably of most interest to people.
 
 /////////////////////////////////////////////////
 
@@ -520,15 +519,15 @@ And you can have additional layers, with appropriate command.
 	out := net.AddLayer2D("Output", 1, 2, emer.Target)
 ```
 
-the first line simply assigns this function to full, so that the
-entire name does not have to be repeatedly typed out. Could do same
+The line below simply assigns this function to full, so that the
+entire function name does not have to be repeatedly typed out. Could do same
 thing for other kinds of Prjn types, such as one to one.
 
 ```Go
 	full := prjn.NewFull()
 ```
 
-First command connects the input layer to the hidden layer,
+First command below connects the input layer to the hidden layer,
 unidirectionally. Second command connects hidden out and output layer
 bi-directionally.
 
