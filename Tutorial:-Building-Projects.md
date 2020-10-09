@@ -576,6 +576,12 @@ Dogs and Cats project</span>***
 
 ## Configuring a One to One Projection
 
+The Full projection does not need to be configured as it automatically connects each node in the sending layer to each node in the receiving layer.  However, other projection types, such as OneToOne do need be configured.  For example, for OneToOne you need to specify the number of connections, the starting sending node, and the starting receiving sending node.
+
+Other types of projections can be found at: 
+
+https://github.com/emer/emergent/prjn/
+
 ### Definition of one to one projection
 
 This is the definition of the OneToOne projection taken from the
