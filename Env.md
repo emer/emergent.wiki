@@ -64,6 +64,8 @@ These time scales are specifically NOT designed to address biological or other k
 
 * `Block` is a collection of Trials, Sequences or Events, often used in experiments when conditions are varied across blocks.
 
+* `Condition` is a collection of Blocks that share the same set of parameters -- this is intermediate between Block and Run levels.
+
 * `Epoch` is used in two different contexts.  In machine learning, it represents a collection of Trials, Sequences or Events that constitute a "representative sample" of the environment.  In the simplest case, it is the entire collection of Trials used for training.  In electrophysiology, it is a timing window used for organizing the analysis of electrode data.
 
 * `Run` is a complete run of a model / subject, from training to testing, etc.  Often multiple runs are done in an Expt to obtain statistics over initial random weights etc.
