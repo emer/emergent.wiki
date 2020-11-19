@@ -12,11 +12,17 @@ Here are some of the tradeoffs for the Go vs. Python models:
 
 * Python is much better for interactive data analysis and on-the-fly interactive coding, using Jupyter notebooks or similar such technologies.  It may be best overall to run the models in Go, and then just load and analyze the resulting data in Python separately.
 
-* Go is simpler and cleaner than Python, and thus it is relatively easy to directly translate Go -> Python, but not the other way around.  We have a tool, `gotopy`, which does this Go -> Python conversion, and the resulting .py file requires relatively few fixes to then be runnable.  Thus, if you already know Python, it is not all that difficult to learn Go, so you might want to give that a try as well.
+* Go is simpler and cleaner than Python, and thus it is relatively easy to directly translate Go -> Python, but not the other way around.  We have a tool, [gotopy](https://github.com/go-python/gotopy), which does this Go -> Python conversion, and the resulting .py file requires relatively few fixes to then be runnable.  See the [leabra gotopy](https://github.com/emer/leabra/tree/master/python/gotopy) directory for an optimized tool specifically for converting leabra-based models.  Thus, if you already know Python, it is not all that difficult to learn Go, so you might want to give that a try as well.
 
 # Examples
 
 All the examples in `leabra/examples` have corresponding .py files, as do all the [CCN textbook simulations](https://github.com/CompCogNeuro/sims).  These provide the best starting point for your own models, just as is the case for the .go versions.
+
+See the eTorch package for how to run [PyTorch](https://pytorch.org) neural networks using the emergent NetView GUI -- you can also use Python to integrate PyTorch and Leabra models for example.  The examples there include the AlexNet DCNN vision model, which is fun to actually be able to see running.
+
+# etable
+
+See [etable pyet](https://github.com/emer/etable/tree/master/examples/pyet) for example code for converting between the Go `etable.Table` and `numpy`, `torch`, and `pandas` table structures.  All of the converted projects rely on `etable` because it provides a complete GUI interface for viewing and manipulating the data, but it is easy to convert any of these tables into Python-native formats (and copy back-and-forth).  The `pyet` python library has the necessary routines.
 
 # Key Tips
 
