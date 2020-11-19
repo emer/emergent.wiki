@@ -1,6 +1,7 @@
 # MPI: Message Passing Interface
 
-* MPI docs: https://www.open-mpi.org/doc/
+* MPI official docs: https://www.open-mpi.org/doc/
+* eMPI repository: https://github.com/emer/empi
 * MPI in emergent (leabra) example: https://github.com/emer/leabra/tree/master/examples/mpi
 
 MPI is a widely-supported high-speed communication protocol for distributed memory parallel processing.
