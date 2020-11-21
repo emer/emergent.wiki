@@ -536,7 +536,14 @@ bi-directionally.
 	net.BidirConnectLayers(hid, out, full)
 ```
 
-This is an example of a command that helps position the layers in the
+If you want to create an *inhibitory connection* between two layers, then you would do it by using *emer.Inhib* in the statement for connecting two layers as follows:
+
+```Go
+        net.ConnectLayers(inp, hid, full, emer.Inhib)
+```
+
+
+The following is an example of a command that helps position the layers in the
 3D Network view. Documentation on Github gives more detailed information on these commands. More
 detailed instructions can be found in the emergent/relpos/rel.go file in
 Github. Provides all the relevant options.
@@ -652,7 +659,7 @@ Because the PosEval layer only has one node and the Output Layer has two and bec
 
   ```Go 
   func (ss *Sim) ConfigEnv() {
-  ````
+  ```
 
 This is where you would config the training (and testing environment),
 giving information about training and testing tables.
