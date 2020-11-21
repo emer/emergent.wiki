@@ -528,7 +528,7 @@ thing for other kinds of Prjn types, such as OneToOne.
 ```
 
 First command below connects the input layer to the hidden layer,
-unidirectionally. Second command connects hidden out and output layer
+unidirectionally. Second command connects hidden and output layers
 bi-directionally.
 
 ```Go
