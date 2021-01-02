@@ -24,6 +24,7 @@ Coding Simulations:
 Advanced:
 * [[Threads]] -- How to allocate layers to separate processing threads (goroutines) for parallel processing
 * [[MPI]] -- Message Passing Interface distributed memory computation
+* [[Parallel Runs]] -- How to run multiple runs in parallel (e.g., on a compute cluster)
 * [[Compartments]] -- how to treat different Prjns as separate neural compartments
 
 Misc:
