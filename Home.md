@@ -26,6 +26,7 @@ Advanced:
 * [[MPI]] -- Message Passing Interface distributed memory computation
 * [[Parallel Runs]] -- How to run multiple runs in parallel (e.g., on a compute cluster)
 * [[Compartments]] -- how to treat different Prjns as separate neural compartments
+* [[GPU]] -- graphical processing unit computation
 
 Misc:
 * [[Rationale]] -- Narrative rationale for developing new version of emergent in Go.
