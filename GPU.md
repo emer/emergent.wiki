@@ -13,4 +13,5 @@ The problem with Vulkan is that it is very low-level, "close to the metal", so i
 * Blog about Vulkan compute: https://raphlinus.github.io/gpu/2020/04/30/prefix-sum.html
 * and his resources: https://raphlinus.github.io/gpu/2020/02/12/gpu-resources.html
 
+I will probably add a Vulkan rendering system in GoGi (started on it originally before switching to OpenGL), and with that experience, should be able to make a good compute infrastructure.
 
