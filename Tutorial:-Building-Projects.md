@@ -1252,22 +1252,21 @@ func (ss *Sim) ConfigPats() {
 ### Encoding a Single Scalar Value into a Distributed Representation and Applying It to a Layer.
 
 \[Based on John Rohrlich's code for encoding scalar value layers (popcode)]
+This is a description for how to create a oneD scalar layer, e.g, 1 X N or N X 1. 
+Other function for TwoD.
 
 
 
 1)  Define Tensors for popcode layers in the Sim struct. Note that these
     are defined below code as Input Tensors. No reason they cannot be
-    used to define a Target Tensor. Also, don't have to define 4, only
-    define what you need.
+    used to define a Target Tensor, with a different name. Also, don't have to define 2, 
+    can define as few or as many as you want.
 
 ```Go
     InOneTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
     InTwoTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 
-    InThreeTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
-
-    InFourTsr *etensor.Float32 `view:"-" desc:"for holding layer values"`
 ```
 
 2)  Include Function to construct the Tensors, if they don't already
@@ -1293,18 +1292,6 @@ func (ss *Sim) ConfigInputTsrs() {
 
 }
 
-      if ss.InThreeTsr == nil {
-
-         ss.InThreeTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
-
-}
-
-       if ss.InFourTsr == nil {
-
-          ss.InFourTsr = etensor.NewFloat32([]int{11, 1}, nil, nil)
-
-}
-
 }
 ```
 3)  Make sure the call to construct the tensors (e.g., ConfigInputTsrs()
@@ -1317,9 +1304,10 @@ func (ss *Sim) ConfigInputTsrs() {
     whatever you would like and typically different from name of tensor.
     This name is how you refer to Layer.
 
-5)  0 to 1 values that are the input data for the layer are in an
-    appropriate column (Named with Layer name) in the training etable,
-    as a two dimensional, 1 X 1 cell
+5)  0 to 1 values that are the input data for the layer are in a
+    Named column (Named with Layer name) in the training etable,
+    in the first element of a two dimensional cell with the same size as the network layer. 
+    That is, if the network layer is 11 X 1, then the cell should have a 11 X 1 size
 
 6)  Apply values to network, as in the modified ApplyInputs function
     below
@@ -1338,11 +1326,16 @@ pc set to popcode.OneD{}.
 pc.Defaults sets defaults for popcode functions; can be found in
 popcode.go file.
 
-v := float32(pats.FloatVal1D(0)) \[turns single value Tensor in
+v := float32(pats.FloatVal1D(0)) \[reads the first element in the Tensor in
 pats into float32 single value]
 
-pc.Encode(&ss.InOneTsr.Values, v, 11) [encodes float32 value in v
-into an 11 element tensor which is then applied to the relevant network.
+// Encode generates a pattern of activation of given size to encode given value.
+// n must be 2 or more. pat slice will be constructed if len != n.
+// If add == false (use Set const for clarity), values are set to pattern
+// else if add == true (Add), then values are added to any existing,
+// for encoding additional values in same pattern.
+pc.Encode(&ss.InOneTsr.Values, v, 11, add) [encodes float32 value in v
+into an 11 element tensor which is then applied to the relevant network. add is a boolean, which should be replaced with 'false' if values are to be set to the pattern, and replaced with 'true', if values are added to existing values. Probably would typically set to 'false'.
 Encode needs the & prepended to indicate that this is a pointer to an
 underlying value.
 
@@ -1363,7 +1356,7 @@ necessary if always
 
      pc.Defaults()
 
-     lays := []string{"InputOne", "InputTwo", "InputThree", "InputFour", "Output"}
+     lays := []string{"InputOne", "InputTwo", "Output"}
 
      for _, lnm := range lays {
 
@@ -1393,25 +1386,7 @@ necessary if always
 
 }
 
-      if ly.Nm == "InputThree" {
-
-            v := float32(pats.FloatVal1D(0))
-
-            pc.Encode(&ss.InThreeTsr.Values, v, 11)
-
-            ly.ApplyExt(ss.InThreeTsr)
-
-}
-
-       if ly.Nm == "InputFour" {
-
-             v :=float32(pats.FloatVal1D(0))
-
-             pc.Encode(&ss.InFourTsr.Values, v, 11)
-
-             ly.ApplyExt(ss.InFourTsr)
-
-}
+     
 
      if ly.Nm == "Output" {
 
