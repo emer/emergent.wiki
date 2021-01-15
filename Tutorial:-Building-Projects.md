@@ -1329,7 +1329,8 @@ popcode.go file.
 ```Go
 v := float32(pats.FloatVal1D(0)) 
 ```
-\[reads the first element in the Tensor inpats into float32 single value]
+\[reads the first element in the Tensor in pats into float32 single value]
+
 ```Go
 // Encode generates a pattern of activation of given size to encode given value.
 // n must be 2 or more. pat slice will be constructed if len != n.
@@ -1340,8 +1341,7 @@ v := float32(pats.FloatVal1D(0))
 
 pc.Encode(&ss.InOneTsr.Values, v, 11, add) 
 ```
-[encodes float32 value in v into an 11 element tensor which is then applied to the relevant network. add is a boolean, which should be replaced with 'false' if values are to be set to the pattern, and replaced with 'true', if values are added to existing values. Would typically set add to 'false'. Encode needs the & prepended to indicate that this is a pointer to an
-underlying value.
+Encodes float32 value in v into an 11 element tensor (depends on size of layer) which is then applied to the relevant network. add is a boolean, which should be replaced with 'false' if values are to be set to the pattern, and replaced with 'true', if values are added to existing values. Would typically set add to 'false'. Encode needs the & prepended to indicate that this is a pointer to an underlying value.
 
 Note that ly.ApplyExt uses a Tensor name without the & prepended as
 the value is not being modified.
