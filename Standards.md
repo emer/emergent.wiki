@@ -6,6 +6,7 @@ These are focused on spiking models and defining ODE-level model descriptions:
 * PyNN: https://neuralensemble.org/PyNN/
 * nest: https://www.nest-simulator.org -- based on PyNN
 * BMTK Allen Institute: https://alleninstitute.github.io/bmtk/ -- includes SONATA data format
+* ModCI: https://github.com/ModECI/MDF
 
 # Backprop neural networks
 
