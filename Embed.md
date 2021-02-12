@@ -10,12 +10,9 @@ There are many forks of the original version of this program -- the one we use i
 
 * https://github.com/shuLhan/go-bindata
 
-Install using the GOPATH method:
+Install:
 ```bash
-$ go get github.com/shuLhan/go-bindata
-$ cd ~/go/src/github.com/shuLhan/go-bindata
-$ cd cmd/go-bindata
-$ go install  # installs into ~/go/bin -- assuming that is on your PATH
+$ go get github.com/shuLhan/go-bindata/...
 ```
 
 Then you just run it *in your simulation directory*, with a list of files to encode:
