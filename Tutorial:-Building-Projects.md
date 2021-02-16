@@ -1207,12 +1207,14 @@ func (ss *Sim) ConfigPats() {
 
      dt.SetMetaData("desc", "Training patterns")
 
-// define name of Columns/Layers (Column and corresponding Layer need to have identical names) 
-// and dimensions. Last element in this section, the 25 defines the number
-// of rows to be generated in the DataTable.
+// define name of Columns/Layers (Column in the datatable and corresponding Layer in the Network 
+// need to have identical names), dimensions and shapes. 
+// This piece of the Input and Output definitions **[]int{5, 5}** defines the dimensions of the layers
+// Here it is defining layers that are 5 X 5, but you can make layers any shape that makes sense.
+
+// Last element in this section, the 25 defines the number of rows to be generated in the DataTable.
 
 // Can add additional Columns/Layers here
-
       dt.SetFromSchema(etable.Schema{
 
          {"Name", etensor.STRING, nil, nil},
