@@ -469,11 +469,15 @@ var ParamSets = params.Sets{
 	type Sim struct { 
 ```
 
-This defines which variables are part of the simulation data structure
-(struct), as well as defining which variables show up in the control
-panel in NetView. Many of the variables listed here can be accessed or
-modified in the left hand panel in NetView, depending on settings. These
-variables might also have to be modified or defined elsewhere.
+Sim encapsulates the entire simulation model, defining which variables are part of the simulation data structure
+(struct). All functionality is defined as methods on this struct.  This structure keeps all relevant
+state information organized and available without having to pass everything around
+as arguments to methods.
+
+It also defines which variables show up in the control panel in NetView. Many of the variables listed here can be accessed or
+modified in the left hand panel in NetView, depending on settings. (note the view tags
+for the fields which provide hints to how things should be displayed).
+Definitions of view tags can be found at https://github.com/goki/gi and in the associated Wiki
 
 If you modify an existing project, you probably don't have to do much
 here or with New, except for making sure you add any new layers you
