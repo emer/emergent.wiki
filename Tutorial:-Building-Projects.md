@@ -143,6 +143,8 @@ Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-savin
 
 https://github.com/emer/emergent/wiki/Embed
 
+**Note:** As of go version 1.16, embed functionality is built into the language definition and the technique in the Wiki is no longer required, although it should still work.
+
 
 It is important to be aware that the *ra25* example reads in data from an external file, whereas most, if not all, of the sims for the textbook embed the data and weights in the executable. This difference has critical implications for how you execute a project once it is compiled.  
 
