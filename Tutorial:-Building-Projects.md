@@ -324,6 +324,7 @@ Bolded options are ones that are probably of most interest to people.
 **Layer**: Input
 
 Act: {	
+
   **XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function**
    	    
   OptThresh: { Send: 0.1 Delta: 0.005 }
@@ -387,7 +388,9 @@ distribution and variance of distribution.
 
 // whether weights are rescaled, Abs is absolute scaling of a weight, Rel is relative to other projections.
 
-**Learn: {Learn: true Lrate: 0.04 LrateInit: 0.04}**
+Learn: {
+
+**Learn: true Lrate: 0.04 LrateInit: 0.04}**
 // whether Learning ison, learning rate, and starting value if changing learning rate over
 training.
 
