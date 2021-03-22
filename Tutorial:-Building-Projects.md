@@ -323,7 +323,8 @@ Bolded options are ones that are probably of most interest to people.
 
 **Layer**: Input
 
-Act: {	**XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function**
+Act: {	
+  **XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function**
    	    
   OptThresh: { Send: 0.1 Delta: 0.005 }
   	 
@@ -351,15 +352,15 @@ Act: {	**XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of
 
 Inhib: {
 
-**Layer: { On: true Gi: 1.3 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
-// whether inhibition is on in a layer, and the amount of inhibition.
+  **Layer: { On: true Gi: 1.3 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
+  // whether inhibition is on in a layer, and the amount of inhibition.
 
-**Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
-// same parameters for pools of units
+  **Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
+  // same parameters for pools of units
 
-Self: { On: false Gi: 0.4 Tau: 1.4 }
+  Self: { On: false Gi: 0.4 Tau: 1.4 }
 
-ActAvg: { Init: 0.5 Fixed: true UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
+  ActAvg: { Init: 0.5 Fixed: true UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
 
 }
 
