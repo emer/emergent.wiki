@@ -265,7 +265,9 @@ Layers that are members of this class.
 	sp2.SetClass("Spatial")
 ```
 
-Set projections to a class when BidirConnectLayers is used. The first
+##### Set projections to a class when BidirConnectLayers is used. 
+
+The first
 variable in the assignment statement below, spob1, is assigned the value
 of the projection from sp1 to ob1 and the second variable is assigned to
 the value of the projection from ob1 to sp1. Then you can set each
@@ -389,7 +391,7 @@ distribution and variance of distribution.
 training.
 
 **XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }**
-// whether both Hebbian and error correcting learning are used.
+// whether both Hebbian and error correcting learning are used. **See the Paramset example below for how to set parameters for Hebbian, error-correcting learning and combined.**
 
   WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
@@ -448,12 +450,11 @@ var ParamSets = params.Sets{
 	},
 	}},
 
-{Name: "ErrorDriven", Desc: "Error-driven-only learning params",
-	Sheets: params.Sheets{
+{Name: "ErrorDriven", Desc: "Error-driven-only learning params", Sheets: params.Sheets{
 
 	"Network": &params.Sheet{
 
-	{Sel: "Prjn", Desc: "",
+	        {Sel: "Prjn", Desc: "",
 			Params: params.Params{
 				"Prjn.Learn.XCal.MLrn": "1",
 				"Prjn.Learn.XCal.SetLLrn": "true",
@@ -462,6 +463,16 @@ var ParamSets = params.Sets{
 	}},
 	},
 	}},
+
+{Name: "Hebb+ErrorDriven", Desc: "Mixed Hebbian and error-correcting learning params", Sheets: params.Sheets{
+	"Network": &params.Sheet{
+
+	        {Sel: "Prjn", Desc: "",
+			Params: params.Params{
+				"Prjn.Learn.XCal.MLrn":    "1",
+				"Prjn.Learn.XCal.SetLLrn": "false",
+				"Prjn.Learn.XCal.LLrn":    "1",
+ 
 ```
 
 
