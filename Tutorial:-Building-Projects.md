@@ -313,9 +313,8 @@ nodes within a Layer.</span>
 
    		Prjn.Learn.
 
-Following example is from error\_driven\_hidden listing all the default parameters for the layers and projections in that model. The model  has an Input
-layer, Hidden layer and Output layer. In the following example, only kept one example of a Layer
-and one of a Projection to simplify description, as they would have been duplicates.  
+Following lists all the default parameters for the layers and projections in that model. In the following example, have one example of a Layer
+and one of a Projection to simplify description.  
 
 Bolded options are ones that are probably of most interest to people.
 
