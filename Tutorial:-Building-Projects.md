@@ -353,7 +353,7 @@ Act: {
 
 Inhib: {
 
-  **Layer: { On: true Gi: 1.3 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
+  **Layer: { On: true Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
   // whether inhibition is on in a layer, and the amount of inhibition.
 
   **Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
@@ -361,7 +361,7 @@ Inhib: {
 
   Self: { On: false Gi: 0.4 Tau: 1.4 }
 
-  ActAvg: { Init: 0.5 Fixed: true UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
+  ActAvg: { Init: 0.15 Fixed: false UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
 
 }
 
@@ -399,9 +399,9 @@ training.
 
   WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
-  Norm: { On: false DecayTau: 1000 NormMin: 0.001 LrComp: 0.15 Stats: false }
+  Norm: { On: true DecayTau: 1000 NormMin: 0.001 LrComp: 0.15 Stats: false }
 
-**Momentum: { On: false MTau: 10 LrComp: 0.1 }**
+**Momentum: { On: true MTau: 10 LrComp: 0.1 }**
 
   WtBal: { On: false AvgThr: 0.25 HiThr: 0.4 HiGain: 4 LoThr: 0.4 LoGain: 6 }
 
