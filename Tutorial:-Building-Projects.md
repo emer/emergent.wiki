@@ -351,12 +351,9 @@ Act: {
 
 NoNoise // NoNoise means no noise added
 
-VmNoise // VmNoise means noise is added to the membrane potential.
-	// IMPORTANT: this should NOT be used for rate-code (NXX1) activations,
-	// because they do not depend directly on the vm -- this then has no effect
+VmNoise // VmNoise means noise is added to the membrane potential.IMPORTANT: this should NOT be used for rate-code (NXX1) activations,because they do not depend directly on the vm -- this then has no effect
 
-GeNoise // GeNoise means noise is added to the excitatory conductance (Ge).
-	// This should be used for rate coded activations (NXX1
+GeNoise // GeNoise means noise is added to the excitatory conductance (Ge). This should be used for rate coded activations (NXX1
 
 ActNoise  // ActNoise means noise is added to the final rate code activation
 	
