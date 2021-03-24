@@ -339,7 +339,29 @@ Act: {
   Clamp: { Hard: true Range: { Min: 0 Max: 0.95 } Gain: 0.2 Avg: false AvgGain: 0.2 }
   	 
   **Noise: { Dist: Uniform Mean: 0 Var: 0 Par: 0 Type: NoNoise Fixed: true }**
-  	 
+
+******************************************************************************
+**Dist** Different distributions
+
+**Uniform**:  Mean, Var     **Gaussian**: Mean, Var	    **Binomial**: Mean, Par, Var
+**Poisson**:  Mean, Var	**Gamma**:    Mean, Var, Par.   **Beta**:     Mean, Var, Par
+******************************************************************************
+******************************************************************************
+**Noise**. Different types of noise
+
+NoNoise // NoNoise means no noise added
+
+VmNoise // VmNoise means noise is added to the membrane potential.
+	// IMPORTANT: this should NOT be used for rate-code (NXX1) activations,
+	// because they do not depend directly on the vm -- this then has no effect
+
+GeNoise // GeNoise means noise is added to the excitatory conductance (Ge).
+	// This should be used for rate coded activations (NXX1
+
+ActNoise  // ActNoise means noise is added to the final rate code activation
+	
+GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitatory conductance values
+******************************************************************************		 
   VmRange: { Min: 0 Max: 2 }
   	 
   KNa: { On: false Rate: 0.8 Fast: { On: true Rise: 0.05 Max: 0.1 Tau: 50}
