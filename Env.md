@@ -4,6 +4,8 @@
 
 [Env](https://godoc.org/github.com/emer/emergent/env#Env) in the [env](https://godoc.org/github.com/emer/emergent/env) package defines an `interface` for environments, which determine the nature and sequence of State inputs to a model (and Action responses from the model that affect the environment).  An environment's States evolve over time and thus the Env is concerned with defining and managing time as well as space (States).  Indeed, in the limit of extreme realism, the environment is an *actual* physical environment (e.g., for a robot), or a [[VirtEnv]] virtual environment for simulated robots.
 
+See the [Envs](https://github.com/emer/envs) repository for a number of standalone environments of more complexity.
+
 The advantage of using a common interface across models is that it makes it easier to mix-and-match environments with models.  In well-defined **paradigms**, a single common interface can definitely encompass a wide variety of environments, as demonstrated by the [Open AI Gym](https://gym.openai.com/docs/), which also provides a great template our interface.  Unfortunately, they chose the term "Observation" instead of "State" for what you get from the environment, but otherwise our interface should be compatible overall, and we definitely intend to provide a wrapper interface to the Gym (which is written in Python).  Relative to the Gym, our `Env` provides a much richer framework for managing different time scales, and having the environment manage all of that for a model is a major practical advantage of using this interface.
 
 # Terminology
