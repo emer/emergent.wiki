@@ -154,7 +154,7 @@ It is important to be aware that the *ra25* example reads in data from an extern
 
 - **Read from embedded data**: If you have embedded the data in the executable, then you do not need the ./  . You can either type the projectname at the command line or double click on the binary/executable.
 
-***One other reminder***: When you type `go build filename.go` at the command line when you are in the relevant folder it will build **only** that file.  But many of the projects rely on multiple *go* files that need to be compiled into a single executable. If you compile only the single file, the build process will typically give you an error. To compile all the files in a folder into a single executable you should type simply `go build` which will compile everything into a single executable with the name of the main project file.  
+***One other reminder***: When you type `go build filename.go` at the command line when you are in the relevant folder it will build **only** that file.  But many of the projects rely on multiple *go* files that need to be compiled into a single executable. If you compile only the single file, the build process will typically give you an error. To compile all the files in a folder into a single executable you should type simply `go build` which will compile everything into a single executable with the name of the folder.  
 
 ## Comments at the Beginning of the File
 
