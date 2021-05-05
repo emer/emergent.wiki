@@ -425,9 +425,7 @@ training.
 
 }
 ```Go
-// ParamSets is the default set of parameters -- Base is always
-applied, and others can be optionally
-
+// ParamSets is the default set of parameters -- Base is always applied, and others can be optionally
 // selected to apply on top of that
 
 var ParamSets = params.Sets{
