@@ -19,7 +19,7 @@ It is a good idea to also install our version of the `stringer` utility, which i
 We're assuming you've read the discussion of go modules in the GoGi install page.  In contrast to prior instructions, **we now recommend you just use go modules!** -- it is much easier for "end user" use..
 
 ```bash
-$ cd <anywhere you want to install>  # you can put the code anywhere you want!
+$ cd <anywhere you want to install>  # you can put the code anywhere you want! Although we strongly suggest you install in the same directory as the GoGi code
 $ git clone https://github.com/emer/leabra   # makes a leabra directory 
 $ cd leabra/examples/ra25
 $ go build    # this installs all the dependencies for you!  do *not* type go get ./...
