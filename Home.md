@@ -7,6 +7,7 @@ Getting Started:
 End-user Help:
 * [[NetView]] -- tips for using the network viewer
 * [[Tutorials]] -- helpful guides
+* [[Projects]] -- collections of simulations providing useful examples and science of neural modeling
 
 Coding Simulations:
 * [[Design]] -- overall design notes.
