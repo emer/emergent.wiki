@@ -2,9 +2,9 @@
 
 This wiki provides an umbrella wiki for all `emer` projects.  The `emergent` repository itself does not contain directly runnable code (except for tests) -- it serves as a toolkit for other specific algorithms.
 
-Currently the only implemented one is in the `leabra` repository.  Thus, you need to install that to see how emergent works.
+The `leabra` `axon` and `etorch` repositories contain implementations of `emergent` for specific algorithms -- thus, you need to install one of them to see how emergent works.
 
-In general, `emergent` works by compiling programs into executables which you then run like any other executable.  This is very different from the C++ version of emergent which was a single monolithic program attempting to have all functionality built-in.  Instead, the new model is the more prevalent approach of writing more specific code to achieve more specific goals, which is more flexible and allows individuals to be more in control of their own destiny..
+In general, `emergent` works by compiling programs into executables which you then run like any other executable.  This is very different from the C++ version of emergent [cemer](https://github.com/emer/cemer) which was a single monolithic program attempting to have all functionality built-in.  Instead, the new model is the more prevalent approach of writing more specific code to achieve more specific goals, which is more flexible and allows individuals to be more in control of their own destiny..
 
 # First, install GoGi
 
@@ -52,7 +52,7 @@ $ cd mycode
 $ cp ~/emer/leabra/examples/ra25/ra25.go .
 $ cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
 $ go mod init github.com/emer/mycode   # making up a fake package name here -- use your own github!
-# After you do 'go mod init' you will probably get the following in your terminal
+# After you do 'go mod init' you will probably get the following in your terminal (for more recent go versions)
 $ go: to add module requirements and sums:
 	go mod tidy
 # if so, type in:
@@ -61,12 +61,13 @@ $ go mod tidy
 $ go build
 $ ./mycode &   # the program will be named after the directory!  not the .go file (see below)
 ```
-Several points to keep in mind about what `go mod init` is doing in the above, when you set things up for your own model. (Note that `mycode` in the following refers to whatever you called the directory).
 
-1. What `go mod init` (followed by `go mod tidy`) is doing at that point is looking at the `go` code for the `ra25.go` project in your `mycode` directory (or whatever you called it) and then creating and initializing the `go.mod` file to list all the dependencies that are called by the `go` code in the `mycode` directory. At the same time it creates a `go.sum` file.
-1. If you update your emergent installation, as described below, building the `ra25` code (or another project below the `go.mod` file in the file hierarchy) at this point updates the `go.mod` file with a list of new versions of the dependencies used by `ra25`. 
-1. Once you do `go mod init` followed by `go mod tidy` you can create a separate `ra25` folder within the `mycode` directory and move the `ra25` code into that and then use `mycode` as a repository for any other new projects you want to work on. You should leave `go.mod` and `go.sum` at the top level within the mycode directory and not in the ra25 file. When you do that, when you create any other new project in the `mycode` directory, building the new code will search upward in the directory until it finds a `go.mod` file
-1. In the `go mod init` instruction above, the package name is completely arbitrary, unless you want another program to be able to import this package.  If all you are doing is creating projects and importing from other packages, the name can be arbitrary.  However, it would make sense to give it a meaningful name, especially if you think that anyone else would ever want to find your package, say if you made it available on your git.hub. For example: github.com/read/mycode.  It is not a good idea to give this package the same name as any other package.
+Several points to keep in mind about what `go mod init` and `go mod tidy` are doing in the above, when you set things up for your own model. (Note that `mycode` in the following refers to whatever you called the directory).
+
+1. `go mod init` creates the `go.mod` and `go.sum` files that keep track of the versions of the other go packages that your program depends on, while `go mod tidy` looks through the `go` code in your `mycode` directory (or whatever you called it) to find all the dependencies and add them to the `go.mod` and `go.sum` files (`go.mod` is human readable and editable, with just the package names and versions, while `go.sum` contains checksums to verify the packages for security purposes.
+1. As of more recent go versions, `go build` no longer automatically updates the `go.mod` file, so if your dependencies change, you will need to separately run `go mod tidy`, or you can type `go build -mod=mod` to allow it to update go.mod.  You should add `go.mod` and `go.sum` to git -- the reason `go` no longer automatically updates these files is because the best practice is to intentionally update and commit these changes as needed, rather than have these changes take place incidentally.
+1. A single top-level `go.mod` file applies to all directories under it.  For example, once you do `go mod init` followed by `go mod tidy` you can create a separate `ra25` folder within the `mycode` directory and move the `ra25` code into that and then use `mycode` as a repository for any other new projects you want to work on. You should leave `go.mod` and `go.sum` at the top level within the mycode directory and not in the ra25 file. When you do that, when you create any other new project in the `mycode` directory, building the new code will search upward in the directory until it finds a `go.mod` file
+1. In the `go mod init` instruction above, the package name is completely arbitrary, unless you want another program to be able to import this package.  If all you are doing is creating projects and importing from other packages, the name can be arbitrary.  However, it would make sense to give it a meaningful name, especially if you think that anyone else would ever want to find your package, say if you made it available on your github. For example: `github.com/read/mycode`.  It is not a good idea to give this package the same name as any other package.
 
 
 
