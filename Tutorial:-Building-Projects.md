@@ -831,10 +831,14 @@ func (ss *Sim) ApplyInputs(en env.Env) {
 
 ## Modifying or Configuring Logs
 
-For all logs there is a Config function that defines the structure of
+For all logs there is a configuration function, such as `ConfigTrnEpcLog`, that defines the structure of
 the table (Schema) and what variables will be recorded. Then there is a
 separate function that actually runs data collection to put data in the
-logs. In the following we first describe the function that writes data
+logs. 
+
+**NOTE:** The configuration function for a log must be called in the `Config`function. If you are just modifying a log, this should already be in the `Config` function.  However, if you are defining a new log, such as one that records at the Cycle level, this must be added to the `Config` function
+
+In the following we first describe the function that writes data
 to a log table and we then describe the function that configures the log
 so that it has the proper structure for the intended data. We use the
 example of the TrainEpcLog, but the basic ideas generalize to the other
