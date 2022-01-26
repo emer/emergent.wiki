@@ -49,9 +49,9 @@ Here's an example for starting a new project with ra25.go, in a top-level "mycod
 $ cd ~/
 $ mkdir mycode
 $ cd mycode
-$ cp ~/emer/leabra/examples/ra25/ra25.go .
+$ cp ~/emer/leabra/examples/ra25/ra25.go .  # you will need to replace emer in this and the following copy command with the directory your leabra installation is in.
 $ cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
-$ go mod init github.com/emer/mycode   # making up a fake package name here -- use your own github!
+$ go mod init mycode   # making up a fake package name here, call it what you want
 # After you do 'go mod init' you will probably get the following in your terminal (for more recent go versions)
 $ go: to add module requirements and sums:
 	go mod tidy
@@ -67,7 +67,7 @@ Several points to keep in mind about what `go mod init` and `go mod tidy` are do
 1. `go mod init` creates the `go.mod` and `go.sum` files that keep track of the versions of the other go packages that your program depends on, while `go mod tidy` looks through the `go` code in your `mycode` directory (or whatever you called it) to find all the dependencies and add them to the `go.mod` and `go.sum` files (`go.mod` is human readable and editable, with just the package names and versions, while `go.sum` contains checksums to verify the packages for security purposes.
 1. As of more recent go versions, `go build` no longer automatically updates the `go.mod` file, so if your dependencies change, you will need to separately run `go mod tidy`, or you can type `go build -mod=mod` to allow it to update go.mod.  You should add `go.mod` and `go.sum` to git -- the reason `go` no longer automatically updates these files is because the best practice is to intentionally update and commit these changes as needed, rather than have these changes take place incidentally.
 1. A single top-level `go.mod` file applies to all directories under it.  For example, once you do `go mod init` followed by `go mod tidy` you can create a separate `ra25` folder within the `mycode` directory and move the `ra25` code into that and then use `mycode` as a repository for any other new projects you want to work on. You should leave `go.mod` and `go.sum` at the top level within the mycode directory and not in the ra25 file. When you do that, when you create any other new project in the `mycode` directory, building the new code will search upward in the directory until it finds a `go.mod` file
-1. In the `go mod init` instruction above, the package name is completely arbitrary, unless you want another program to be able to import this package.  If all you are doing is creating projects and importing from other packages, the name can be arbitrary.  However, it would make sense to give it a meaningful name, especially if you think that anyone else would ever want to find your package, say if you made it available on your github. For example: `github.com/read/mycode`.  It is not a good idea to give this package the same name as any other package.
+1. In the `go mod init` instruction above, the package name is completely arbitrary, unless you want another program to be able to import this package.  If all you are doing is creating projects and importing from other packages, the name can be arbitrary.  However, it would make sense to give it a meaningful name, especially if you think that anyone else would ever want to find your package, say if you made it available on your github. For example: `github.com/sjread/mycode`.  It is not a good idea to give this package the same name as any other package.
 
 
 
