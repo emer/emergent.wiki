@@ -44,7 +44,8 @@ In general, the last version of each should be mutually compatible, but sometime
 
 To make your own simulations, copy the `ra25.go` code to your own repository, and modify accordingly.  Also see the [CCN Textbook sims](https://github.com/CompCogNeuro/sims) for many other examples -- finding the closest example in there is probably the best place to start.
 
-Here's an example for starting a new project with ra25.go, in a top-level "mycode" directory (you can pick your own name for the directory). Note: you will typically need to replace the 'emer' in the two *cp* (copy) commands with the folder name that your leabra installation is in:
+Here's an example for starting a new project with ra25.go, in a top-level "mycode" directory (you can pick your own name for the directory). Note: you will typically need to replace the 'emer' in the two *cp* (copy) commands with the folder name that your leabra installation is in. Also, it is essential that you put a . at the end of the cp commands. That tells the command to copy into your current directory. If you leave off the . then nothing will be copied into your directory.
+
 ```bash
 $ cd ~/
 $ mkdir mycode
