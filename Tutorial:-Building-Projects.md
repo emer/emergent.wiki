@@ -1695,3 +1695,133 @@ func (ss *Sim) ConfigTstTrlLog(dt *etable.Table) {
 }
 ```
 
+## Lesioning Layers and Neurons (from Dyslexia program)
+
+
+### Individual Commands
+
+
+**// Lesion proportion of the Neurons in a layer**
+```Go
+net.LayerByName("LayerName").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+```
+
+        prop – proportion of neurons to lesion, ranges from 0 to 1
+
+
+**// Lesion entire Layer by Name**
+
+```Go
+net.LayerByName("LayerName").SetOff(true)
+```
+
+**// UnLesion entire Layer by Name**
+
+```Go
+net.LayerByName("LayerName").SetOff(false)
+```
+
+**// Unlesion all Layers in a Network**
+
+```Go
+net.LayersSetOff(false)
+```
+
+**// Unlesion all Neurons in a Network**
+
+```Go
+net.UnLesionNeurons()
+```
+
+
+**// Function that would lesion specified units in a Layer. LesionUnit lesions given unit number in given layer by setting all weights to 0**
+
+```Go
+func (ss *Sim) LesionUnit(lay *leabra.Layer, unx, uny int) {
+	ui := etensor.Prjn2DIdx(&lay.Shp, false, uny, unx)
+	rpj := lay.RecvPrjns()
+	for _, pji := range *rpj {
+		pj := pji.(*leabra.Prjn)
+		nc := int(pj.RConN[ui])
+		st := int(pj.RConIdxSt[ui])
+		for ci := 0; ci < nc; ci++ {
+			rsi := pj.RSynIdx[st+ci]
+			sy := &pj.Syns[rsi]
+			sy.Wt = 0
+			pj.Learn.LWtFmWt(sy)
+		}
+	}
+}
+```
+
+### Functions that are useful for doing multiple things with one function call.
+	Taken from the dyslexia sim, where one can choose which layers to network and what proportion of neurons to lesion
+
+	Function that insures that all Layers and neurons are not lesioned. Can use to insure that you are always starting with a fully intact network before you do any lesioning.
+	
+```Go
+func (ss *Sim) UnLesionNet(net *leabra.Network) {
+	net.LayersSetOff(false)
+	net.UnLesionNeurons()
+	net.InitActs()
+}
+```
+
+**LesionNet does lesion of network with given proportion of neurons damaged**
+**0 < prop < 1.**
+```Go
+func (ss *Sim) LesionNet(les LesionTypes, prop float32) {
+	net := ss.Net
+	lesStep := float32(0.1)
+	if les == AllPartial {
+		for ls := OShidden; ls < AllPartial; ls++ {
+			for prp := lesStep; prp < 1; prp += lesStep {
+				ss.UnLesionNet(net)
+				ss.LesionNetImpl(net, ls, prp)
+				ss.TestAll()
+			}
+		}
+	} else {
+		ss.UnLesionNet(net)
+		ss.LesionNetImpl(net, les, prop)
+	}
+}
+```
+
+#### Function that uses a switch statement to decide which Layers to lesion, or to lesion a proportion of the neurons in a layer.
+
+```Go
+func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32) {
+	ss.Lesion = les
+	ss.LesionProp = prop
+	switch les {
+	case NoLesion:
+	case SemanticsFull:
+		net.LayerByName("OShidden").SetOff(true)
+		net.LayerByName("Semantics").SetOff(true)
+		net.LayerByName("SPhidden").SetOff(true)
+	case DirectFull:
+		net.LayerByName("OPhidden").SetOff(true)
+
+	case OShidden:
+		net.LayerByName("OShidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+
+	case SPhidden:
+		net.LayerByName("SPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+
+	case OPhidden:
+		net.LayerByName("OPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+	case OShidDirectFull:
+		net.LayerByName("OPhidden").SetOff(true)
+		net.LayerByName("OShidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+	case SPhidDirectFull:
+		net.LayerByName("OPhidden").SetOff(true)
+		net.LayerByName("SPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+	case OPhidSemanticsFull:
+		net.LayerByName("OShidden").SetOff(true)
+		net.LayerByName("Semantics").SetOff(true)
+		net.LayerByName("SPhidden").SetOff(true)
+		net.LayerByName("OPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+	}
+}
+```
