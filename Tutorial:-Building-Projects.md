@@ -37,6 +37,7 @@ Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-re
 Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
 * [Lesioning Layers and Neurons (from Dyslexia program)](#lesioning-layers-and-neurons)
 
+
 # Steps in Building a Model
 
 1)  Decide what you are going to model
