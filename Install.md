@@ -44,13 +44,14 @@ In general, the last version of each should be mutually compatible, but sometime
 
 To make your own simulations, copy the `ra25.go` code to your own repository, and modify accordingly.  Also see the [CCN Textbook sims](https://github.com/CompCogNeuro/sims) for many other examples -- finding the closest example in there is probably the best place to start.
 
-Here's an example for starting a new project with ra25.go, in a top-level "mycode" directory (you can pick your own name for the directory). Note: you will typically need to replace the 'emer' in the two *cp* (copy) commands with the folder name that your leabra installation is in. Also, it is essential that you put a . at the end of the cp commands. That tells the command to copy into your current directory. If you leave off the . then nothing will be copied into your directory.
+Here's an example for starting a new project with ra25.go, in a top-level "mycode" directory (you can pick your own name for the directory). Note: you will typically need to replace the 'emer' in the three *cp* (copy) commands with the folder name that your leabra installation is in. Also, it is essential that you put a . at the end of the cp commands. That tells the command to copy into your current directory. If you leave off the . then nothing will be copied into your directory.
 
 ```bash
 $ cd ~/
 $ mkdir mycode
 $ cd mycode
-$ cp ~/emer/leabra/examples/ra25/ra25.go .  # you will need to replace emer in this and the following copy command with the directory your leabra installation is in.
+$ cp ~/emer/leabra/examples/ra25/ra25.go .  # you will need to replace emer in this and the following cp (copy) commands with the directory your leabra installation is in.
+$ cp ~/emer/leabra/examples/ra25/logitems.go . #This is the definition of the different logs. (Check and make sure this is in the directory.  Recently added, but not in older versions of ra25.)
 $ cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
 $ go mod init mycode   # making up a fake package name here, call it what you want
 # After you do 'go mod init' you will probably get the following in your terminal (for more recent go versions)
