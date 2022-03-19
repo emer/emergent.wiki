@@ -343,23 +343,25 @@ and one of a Projection to simplify description.
   *Noise: { Dist: Uniform Mean: 0 Var: 0 Par: 0 Type: NoNoise Fixed: true }*
 
 ******************************************************************************
-**Dist** Different distributions
+     **Dist** Different distributions
 
-**Uniform**:  Mean, Var     **Gaussian**: Mean, Var	    **Binomial**: Mean, Par, Var
-**Poisson**:  Mean, Var	**Gamma**:    Mean, Var, Par.   **Beta**:     Mean, Var, Par
+     Uniform:  Mean, Var     Gaussian: Mean, Var	    Binomial: Mean, Par, Var
+     Poisson:  Mean, Var.    Gamma:    Mean, Var, Par.      Beta:     Mean, Var, Par
 ******************************************************************************
 ******************************************************************************
-**Noise**. Different types of noise
+     **Noise**. Different types of noise
 
-NoNoise // NoNoise means no noise added
+     NoNoise // NoNoise means no noise added
 
-VmNoise // VmNoise means noise is added to the membrane potential.IMPORTANT: this should NOT be used for rate-code (NXX1) activations,because they do not depend directly on the vm -- this then has no effect
+     VmNoise // VmNoise means noise is added to the membrane potential.IMPORTANT: this should NOT be used for rate-code    
+     (NXX1) activations,because they do not depend directly on the vm -- this then has no effect
 
-GeNoise // GeNoise means noise is added to the excitatory conductance (Ge). This should be used for rate coded activations (NXX1
+     GeNoise // GeNoise means noise is added to the excitatory conductance (Ge). This should be used for rate coded 
+     activations (NXX1
 
-ActNoise  // ActNoise means noise is added to the final rate code activation
+     ActNoise  // ActNoise means noise is added to the final rate code activation
 	
-GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitatory conductance values
+     GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitatory conductance values
 ******************************************************************************		 
   VmRange: { Min: 0 Max: 2 }
   	 
@@ -367,8 +369,7 @@ GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitato
   	 
   Dt: 0.02 } Med: { On: true Rise: 0.02 Max: 0.1 Tau: 200 Dt: 0.005 }
   	 
-  Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001
-} }
+  Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001} }
 }
 
 **Inhib:** {
@@ -384,6 +385,7 @@ GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitato
   ActAvg: { Init: 0.15 Fixed: false UseExtAct: false UseFirst: true Tau: 100 Adjust: 1 }
 
 }
+
 
 **Learn:** {
 
@@ -404,9 +406,13 @@ GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitato
 // randomly initialized starting weights, shape of distribution, mean of
 distribution and variance of distribution.
 
+
+
 **WtScale:** *{ Abs: 1 Rel: 1}*
 
 // whether weights are rescaled, Abs is absolute scaling of a weight, Rel is relative to other projections.
+
+
 
 **Learn:** {
 
