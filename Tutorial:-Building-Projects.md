@@ -318,29 +318,29 @@ nodes within a Layer.</span>
 Following lists all the default parameters for the layers and projections in that model. In the following example, have one example of a Layer
 and one of a Projection to simplify description.  
 
-Bolded options are ones that are probably of most interest to people.
+*Italicized* options are ones that are probably of most interest to people.
 
 /////////////////////////////////////////////////
 
 **Layer**: Input
 
-Act: {	
+**Act:** {	
 
-  **XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function**
+  *XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function*
    	    
   OptThresh: { Send: 0.1 Delta: 0.005 }
   	 
- **Init: { Decay: 1 Vm: 0.4 Act: 0 Ge: 0 } // Decay indicates proportion of activation that decays trial to trial**
+ *Init: { Decay: 1 Vm: 0.4 Act: 0 Ge: 0 } // Decay indicates proportion of activation that decays trial to trial*
        
   Dt: { Integ: 1 VmTau: 3.3 GTau: 1.4 AvgTau: 200 }
    	
-  **Gbar: { E: 1 L: 0.1 I: 1 K: 1 } // conductances, especially important are excitatory and inhibitiory**
+  *Gbar: { E: 1 L: 0.1 I: 1 K: 1 } // conductances, especially important are excitatory and inhibitory*
   	 
   Erev: { E: 1 L: 0.3 I: 0.25 K: 0.25 }
   	 
   Clamp: { Hard: true Range: { Min: 0 Max: 0.95 } Gain: 0.2 Avg: false AvgGain: 0.2 }
   	 
-  **Noise: { Dist: Uniform Mean: 0 Var: 0 Par: 0 Type: NoNoise Fixed: true }**
+  *Noise: { Dist: Uniform Mean: 0 Var: 0 Par: 0 Type: NoNoise Fixed: true }*
 
 ******************************************************************************
 **Dist** Different distributions
@@ -371,12 +371,12 @@ GeMultNoise // GeMultNoise means that noise is multiplicative on the Ge excitato
 } }
 }
 
-Inhib: {
+**Inhib:** {
 
-  **Layer: { On: true Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
+  *Layer: { On: true Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }*
   // whether inhibition is on in a layer, and the amount of inhibition.
 
-  **Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }**
+  *Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }*
   // same parameters for pools of units
 
   Self: { On: false Gi: 0.4 Tau: 1.4 }
@@ -385,7 +385,7 @@ Inhib: {
 
 }
 
-Learn: {
+**Learn:** {
 
   ActAvg: { SSTau: 2 STau: 2 MTau: 10 LrnM: 0.1 Init: 0.15 }
 
@@ -399,29 +399,29 @@ Learn: {
 
 **Prjn**: InputToHidden
 
-**WtInit: { Dist: Uniform Mean: 0.5 Var: 0.25 Par: 0 Sym: true}**
+**WtInit:** *{ Dist: Uniform Mean: 0.5 Var: 0.25 Par: 0 Sym: true}*
 
 // randomly initialized starting weights, shape of distribution, mean of
 distribution and variance of distribution.
 
-**WtScale: { Abs: 1 Rel: 1}**
+**WtScale:** *{ Abs: 1 Rel: 1}*
 
 // whether weights are rescaled, Abs is absolute scaling of a weight, Rel is relative to other projections.
 
-Learn: {
+**Learn:** {
 
-**Learn: true Lrate: 0.04 LrateInit: 0.04}**
+*Learn:* true Lrate: 0.04 LrateInit: 0.04}*
 // whether Learning ison, learning rate, and starting value if changing learning rate over
 training.
 
-**XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }**
+*XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }*
 // whether both Hebbian and error correcting learning are used. **See the Paramset example below for how to set parameters for Hebbian, error-correcting learning and combined.**
 
   WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
   Norm: { On: true DecayTau: 1000 NormMin: 0.001 LrComp: 0.15 Stats: false }
 
-**Momentum: { On: true MTau: 10 LrComp: 0.1 }**
+*Momentum: { On: true MTau: 10 LrComp: 0.1 }*
 
   WtBal: { On: false AvgThr: 0.25 HiThr: 0.4 HiGain: 4 LoThr: 0.4 LoGain: 6 }
 
