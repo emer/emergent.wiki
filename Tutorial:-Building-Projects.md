@@ -369,7 +369,8 @@ and one of a Projection to simplify description.
   	 
   Dt: 0.02 } Med: { On: true Rise: 0.02 Max: 0.1 Tau: 200 Dt: 0.005 }
   	 
-  Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001} }
+  Slow: { On: true Rise: 0.001 Max: 1 Tau: 1000 Dt: 0.001} 
+}
 }
 
 **Inhib:** {
