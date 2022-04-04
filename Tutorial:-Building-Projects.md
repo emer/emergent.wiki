@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Steps in Building a Model 2](#steps-in-building-a-model)
-* [Sections of Code That You Are Most Likely to Want to Modify:
+* [Sections of Code That You Are Most Likely to Want to Modify
 3](#sections-of-code-that-you-are-most-likely-to-want-to-modify)
 * [Comments at the Beginning of the File
 3](#comments-at-the-beginning-of-the-file)
@@ -31,10 +31,8 @@
 18](#creating-a-program-that-can-run-without-the-gui)
 * [Configuring Input DataTables 20](#configuring-input-datatables)
 * [Creating a Scalar Value Layer 21](#creating-a-scalar-value-layer)
-* [Encoding a Single Scalar Value into a Distributed Representation and
-Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation-and-applying-it-to-a-layer)
-* [Decoding from Scalar Value Layer to Single Scalar Value and Saving to
-Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
+* [Encoding a Single Scalar Value into a Distributed Representation and Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation-and-applying-it-to-a-layer)
+* [Decoding from Scalar Value Layer to Single Scalar Value and Saving to Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
 * [Lesioning Layers and Neurons (from Dyslexia program)](#lesioning-layers-and-neurons-(from-dyslexia-program))
 
 
