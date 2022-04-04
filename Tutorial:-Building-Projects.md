@@ -34,6 +34,7 @@
 * [Encoding a Single Scalar Value into a Distributed Representation and Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation-and-applying-it-to-a-layer)
 * [Decoding from Scalar Value Layer to Single Scalar Value and Saving to Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
 * [Lesioning Layers and Neurons (from Dyslexia program)](#lesioning-layers-and-neurons-(from-dyslexia-program))
+* [Creating Drop Down Menus](#creating-drop-down-menus)
 
 
 # Steps in Building a Model
@@ -1830,5 +1831,282 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 		net.LayerByName("SPhidden").SetOff(true)
 		net.LayerByName("OPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
 	}
+}
+```
+
+
+
+*****************************************************************************************
+# Creating Drop Down Menus
+
+
+### Use **stringer** to create a set of Enums that can be used in switch statements to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined.
+
+This code is taken from the error_driven_combo sim.
+
+Similar logic can be used to create Enums for switch statements to do other things. 
+
+*****************************************************************************************
+
+## Define the types
+
+### First define the type
+
+**PatsType is the type of training patterns. Refers to different data files**
+
+```go
+type PatsType int32
+```
+### Call the stringer program
+**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer.**
+
+```Go
+//go:generate stringer -type=PatsType
+
+
+var KiT_PatsType = kit.Enums.AddEnum(PatsTypeN, kit.NotBitFlag, nil)
+
+func (ev PatsType) MarshalJSON() ([]byte, error)  { return kit.EnumMarshalJSON(ev) }
+func (ev *PatsType) UnmarshalJSON(b []byte) error { return kit.EnumUnmarshalJSON(ev, b) }
+
+const (
+	// Easy patterns can be learned by Hebbian learning
+	Easy PatsType = iota
+
+	// Hard patterns can only be learned with error-driven learning
+	Hard
+
+	// Impossible patterns require error-driven + a hidden layer
+	Impossible
+
+	// Lines patterns
+	Lines2
+
+	PatsTypeN
+)
+
+```
+
+
+
+
+### First define the type
+
+**LearnType is the type of learning to use. Applies different parameters.**
+
+```Go
+type LearnType int32
+```
+
+### Call the stringer program
+
+```Go
+//go:generate stringer -type=LearnType
+
+var KiT_LearnType = kit.Enums.AddEnum(LearnTypeN, kit.NotBitFlag, nil)
+
+func (ev LearnType) MarshalJSON() ([]byte, error)  { return kit.EnumMarshalJSON(ev) }
+func (ev *LearnType) UnmarshalJSON(b []byte) error { return kit.EnumUnmarshalJSON(ev, b) }
+
+const (
+	Hebbian LearnType = iota
+	ErrorDriven
+	ErrorHebbIn
+	LearnTypeN
+)
+```
+
+
+## In paramset need to define parameters for different types of learning in different sheets.
+
+**See error_driven_combo for an example.**
+
+**Example ParamSet from error_driven_combo is below. Make sure that you define the Learn and Pats variable in the Sim struct and also define the 
+different datatables you are going to select with the PatsType drop down menu.**
+
+
+## Define struc variables
+
+```Go
+type Sim struct {
+	Net          *leabra.Network   `view:"no-inline" desc:"the network -- click to view / edit parameters for layers, prjns, etc"`
+	Learn        LearnType         `desc:"select which type of learning to use"`
+	Pats         PatsType          `desc:"select which type of patterns to use"`
+	Easy         *etable.Table     `view:"no-inline" desc:"easy training patterns -- can be learned with Hebbian"`
+	Hard         *etable.Table     `view:"no-inline" desc:"hard training patterns -- require error-driven"`
+	Impossible   *etable.Table     `view:"no-inline" desc:"impossible training patterns -- require error-driven + hidden layer"`
+	Lines2       *etable.Table     `view:"no-inline" desc:"lines training patterns"`
+	........
+	
+```
+
+## Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct.
+
+**New creates new blank elements and initializes defaults**
+
+```Go
+func (ss *Sim) New() {
+	ss.Net = &leabra.Network{}
+	ss.Learn = ErrorDriven
+	ss.Pats = Lines2
+	ss.Easy = &etable.Table{}
+	ss.Hard = &etable.Table{}
+	ss.Impossible = &etable.Table{}
+	ss.Lines2 = &etable.Table{}
+......
+
+```
+
+
+
+## This function is used to change the defined training and testing table.
+
+### Make sure it is called in both Init function and in NewRun function.
+### This insures that after you have used the dropdown menu to specify new datatables, that the TraineEnv and TestEnv are properly set, once you have hit the Init button to initialize the network or have hit the Run button to start a new run.
+
+
+```Go
+func (ss *Sim) UpdateEnv() {
+	switch ss.Pats {
+	case Easy:
+		ss.TrainEnv.Table = etable.NewIdxView(ss.Easy)
+		ss.TestEnv.Table = etable.NewIdxView(ss.Easy)
+	case Hard:
+		ss.TrainEnv.Table = etable.NewIdxView(ss.Hard)
+		ss.TestEnv.Table = etable.NewIdxView(ss.Hard)
+	case Impossible:
+		ss.TrainEnv.Table = etable.NewIdxView(ss.Impossible)
+		ss.TestEnv.Table = etable.NewIdxView(ss.Impossible)
+	case Lines2:
+		all := etable.NewIdxView(ss.Lines2)
+		splits, _ := split.Permuted(all, []float64{.9, .1}, []string{"Train", "Test"})
+		ss.TrainEnv.Table = splits.Splits[0]
+		ss.TestEnv.Table = splits.Splits[1]
+
+		//	ss.TrainEnv.Table =  splits.Splits[0]//etable.NewIdxView(ss.Lines2)
+		//	ss.TestEnv.Table =  splits.Splits[1]//etable.NewIdxView(ss.Lines2)
+
+	}
+}
+
+```
+
+
+## Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
+
+### Params setting
+
+
+SetParams sets the params for "Base" and then current ParamSet. 
+
+If sheet is empty, then it applies all avail sheets (e.g., Network, Sim) otherwise just the named sheet
+
+If setMsg = true then we output a message for each param that was set.
+
+These different parameter sets are defined at the beginning of the program in the ParamSet.
+
+See after this function for example in error_driven_hidden.
+
+```Go
+
+func (ss *Sim) SetParams(sheet string, setMsg bool) error {
+	if sheet == "" {
+		// this is important for catching typos and ensuring that all sheets can be used
+		ss.Params.ValidateSheets([]string{"Network", "Sim"})
+	}
+	err := ss.SetParamsSet("Base", sheet, setMsg)
+	if ss.ParamSet != "" && ss.ParamSet != "Base" {
+		sps := strings.Fields(ss.ParamSet)
+		for _, ps := range sps {
+			err = ss.SetParamsSet(ps, sheet, setMsg)
+		}
+	}
+
+	switch ss.Learn {
+	case Hebbian:
+		ss.SetParamsSet("Hebbian", sheet, setMsg)
+	case ErrorDriven:
+		ss.SetParamsSet("ErrorDriven", sheet, setMsg)
+	case ErrorHebbIn:
+		ss.SetParamsSet("ErrorHebbIn", sheet, setMsg)
+	}
+	return err
+}
+```
+
+### ParamSets is the default set of parameters -- Base is always applied, and others can be optionally selected to apply on top of that
+
+```Go
+var ParamSets = params.Sets{
+	{Name: "Base", Desc: "these are the best params", Sheets: params.Sheets{
+		"Network": &params.Sheet{
+			{Sel: "Prjn", Desc: "no extra learning factors",
+				Params: params.Params{
+					"Prjn.Learn.Norm.On":     "false",
+					"Prjn.Learn.Momentum.On": "false",
+					"Prjn.Learn.WtBal.On":    "false",
+				}},
+			{Sel: "Layer", Desc: "needs some special inhibition and learning params",
+				Params: params.Params{
+					"Layer.Learn.AvgL.Gain":    "1.5", // this is critical! 2.5 def doesn't work
+					"Layer.Inhib.Layer.Gi":     "1.3",
+					"Layer.Inhib.ActAvg.Init":  "0.5",
+					"Layer.Inhib.ActAvg.Fixed": "true",
+					"Layer.Act.Gbar.L":         "0.1",
+				}},
+			{Sel: ".Back", Desc: "top-down back-projections MUST have lower relative weight scale, otherwise network hallucinates",
+				Params: params.Params{
+					"Prjn.WtScale.Rel": "0.3",
+				}},
+		},
+	}},
+	{Name: "Hebbian", Desc: "Hebbian-only learning params", Sheets: params.Sheets{
+		"Network": &params.Sheet{
+			{Sel: "Prjn", Desc: "",
+				Params: params.Params{
+					"Prjn.Learn.XCal.MLrn":    "0",
+					"Prjn.Learn.XCal.SetLLrn": "true",
+					"Prjn.Learn.XCal.LLrn":    "1",
+				}},
+		},
+	}},
+	{Name: "ErrorDriven", Desc: "Error-driven-only learning params", Sheets: params.Sheets{
+		"Network": &params.Sheet{
+			{Sel: "Prjn", Desc: "",
+				Params: params.Params{
+					"Prjn.Learn.XCal.MLrn":    "1",
+					"Prjn.Learn.XCal.SetLLrn": "true",
+					"Prjn.Learn.XCal.LLrn":    "0",
+				}},
+		},
+	}},
+}
+```
+
+
+
+
+
+
+
+
+### Make sure that OpenPats or OpenPatAsset is set to read in all the datatables that you need for the different variables you have defined.
+
+Note that in the following it uses the OpenPatAsset command which reads data from the 
+compiled code.  The code for reading from an external data file is commented out.
+
+```Go
+func (ss *Sim) OpenPats() {
+	//	patgen.ReshapeCppFile(ss.Easy, "easy.dat", "easy.tsv")                   // one-time reshape
+	//	patgen.ReshapeCppFile(ss.Hard, "hard.dat", "hard.tsv")                   // one-time reshape
+	//	patgen.ReshapeCppFile(ss.Impossible, "impossible.dat", "impossible.tsv") // one-time reshape
+	ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training patterns")
+	// err := ss.Easy.OpenCSV("easy.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Hard, "hard.tsv", "Hard", "Hard Training patterns")
+	// err = ss.Hard.OpenCSV("hard.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Impossible, "impossible.tsv", "Impossible", "Impossible Training patterns")
+	// err = ss.Impossible.OpenCSV("impossible.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Lines2, "lines2out1.tsv", "Lines2", "Lines2 Training patterns")
+	// err = ss.Lines2.OpenCSV("lines2out1.tsv", etable.Tab)
 }
 ```
