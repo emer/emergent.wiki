@@ -1840,11 +1840,18 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 # Creating Drop Down Menus
 
 
-### Use **stringer** to create a set of Enums that can be used in switch statements to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined.
+### Use the **stringer program** to create a set of Enums that can be used in switch statements that can be linked to drop-down menus in the gui.
+
+The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. 
 
 This code is taken from the error_driven_combo sim.
 
-Similar logic can be used to create Enums for switch statements to do other things. 
+First, make sure that you have followed the instructions on the GoGi install page to install the stringer function.  The following instruction should work
+
+```go install GitHub.com/goki/stringer@latest```
+
+
+
 
 *****************************************************************************************
 
@@ -1859,6 +1866,15 @@ type PatsType int32
 ```
 ### Call the stringer program
 **Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer.**
+
+However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create.
+
+```stringer -type=PatsType```
+
+this should create a go file called something like: patstype_string.go
+when you build the program, this code will be part of the executable.
+
+***Here is how to use go:generate within the main package. See above if this does not seem to work.***
 
 ```Go
 //go:generate stringer -type=PatsType
