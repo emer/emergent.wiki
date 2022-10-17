@@ -33,7 +33,7 @@
 * [Creating a Scalar Value Layer 21](#creating-a-scalar-value-layer)
 * [Encoding a Single Scalar Value into a Distributed Representation and Applying It to a Layer 21](#encoding-a-single-scalar-value-into-a-distributed-representation-and-applying-it-to-a-layer)
 * [Decoding from Scalar Value Layer to Single Scalar Value and Saving to Data File 23](#decoding-from-scalar-value-layer-to-single-scalar-value-and-saving-to-data-file)
-* [Lesioning Layers and Neurons (from Dyslexia program)](#lesioning-layers-and-neurons-(from-dyslexia-program))
+* [Lesioning Layers and Neurons (from Dyslexia program)](#lesioning-layers-and-neurons-from-dyslexia-program)
 * [Creating Drop Down Menus](#creating-drop-down-menus)
 
 
@@ -1703,13 +1703,13 @@ func (ss *Sim) ConfigTstTrlLog(dt *etable.Table) {
 }
 ```
 
-## Lesioning Layers and Neurons (from Dyslexia program)
+## Lesioning Layers and Neurons (from Dyslexia program).
 
 
 ### Individual Commands
 
 
-**// Lesion proportion of the Neurons in a layer**
+**Lesion proportion of the Neurons in a layer**
 ```Go
 net.LayerByName("LayerName").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
 ```
@@ -1717,32 +1717,32 @@ net.LayerByName("LayerName").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
         prop – proportion of neurons to lesion, ranges from 0 to 1
 
 
-**// Lesion entire Layer by Name**
+**Lesion entire Layer by Name**
 
 ```Go
 net.LayerByName("LayerName").SetOff(true)
 ```
 
-**// UnLesion entire Layer by Name**
+**UnLesion entire Layer by Name**
 
 ```Go
 net.LayerByName("LayerName").SetOff(false)
 ```
 
-**// Unlesion all Layers in a Network**
+**Unlesion all Layers in a Network**
 
 ```Go
 net.LayersSetOff(false)
 ```
 
-**// Unlesion all Neurons in a Network**
+**Unlesion all Neurons in a Network**
 
 ```Go
 net.UnLesionNeurons()
 ```
 
 
-**// Function that would lesion specified units in a Layer. LesionUnit lesions given unit number in given layer by setting all weights to 0**
+**Function that would lesion specified units in a Layer. LesionUnit lesions given unit number in given layer by setting all weights to 0**
 
 ```Go
 func (ss *Sim) LesionUnit(lay *leabra.Layer, unx, uny int) {
@@ -1763,9 +1763,12 @@ func (ss *Sim) LesionUnit(lay *leabra.Layer, unx, uny int) {
 ```
 
 ### Functions that are useful for doing multiple things with one function call.
-	Taken from the dyslexia sim, where one can choose which layers to network and what proportion of neurons to lesion
 
-	Function that insures that all Layers and neurons are not lesioned. Can use to insure that you are always starting with a fully intact network before you do any lesioning.
+Taken from the dyslexia sim, where one can choose which layers to turn off and what proportion of neurons in a specific layer to lesion
+
+**UnLesionNet insures that all Layers and neurons are not lesioned.** 
+
+Can use to insure that you are always starting with a fully intact network before you do any lesioning.
 	
 ```Go
 func (ss *Sim) UnLesionNet(net *leabra.Network) {
