@@ -337,6 +337,8 @@ and one of a Projection to simplify description.
    	
   *Gbar: { E: 1 L: 0.1 I: 1 K: 1 } // conductances, especially important are excitatory and inhibitory*
   	 
+  **Example**: Layer.Act.Gbar.E
+
   Erev: { E: 1 L: 0.3 I: 0.25 K: 0.25 }
   	 
   Clamp: { Hard: true Range: { Min: 0 Max: 0.95 } Gain: 0.2 Avg: false AvgGain: 0.2 }
@@ -379,6 +381,8 @@ and one of a Projection to simplify description.
   *Layer: { On: true Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }*
   // whether inhibition is on in a layer, and the amount of inhibition.
 
+  **Example**: Layer.Inhib.Layer.Gi
+
   *Pool: { On: false Gi: 1.8 FF: 1 FB: 1 FBTau: 1.4 MaxVsAvg: 0 FF0: 0.1 }*
   // same parameters for pools of units
 
@@ -408,13 +412,13 @@ and one of a Projection to simplify description.
 // randomly initialized starting weights, shape of distribution, mean of
 distribution and variance of distribution.
 
-
+**Example**: Prnj.WtInit.Mean
 
 **WtScale:** *{ Abs: 1 Rel: 1}*
 
 // whether weights are rescaled, Abs is absolute scaling of a weight, Rel is relative to other projections.
 
-
+**Example**: Prjn.WtScale.Abs
 
 **Learn:** {
 
@@ -422,8 +426,15 @@ distribution and variance of distribution.
 // whether Learning ison, learning rate, and starting value if changing learning rate over
 training.
 
+**Example**: Prjn.Learn.Learn
+
+**Example**: Prjn.Learn.Lrate
+
+
 *XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }*
 // whether both Hebbian and error correcting learning are used. **See the Paramset example below for how to set parameters for Hebbian, error-correcting learning and combined.**
+
+**Example**: Prjn.Learn.XCal.MLrn
 
   WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
