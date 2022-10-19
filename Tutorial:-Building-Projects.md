@@ -178,6 +178,8 @@ Although this is the first major part of the program, this is not
 where I would typically start. I would first set up the simulation and
 configure the Network.
 
+The ParamSet starts with: 
+
 ```Go
 var ParamSets = params.Sets{
 ```
@@ -187,13 +189,11 @@ projects that shows both Default and nondefault Params for a program).
 
 Following the defaults is the description of how to define parameters.
 
-Regardless of whether you use type, class or specific name in referring
-to a layer or projection, you use the same statement to set parameters.
-See examples below, or in ra25 or various sims for the textbook.
+In defining parameters, you can specify the type of object such as Layer or Projection (Prjn), the specific name of an object, such as Input, Hidden, etc. or the class of an object, such as the type of Projection or the Type of Layer.  You can explicitly define a class of Layers or Projections, so that you can define the parameters just for the objects in that class, without having to name each one explicitly.  How to do that will be defined below.
 
-Can use type, Class or specific name when defining parameters.
+Regardless of whether you use type, class or specific name in referring to a layer or projection, you use the same statement to set parameters. See examples below, or in ra25 or various sims for the textbook.
 
-We adopt the CSS (cascading-style-sheets) standard where parameters can
+In defining the parameters, we adopt the CSS (cascading-style-sheets) standard where parameters can
 be specified in terms of the
 
   - *Name* of an object (e.g., #Hidden),
@@ -217,7 +217,11 @@ the ConfigNet part of the program. Note that you do not have to define a
 *Class* unless you need to refer to that *Class* later, such as in
 defining parameters.
 
-#### An example from the bg.go project
+.Back, .Forward and .Lateral are already defined *Classes* of
+projections, that are applied to a particular projection when the
+ConnectLayer command is used. They can also be used in the ParamSet to set parameters for those classes.
+
+#### An example from the bg.go project for defining Projections to be members of the same Class
 
 ##### Set different projections to be members of the same class
 
@@ -237,7 +241,7 @@ Can then set unique parameters for all projections that are in that class with a
 	pj.SetClass("PFCFixed")
 ```
 
-#### Example from attn.go project
+#### Example from attn.go project for setting layers to a class and for setting specific projections, within a bidirectional connection, to the same class.
 
 ##### Set layers to a class:
 
@@ -268,8 +272,7 @@ Layers that are members of this class.
 
 ##### Set projections to a class when BidirConnectLayers is used. 
 
-The first
-variable in the assignment statement below, spob1, is assigned the value
+The first variable in the assignment statement below, spob1, is assigned the value
 of the projection from sp1 to ob1 and the second variable is assigned to
 the value of the projection from ob1 to sp1. Then you can set each
 projection to a different class.*
@@ -291,28 +294,25 @@ concatenating "SendingLayerName" + To + "ReceivingLayerName" (e.g.,
 InputToHidden). Names of a Projection can also be explicitly defined in
 the ConfigNet part of the program.
 
-.Back, .Forward and .Lateral are already defined *Classes* of
-projections, that are applied to a particular projection when the
-ConnectLayer command is used.
 
 #### These are the general classes of parameters for Layer and Prjn.
 
 <span class="underline">These specify parameters for Layers and for the
 nodes within a Layer.</span>
 
-   		Layer.Act.
+   		Layer.Act.    *Sets different parameters of the activation function*
 
-  		Layer.Inhib.
+  		Layer.Inhib.  *Sets different parameters for Inhibition*
 
-   		Layer.Learn.
+   		Layer.Learn.  *Sets some specialized parameters for learning, but not the main ones.*
 
 <span class="underline">These specify parameters for Projections.</span>
 
-   		Prjn.WtInit.
+   		Prjn.WtInit.   *Sets different parameters for the initial weights on projections.*
 
-   		Prjn.WtScale.
+   		Prjn.WtScale.  *Sets parameters for scaling the weights on the projections.*
 
-   		Prjn.Learn.
+   		Prjn.Learn.    *Sets the core learning parameters.*
 
 Following lists all the default parameters for the layers and projections in that model. In the following example, have one example of a Layer
 and one of a Projection to simplify description.  
@@ -327,6 +327,8 @@ and one of a Projection to simplify description.
 
   *XX1: { Thr: 0.5 Gain: 100 NVar: 0.005 VmActThr: 0.01 } // parameters of activation function*
    	    
+  **Example**: Layer.Act.XX1.Gain
+
   OptThresh: { Send: 0.1 Delta: 0.005 }
   	 
  *Init: { Decay: 1 Vm: 0.4 Act: 0 Ge: 0 } // Decay indicates proportion of activation that decays trial to trial*
