@@ -2023,6 +2023,29 @@ func (ss *Sim) UpdateEnv() {
 
 ```
 
+### Make sure that OpenPats or OpenPatAsset is set to read in all the datatables that you need for the different variables you have defined.
+
+Note that in the following it uses the OpenPatAsset command which reads data from the 
+compiled code.  The code for reading from an external data file is commented out.
+
+```Go
+func (ss *Sim) OpenPats() {
+	//	patgen.ReshapeCppFile(ss.Easy, "easy.dat", "easy.tsv")                   // one-time reshape
+	//	patgen.ReshapeCppFile(ss.Hard, "hard.dat", "hard.tsv")                   // one-time reshape
+	//	patgen.ReshapeCppFile(ss.Impossible, "impossible.dat", "impossible.tsv") // one-time reshape
+	ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training patterns")
+	// err := ss.Easy.OpenCSV("easy.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Hard, "hard.tsv", "Hard", "Hard Training patterns")
+	// err = ss.Hard.OpenCSV("hard.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Impossible, "impossible.tsv", "Impossible", "Impossible Training patterns")
+	// err = ss.Impossible.OpenCSV("impossible.tsv", etable.Tab)
+	ss.OpenPatAsset(ss.Lines2, "lines2out1.tsv", "Lines2", "Lines2 Training patterns")
+	// err = ss.Lines2.OpenCSV("lines2out1.tsv", etable.Tab)
+}
+```
+
+
+
 
 ## Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
 
@@ -2122,23 +2145,4 @@ var ParamSets = params.Sets{
 
 
 
-### Make sure that OpenPats or OpenPatAsset is set to read in all the datatables that you need for the different variables you have defined.
 
-Note that in the following it uses the OpenPatAsset command which reads data from the 
-compiled code.  The code for reading from an external data file is commented out.
-
-```Go
-func (ss *Sim) OpenPats() {
-	//	patgen.ReshapeCppFile(ss.Easy, "easy.dat", "easy.tsv")                   // one-time reshape
-	//	patgen.ReshapeCppFile(ss.Hard, "hard.dat", "hard.tsv")                   // one-time reshape
-	//	patgen.ReshapeCppFile(ss.Impossible, "impossible.dat", "impossible.tsv") // one-time reshape
-	ss.OpenPatAsset(ss.Easy, "easy.tsv", "Easy", "Easy Training patterns")
-	// err := ss.Easy.OpenCSV("easy.tsv", etable.Tab)
-	ss.OpenPatAsset(ss.Hard, "hard.tsv", "Hard", "Hard Training patterns")
-	// err = ss.Hard.OpenCSV("hard.tsv", etable.Tab)
-	ss.OpenPatAsset(ss.Impossible, "impossible.tsv", "Impossible", "Impossible Training patterns")
-	// err = ss.Impossible.OpenCSV("impossible.tsv", etable.Tab)
-	ss.OpenPatAsset(ss.Lines2, "lines2out1.tsv", "Lines2", "Lines2 Training patterns")
-	// err = ss.Lines2.OpenCSV("lines2out1.tsv", etable.Tab)
-}
-```
