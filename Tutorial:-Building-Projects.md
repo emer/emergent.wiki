@@ -1858,7 +1858,7 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 
 ### Use the **stringer program** to create a set of Enums that can be used in switch statements that can be linked to drop-down menus in the gui.
 
-The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. 
+The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. A particularly good example, is the dyslexia sim, in which you can use drop down menus to choose to lesion the network in various different way.  The dyslexia example, for choosing different lesion types is described in the immediately preceding section.
 
 This code is taken from the error_driven_combo sim.
 
@@ -1873,17 +1873,17 @@ First, make sure that you have followed the instructions on the GoGi install pag
 
 ## Define the types
 
-### First define the type
+### First define the type at the beginning of the go file. See examples such as the error_driven_combo sim.  
 
-**PatsType is the type of training patterns. Refers to different data files**
+**PatsType is the type of training patterns. Refers to different data file. *NOTE* The name of the type is up to you.**
 
 ```go
 type PatsType int32
 ```
-### Call the stringer program
-**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer.**
+### Call the stringer program from within the go code file
+**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer. When you do `go build` it should call the stringer program.**
 
-However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create.
+However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create. *NOTE* that you first need to include all the following code in the go file before you do this. 
 
 ```stringer -type=PatsType```
 
@@ -1924,7 +1924,7 @@ const (
 
 ### First define the type
 
-**LearnType is the type of learning to use. Applies different parameters.**
+**LearnType is the type of learning to use. Applies different parameters to the network. **
 
 ```Go
 type LearnType int32
@@ -1953,8 +1953,7 @@ const (
 
 **See error_driven_combo for an example.**
 
-**Example ParamSet from error_driven_combo is below. Make sure that you define the Learn and Pats variable in the Sim struct and also define the 
-different datatables you are going to select with the PatsType drop down menu.**
+**Example ParamSet from error_driven_combo is below. Make sure that you define the Learn and Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
 
 
 ## Define struc variables
@@ -1972,7 +1971,7 @@ type Sim struct {
 	
 ```
 
-## Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct.
+## Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct. These default values can be replaced by the choices you make with the dropdown menus.
 
 **New creates new blank elements and initializes defaults**
 
@@ -1991,10 +1990,10 @@ func (ss *Sim) New() {
 
 
 
-## This function is used to change the defined training and testing table.
+## The following function `UpdateEnv` is used to update the defined training and testing table after you make a new choice in the dropdown menu.
 
 ### Make sure it is called in both Init function and in NewRun function.
-### This insures that after you have used the dropdown menu to specify new datatables, that the TraineEnv and TestEnv are properly set, once you have hit the Init button to initialize the network or have hit the Run button to start a new run.
+### This insures that after you have used the dropdown menu to specify new datatables, that the TrainEnv and TestEnv are properly set, once you have hit the Init button to initialize the network or have hit the Run button to start a new run.
 
 
 ```Go
@@ -2026,7 +2025,8 @@ func (ss *Sim) UpdateEnv() {
 ### Make sure that OpenPats or OpenPatAsset is set to read in all the datatables that you need for the different variables you have defined.
 
 Note that in the following it uses the OpenPatAsset command which reads data from the 
-compiled code.  The code for reading from an external data file is commented out.
+compiled code.  The code for reading from an external data file is commented out, but you can switch by 
+commenting out the OpenPatAsset commands and uncommenting the lines with the OpenCSV commands.
 
 ```Go
 func (ss *Sim) OpenPats() {
@@ -2047,12 +2047,13 @@ func (ss *Sim) OpenPats() {
 
 
 
+## To insure that using the dropdown menu for LearnTypes sets the correct parameters: 
 ## Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
 
 ### Params setting
 
 
-SetParams sets the params for "Base" and then current ParamSet. 
+SetParams sets the params for "Base" and then the current ParamSet. Including the switch statement below will insure that the parameters chosen in the dropdown menu is applied to the network.
 
 If sheet is empty, then it applies all avail sheets (e.g., Network, Sim) otherwise just the named sheet
 
@@ -2060,7 +2061,7 @@ If setMsg = true then we output a message for each param that was set.
 
 These different parameter sets are defined at the beginning of the program in the ParamSet.
 
-See after this function for example in error_driven_hidden.
+See after this function for example in error_driven_hidden of how different ParamSets are defined.
 
 ```Go
 
