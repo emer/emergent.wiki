@@ -1858,7 +1858,7 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 
 ### Use the **stringer program** to create a set of Enums that can be used in switch statements that can be linked to drop-down menus in the gui.
 
-The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. A particularly good example, is the dyslexia sim, in which you can use drop down menus to choose to lesion the network in various different way.  The dyslexia example, for choosing different lesion types is described in the immediately preceding section.
+The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. A particularly good example is the dyslexia sim, in which you can use drop down menus to choose to lesion the network in various different way.  The dyslexia example, for choosing different lesion types, is described in the immediately preceding section.
 
 This code is taken from the error_driven_combo sim.
 
@@ -1924,7 +1924,7 @@ const (
 
 ### First define the type
 
-**LearnType is the type of learning to use. Applies different parameters to the network. **
+**LearnType is the type of learning to use. Applies different parameters to the network.**
 
 ```Go
 type LearnType int32
@@ -1951,9 +1951,9 @@ const (
 
 ## In paramset need to define parameters for different types of learning in different sheets.
 
-**See error_driven_combo for an example.**
+**See error_driven_combo for an example. Example ParamSet from error_driven_combo is below.** 
 
-**Example ParamSet from error_driven_combo is below. Make sure that you define the Learn and Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
+**Make sure that you define the Learn and Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
 
 
 ## Define struc variables
@@ -2047,8 +2047,7 @@ func (ss *Sim) OpenPats() {
 
 
 
-## To insure that using the dropdown menu for LearnTypes sets the correct parameters: 
-## Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
+## To insure that using the dropdown menu for LearnTypes sets the correct parameters:  Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
 
 ### Params setting
 
