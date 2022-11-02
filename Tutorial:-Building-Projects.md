@@ -1881,7 +1881,7 @@ First, make sure that you have followed the instructions on the GoGi install pag
 type PatsType int32
 ```
 ### Call the stringer program from within the go code file
-**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer. When you do `go build` it should call the stringer program.**
+**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer. Make sure that you have first `cd`ed into the folder/directory that contains the program you want to build drop down menus for.  Then when you do `go build` it should call the stringer program. *NOTE*: It is quite possible that before you call `go build` you would first call `go generate`**
 
 However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create. *NOTE* that you first need to include all the following code in the go file before you do this. 
 
