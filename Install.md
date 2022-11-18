@@ -8,7 +8,7 @@ In general, `emergent` works by compiling programs into executables which you th
 
 # First, install GoGi
 
-Note: Due to `gonum` dependencies, you must use Go version 1.13 or newer!
+Note: you must use Go version **1.18** or newer!
 
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, and we don't want to maintain multiple copies of that information!
 
@@ -25,8 +25,6 @@ $ cd leabra/examples/ra25
 $ go build    # this installs all the dependencies for you!  do *not* type go get ./...
 $ ./ra25 &
 ```
-
-**On Windows** you need to do `$ go build -buildmode exe` if it doesn't work with just plain `go build` -- this will be fixed at some point but not sure when: https://github.com/golang/go/issues/40795
 
 When you do `go build` above, all of the other packages in `emer` will be installed into:
 * `~/go/pkg/mod/github.com/emer/`
