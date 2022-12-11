@@ -1860,37 +1860,30 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 
 The following example shows how to create drop down menus to select different datasets for Training and Testing, and to select different paramsets to specify different types of learning: Hebbian, error-correcting and combined. However, similar logic can be used to create Enums for switch statements to do other things. A particularly good example is the dyslexia sim, in which you can use drop down menus to choose to lesion the network in various different way.  The dyslexia example, for choosing different lesion types, is described in the immediately preceding section.
 
-This code is taken from the error_driven_combo sim.
-
 First, make sure that you have followed the instructions on the GoGi install page to install the stringer function.  The following instruction should work
 
 ```go install GitHub.com/goki/stringer@latest```
 
+## Creating Drop Down Menus to select different datasets for Training and Testing
 
-
+This code is taken from the error_driven_combo sim.
 
 *****************************************************************************************
 
-## Define the types
+### Here is what the code needs to look like in your go file to have the stringer program create the enum definitions you need.
 
-### First define the type at the beginning of the go file. See examples such as the error_driven_combo sim.  
+
+First define the type at the beginning of the go file. See examples such as the error_driven_combo sim.  
 
 **PatsType is the type of training patterns. Refers to different data file. *NOTE* The name of the type is up to you.**
 
-```go
+
+
+```Go
+
 type PatsType int32
 ```
-### Call the stringer program from within the go code file
-**Following is a command that will call the stringer program, with a type flag set. In go, you can use the go:generate command in a comment to run programs like stringer. Make sure that you have first `cd`ed into the folder/directory that contains the program you want to build drop down menus for.  Then when you do `go build` it should call the stringer program. *NOTE*: It is quite possible that before you call `go build` you would first call `go generate`**
-
-However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create. *NOTE* that you first need to include all the following code in the go file before you do this. 
-
-```stringer -type=PatsType```
-
-this should create a go file called something like: patstype_string.go
-when you build the program, this code will be part of the executable.
-
-***Here is how to use go:generate within the main package. See above if this does not seem to work.***
+Then insert the following go:generate command, commented out as below, followed by the rest of the commands.
 
 ```Go
 //go:generate stringer -type=PatsType
@@ -1919,49 +1912,23 @@ const (
 
 ```
 
+Once you have defined the enums for the datasets in your main go file, you then want to use `go generate`.
+Make sure that you have first `cd`ed into the folder/directory that contains the program you want to build drop down menus for.  
+Then do `go generate` at the command line, which should generate a go file called something like: patstype_string.go in your directory that contains the code defining your enums.
+When you build the program, this code will be part of the executable.  Then do `go build` which should build the entire executable, including the enums.
 
 
-
-### First define the type
-
-**LearnType is the type of learning to use. Applies different parameters to the network.**
-
-```Go
-type LearnType int32
-```
-
-### Call the stringer program
-
-```Go
-//go:generate stringer -type=LearnType
-
-var KiT_LearnType = kit.Enums.AddEnum(LearnTypeN, kit.NotBitFlag, nil)
-
-func (ev LearnType) MarshalJSON() ([]byte, error)  { return kit.EnumMarshalJSON(ev) }
-func (ev *LearnType) UnmarshalJSON(b []byte) error { return kit.EnumUnmarshalJSON(ev, b) }
-
-const (
-	Hebbian LearnType = iota
-	ErrorDriven
-	ErrorHebbIn
-	LearnTypeN
-)
-```
+However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create. *NOTE* that you first need to include all the following code in the go file before you do this. 
 
 
-## In paramset need to define parameters for different types of learning in different sheets.
-
-**See error_driven_combo for an example. Example ParamSet from error_driven_combo is below.** 
-
-**Make sure that you define the Learn and Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
+**Make sure that you define the Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
 
 
-## Define struc variables
+### Define struc variables
 
 ```Go
 type Sim struct {
 	Net          *leabra.Network   `view:"no-inline" desc:"the network -- click to view / edit parameters for layers, prjns, etc"`
-	Learn        LearnType         `desc:"select which type of learning to use"`
 	Pats         PatsType          `desc:"select which type of patterns to use"`
 	Easy         *etable.Table     `view:"no-inline" desc:"easy training patterns -- can be learned with Hebbian"`
 	Hard         *etable.Table     `view:"no-inline" desc:"hard training patterns -- require error-driven"`
@@ -1971,14 +1938,13 @@ type Sim struct {
 	
 ```
 
-## Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct. These default values can be replaced by the choices you make with the dropdown menus.
+### Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct. These default values can be replaced by the choices you make with the dropdown menus.
 
 **New creates new blank elements and initializes defaults**
 
 ```Go
 func (ss *Sim) New() {
 	ss.Net = &leabra.Network{}
-	ss.Learn = ErrorDriven
 	ss.Pats = Lines2
 	ss.Easy = &etable.Table{}
 	ss.Hard = &etable.Table{}
@@ -1993,6 +1959,7 @@ func (ss *Sim) New() {
 ## The following function `UpdateEnv` is used to update the defined training and testing table after you make a new choice in the dropdown menu.
 
 ### Make sure it is called in both Init function and in NewRun function.
+
 ### This insures that after you have used the dropdown menu to specify new datatables, that the TrainEnv and TestEnv are properly set, once you have hit the Init button to initialize the network or have hit the Run button to start a new run.
 
 
@@ -2045,6 +2012,67 @@ func (ss *Sim) OpenPats() {
 ```
 
 
+
+
+
+
+## Creating Drop Down Menus to select different Paramsets
+
+
+### First define the type
+
+**LearnType is the type of learning to use. Applies different parameters to the network.**
+
+```Go
+type LearnType int32
+```
+
+### Call the stringer program
+
+```Go
+//go:generate stringer -type=LearnType
+
+var KiT_LearnType = kit.Enums.AddEnum(LearnTypeN, kit.NotBitFlag, nil)
+
+func (ev LearnType) MarshalJSON() ([]byte, error)  { return kit.EnumMarshalJSON(ev) }
+func (ev *LearnType) UnmarshalJSON(b []byte) error { return kit.EnumUnmarshalJSON(ev, b) }
+
+const (
+	Hebbian LearnType = iota
+	ErrorDriven
+	ErrorHebbIn
+	LearnTypeN
+)
+```
+
+
+### Make sure the variables corresponding to the different types are given a definition in the Sim struct
+
+```Go
+type Sim struct {
+	Net          *leabra.Network   `view:"no-inline" desc:"the network -- click to view / edit parameters for layers, prjns, etc"`
+	Learn        LearnType         `desc:"select which type of learning to use"`
+```
+
+
+
+### Make sure the variables corresponding to the different types are given a default value in the New function for creating a new sim struct. These default values can be replaced by the choices you make with the dropdown menus.
+
+**New creates new blank elements and initializes defaults**
+
+```Go
+func (ss *Sim) New() {
+	ss.Net = &leabra.Network{}
+	ss.Learn = ErrorDriven
+
+......
+
+```
+
+
+## In paramset need to define parameters for different types of learning in different sheets.
+
+**See error_driven_combo for an example. Example ParamSet from error_driven_combo is below.** 
 
 
 ## To insure that using the dropdown menu for LearnTypes sets the correct parameters:  Modify the SetParams function to include the switch statement that sets different paramsets for the different learning types.
