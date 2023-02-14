@@ -48,7 +48,7 @@ Here's an example for starting a new project with ra25.go, in a top-level "mycod
 $ cd ~/
 $ mkdir mycode
 $ cd mycode
-$ cp ~/emer/leabra/examples/ra25/ra25.go .  # you will need to replace emer in this and the following cp (copy) commands with the directory your leabra installation is in.
+$ cp ~/emer/leabra/examples/ra25/ra25.go .  # If you put leabra in a folder in your user directory, you will need to replace emer in this and the following cp (copy) commands with the directory your leabra installation is in. If leabra is at the top level in your user directory, then delete emer/ from the path name.  
 $ cp ~/emer/leabra/examples/ra25/logitems.go . #This is the definition of the different logs. (Check and make sure this is in the directory.  Recently added, but not in older versions of ra25.)
 $ cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
 $ go mod init mycode   # making up a fake package name here, call it what you want
