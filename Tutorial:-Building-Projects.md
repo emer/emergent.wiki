@@ -852,6 +852,10 @@ func (ss *Sim) ApplyInputs(en env.Env) {
 
 ## Modifying or Configuring Logs
 
+### IMPORTANT: The following instructions for configuring logs applies to all the class sims. However, the functions for defining logs have changed considerably recently. One example of the new functions can be found in recent versions of ra25.  Instructions for how to use the new functions can be found at: 
+https://github.com/emer/emergent/tree/master/elog
+
+
 For all logs there is a configuration function, such as `ConfigTrnEpcLog`, that defines the structure of
 the table (Schema) and what variables will be recorded. Then there is a
 separate function that actually runs data collection to put data in the
