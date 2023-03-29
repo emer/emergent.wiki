@@ -1918,11 +1918,9 @@ const (
 
 Once you have defined the enums for the datasets in your main go file, you then want to use `go generate`.
 Make sure that you have first `cd`ed into the folder/directory that contains the program you want to build drop down menus for.  
-Then do `go generate` at the command line, which should generate a go file called something like: patstype_string.go in your directory that contains the code defining your enums.
-When you build the program, this code will be part of the executable.  Then do `go build` which should build the entire executable, including the enums.
+Then do `go generate` at the command line, which should generate a go file called something like: patstype_string.go in your directory that contains the code defining your enums.  When you build the program, this code will be part of the executable.  Then do `go build` which should build the entire executable, including the enums.
 
-
-However, if you find that go:generate, as described below, does not seem to be working, you can call the stringer program manually by cd'ing into the folder containing the program you want to build drop down menus for and then execute the following command, where you should replace PatsType with whatever is the type you want to create. *NOTE* that you first need to include all the following code in the go file before you do this. 
+ *NOTE* that you first need to include all the following code in the go file before you do this. 
 
 
 **Make sure that you define the Pats variable in the Sim struct below and also define the different datatables, in the sim struct, that you are going to select with the PatsType drop down menu.**
