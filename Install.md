@@ -12,18 +12,25 @@ Note: you must use Go version **1.18** or newer!
 
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, and we don't want to maintain multiple copies of that information!
 
-It is a good idea to also install our version of the `stringer` utility, which is used to generate string names for constant values that serve as "enum" types in Go (e.g., for a fixed list of options in a drop-down menu to choose among): https://github.com/goki/stringer -- this version also generates a `FromString` method that converts a string back into its corresponding numerical value.
+It is a good idea to also install our version of the `goimports` (see https://goki.dev/docs/general/structfieldcomments/ for info) and `stringer` utilities:
+
+```sh
+go install github.com/goki/go-tools/cmd/goimports@latest
+go install github.com/goki/stringer@latest
+```
+
+Stringer is used to generate string names for constant values that serve as "enum" types in Go (e.g., for a fixed list of options in a drop-down menu to choose among): https://github.com/goki/stringer -- this version also generates a `FromString` method that converts a string back into its corresponding numerical value.
 
 # Then install leabra (Modules version)
 
 We're assuming you've read the discussion of go modules in the GoGi install page.  In contrast to prior instructions, **we now recommend you just use go modules!** -- it is much easier for "end user" use..
 
 ```bash
-$ cd <anywhere you want to install>  # you can put the code anywhere you want! Although we strongly suggest you install in the same directory as the GoGi code
-$ git clone https://github.com/emer/leabra   # makes a leabra directory 
-$ cd leabra/examples/ra25
-$ go build    # this installs all the dependencies for you!  do *not* type go get ./...
-$ ./ra25 &
+cd <anywhere you want to install>  # you can put the code anywhere you want! Although we strongly suggest you install in the same directory as the GoGi code
+git clone https://github.com/emer/leabra   # makes a leabra directory 
+cd leabra/examples/ra25
+go build    # this installs all the dependencies for you!  do *not* type go get ./...
+./ra25 &
 ```
 
 When you do `go build` above, all of the other packages in `emer` will be installed into:
@@ -33,7 +40,7 @@ So you can look in there for all the code -- the modules mode names the director
 To see all of the versions available for each `emer` package, do this:
 
 ```bash
-$ go list -m -versions github.com/emer...
+go list -m -versions github.com/emer...
 ```
 
 In general, the last version of each should be mutually compatible, but sometimes we are working on "bleeding edge" changes in some of the less core packages, so there *may* be some breakage there..
@@ -45,21 +52,21 @@ To make your own simulations, copy the `ra25.go` code to your own repository, an
 Here's an example for starting a new project with ra25.go, in a top-level "mycode" directory (you can pick your own name for the directory). Note: you will typically need to replace the 'emer' in the three *cp* (copy) commands with the folder name that your leabra installation is in. Also, it is essential that you put a . at the end of the cp commands. That tells the command to copy into your current directory. If you leave off the . then nothing will be copied into your directory.
 
 ```bash
-$ cd ~/
-$ mkdir mycode
-$ cd mycode
-$ cp ~/emer/leabra/examples/ra25/ra25.go .  # If you put leabra in a folder in your user directory, you will need to replace emer in this and the following cp (copy) commands with the directory your leabra installation is in. If leabra is at the top level in your user directory, then delete emer/ from the path name.  
-$ cp ~/emer/leabra/examples/ra25/logitems.go . #This is the definition of the different logs. (Check and make sure this is in the directory.  Recently added, but not in older versions of ra25.)
-$ cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
-$ go mod init mycode   # making up a fake package name here, call it what you want
+cd ~/
+mkdir mycode
+cd mycode
+cp ~/emer/leabra/examples/ra25/ra25.go .  # If you put leabra in a folder in your user directory, you will need to replace emer in this and the following cp (copy) commands with the directory your leabra installation is in. If leabra is at the top level in your user directory, then delete emer/ from the path name.  
+cp ~/emer/leabra/examples/ra25/logitems.go . #This is the definition of the different logs. (Check and make sure this is in the directory.  Recently added, but not in older versions of ra25.)
+cp ~/emer/leabra/examples/ra25/random_5x5_25.tsv .   # these are the input patterns
+go mod init mycode   # making up a fake package name here, call it what you want
 # After you do 'go mod init' you will probably get the following in your terminal (for more recent go versions)
 $ go: to add module requirements and sums:
 	go mod tidy
 # if so, type in:
-$ go mod tidy 
+go mod tidy 
 # and it will add the module requirements and sums.
-$ go build
-$ ./mycode &   # the program will be named after the directory!  not the .go file (see below)
+go build
+./mycode &   # the program will be named after the directory!  not the .go file (see below)
 ```
 
 Several points to keep in mind about what `go mod init` and `go mod tidy` are doing in the above, when you set things up for your own model. (Note that `mycode` in the following refers to whatever you called the directory).
@@ -107,13 +114,13 @@ You then need to find out the different "tagged" versions of the different packa
 Get current version numbers of emergent packages
 
 ```bash
-$ go list -m -versions github.com/emer...
+go list -m -versions github.com/emer...
 ```
 
 Get current version numbers of goki packages
 
 ```bash
-$ go list -m -versions github.com/goki...
+go list -m -versions github.com/goki...
 ```
 
 Use the results to determine which version you want and then edit the version numbers and save the updated go.mod file. 
