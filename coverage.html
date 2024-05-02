@@ -3316,7 +3316,7 @@ import (
         "cogentcore.org/core/views"
         "github.com/emer/emergent/v2/etime"
         "github.com/emer/emergent/v2/netview"
-        // _ "github.com/emer/gosl/v2/slboolview" // include to get gui views
+        // _ "cogentcore.org/core/vgpu/gosl/slboolview" // include to get gui views
 )
 
 // GUI manages all standard elements of a simulation Graphical User Interface
@@ -12407,7 +12407,7 @@ package etime
 
 //go:generate core generate
 
-//gosl: start etime
+//gosl:start etime
 
 // Modes are evaluation modes (Training, Testing, etc)
 type Modes int32 //enums:enum
@@ -12435,7 +12435,7 @@ const (
         Debug
 )
 
-//gosl: end etime
+//gosl:end etime
 
 // ModeFromString returns Mode int value from string name
 func ModeFromString(str string) Modes <span class="cov0" title="0">{
@@ -16689,7 +16689,6 @@ func (nv *NetView) ViewConfig() <span class="cov0" title="0">{
 // ViewDefaults are the default 3D view params
 func (nv *NetView) ViewDefaults() <span class="cov0" title="0">{
         se := nv.SceneXYZ()
-        se.Defaults()
         se.Camera.Pose.Pos.Set(0, 1.5, 2.5) // more "top down" view shows more of layers
         //         vs.Camera.Pose.Pos.Set(0, 1, 2.75) // more "head on" for larger / deeper networks
         se.Camera.Near = 0.1
@@ -25055,7 +25054,7 @@ const (
 
 package ringidx
 
-//gosl: start ringidx
+//gosl:start ringidx
 
 // FIx is a fixed-length ring index structure -- does not grow
 // or shrink dynamically.
@@ -25090,7 +25089,7 @@ func (fi *FIx) Shift(n uint32) <span class="cov0" title="0">{
         fi.Zi = uint32(fi.Index(n))
 }</span>
 
-//gosl: end ringidx
+//gosl:end ringidx
 </pre>
 		
 		<pre class="file" id="file147" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
