@@ -299,7 +299,7 @@
 				
 				<option value="file121">github.com/emer/emergent/v2/params/tweak.go (91.7%)</option>
 				
-				<option value="file122">github.com/emer/emergent/v2/patgen/configpats.go (43.3%)</option>
+				<option value="file122">github.com/emer/emergent/v2/patgen/configpats.go (44.3%)</option>
 				
 				<option value="file123">github.com/emer/emergent/v2/patgen/configvocab.go (85.7%)</option>
 				
@@ -3657,6 +3657,7 @@ func (gui *GUI) AddPlots(title string, lg *elog.Logs) <span class="cov0" title="
 
                 <span class="cov0" title="0">plt := gui.NewPlotTab(key, mode+" "+time+" Plot")
                 plt.SetTable(lt.Table)
+                plt.UpdatePlot()
                 plt.Params.FromMetaMap(lt.Meta)
 
                 ConfigPlotFromLog(title, plt, lg, key)</span>
@@ -20402,6 +20403,7 @@ import (
 
 // InitPats initiates patterns to be used in MixPats
 func InitPats(dt *table.Table, name, desc, inputName, outputName string, listSize, ySize, xSize, poolY, poolX int) <span class="cov8" title="1">{
+        dt.DeleteAll()
         dt.SetMetaData("name", name)
         dt.SetMetaData("desc", desc)
         dt.AddStringColumn("Name")
