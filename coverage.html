@@ -155,7 +155,7 @@
 				
 				<option value="file49">github.com/emer/emergent/v2/emer/params.go (0.0%)</option>
 				
-				<option value="file50">github.com/emer/emergent/v2/emer/prjn.go (0.0%)</option>
+				<option value="file50">github.com/emer/emergent/v2/emer/path.go (0.0%)</option>
 				
 				<option value="file51">github.com/emer/emergent/v2/empi/alloc.go (0.0%)</option>
 				
@@ -313,35 +313,35 @@
 				
 				<option value="file128">github.com/emer/emergent/v2/patgen/shuffle.go (57.1%)</option>
 				
-				<option value="file129">github.com/emer/emergent/v2/popcode/popcode1d.go (84.5%)</option>
+				<option value="file129">github.com/emer/emergent/v2/paths/circle.go (0.0%)</option>
 				
-				<option value="file130">github.com/emer/emergent/v2/popcode/popcode2d.go (73.1%)</option>
+				<option value="file130">github.com/emer/emergent/v2/paths/full.go (94.7%)</option>
 				
-				<option value="file131">github.com/emer/emergent/v2/popcode/ring.go (94.4%)</option>
+				<option value="file131">github.com/emer/emergent/v2/paths/onetoone.go (85.0%)</option>
 				
-				<option value="file132">github.com/emer/emergent/v2/prjn/circle.go (0.0%)</option>
+				<option value="file132">github.com/emer/emergent/v2/paths/pattern.go (95.2%)</option>
 				
-				<option value="file133">github.com/emer/emergent/v2/prjn/full.go (94.7%)</option>
+				<option value="file133">github.com/emer/emergent/v2/paths/poolonetoone.go (58.5%)</option>
 				
-				<option value="file134">github.com/emer/emergent/v2/prjn/onetoone.go (85.0%)</option>
+				<option value="file134">github.com/emer/emergent/v2/paths/poolrect.go (75.4%)</option>
 				
-				<option value="file135">github.com/emer/emergent/v2/prjn/pattern.go (95.2%)</option>
+				<option value="file135">github.com/emer/emergent/v2/paths/poolsameunit.go (72.0%)</option>
 				
-				<option value="file136">github.com/emer/emergent/v2/prjn/poolonetoone.go (58.5%)</option>
+				<option value="file136">github.com/emer/emergent/v2/paths/pooltile.go (24.3%)</option>
 				
-				<option value="file137">github.com/emer/emergent/v2/prjn/poolrect.go (75.4%)</option>
+				<option value="file137">github.com/emer/emergent/v2/paths/pooltilesub.go (0.0%)</option>
 				
-				<option value="file138">github.com/emer/emergent/v2/prjn/poolsameunit.go (72.0%)</option>
+				<option value="file138">github.com/emer/emergent/v2/paths/poolunifrnd.go (53.2%)</option>
 				
-				<option value="file139">github.com/emer/emergent/v2/prjn/pooltile.go (24.3%)</option>
+				<option value="file139">github.com/emer/emergent/v2/paths/rect.go (39.0%)</option>
 				
-				<option value="file140">github.com/emer/emergent/v2/prjn/pooltilesub.go (0.0%)</option>
+				<option value="file140">github.com/emer/emergent/v2/paths/unifrnd.go (72.7%)</option>
 				
-				<option value="file141">github.com/emer/emergent/v2/prjn/poolunifrnd.go (53.2%)</option>
+				<option value="file141">github.com/emer/emergent/v2/popcode/popcode1d.go (84.5%)</option>
 				
-				<option value="file142">github.com/emer/emergent/v2/prjn/rect.go (39.0%)</option>
+				<option value="file142">github.com/emer/emergent/v2/popcode/popcode2d.go (73.1%)</option>
 				
-				<option value="file143">github.com/emer/emergent/v2/prjn/unifrnd.go (72.7%)</option>
+				<option value="file143">github.com/emer/emergent/v2/popcode/ring.go (94.4%)</option>
 				
 				<option value="file144">github.com/emer/emergent/v2/relpos/enumgen.go (11.1%)</option>
 				
@@ -351,13 +351,11 @@
 				
 				<option value="file147">github.com/emer/emergent/v2/ringidx/ringidx.go (0.0%)</option>
 				
-				<option value="file148">github.com/emer/emergent/v2/timer/timer.go (0.0%)</option>
+				<option value="file148">github.com/emer/emergent/v2/weights/cpp.go (58.1%)</option>
 				
-				<option value="file149">github.com/emer/emergent/v2/weights/cpp.go (58.1%)</option>
+				<option value="file149">github.com/emer/emergent/v2/weights/json.go (0.0%)</option>
 				
-				<option value="file150">github.com/emer/emergent/v2/weights/json.go (0.0%)</option>
-				
-				<option value="file151">github.com/emer/emergent/v2/weights/wts.go (100.0%)</option>
+				<option value="file150">github.com/emer/emergent/v2/weights/wts.go (100.0%)</option>
 				
 				</select>
 			</div>
@@ -429,8 +427,8 @@ func (af *RF) Init(name string, act, src tensor.Tensor) <span class="cov0" title
 // does nothing if shape is already correct.
 // return shape ints
 func (af *RF) InitShape(act, src tensor.Tensor) []int <span class="cov0" title="0">{
-        aNy, aNx, _, _ := tensor.Prjn2DShape(act.Shape(), false)
-        sNy, sNx, _, _ := tensor.Prjn2DShape(src.Shape(), false)
+        aNy, aNx, _, _ := tensor.Projection2DShape(act.Shape(), false)
+        sNy, sNx, _, _ := tensor.Projection2DShape(src.Shape(), false)
         oshp := []int{aNy, aNx, sNy, sNx}
         if tensor.EqualInts(af.RF.Shp.Sizes, oshp) </span><span class="cov0" title="0">{
                 return oshp
@@ -475,14 +473,14 @@ func (af *RF) Add(act, src tensor.Tensor, thr float32) <span class="cov0" title=
         aNy, aNx, sNy, sNx := shp[0], shp[1], shp[2], shp[3]
         for sy := 0; sy &lt; sNy; sy++ </span><span class="cov0" title="0">{
                 for sx := 0; sx &lt; sNx; sx++ </span><span class="cov0" title="0">{
-                        tv := float32(tensor.Prjn2DValue(src, false, sy, sx))
+                        tv := float32(tensor.Projection2DValue(src, false, sy, sx))
                         if tv &lt; thr </span><span class="cov0" title="0">{
                                 continue</span>
                         }
                         <span class="cov0" title="0">af.SumSrc.AddScalar([]int{sy, sx}, float64(tv))
                         for ay := 0; ay &lt; aNy; ay++ </span><span class="cov0" title="0">{
                                 for ax := 0; ax &lt; aNx; ax++ </span><span class="cov0" title="0">{
-                                        av := float32(tensor.Prjn2DValue(act, false, ay, ax))
+                                        av := float32(tensor.Projection2DValue(act, false, ay, ax))
                                         af.SumProd.AddScalar([]int{ay, ax, sy, sx}, float64(av*tv))
                                 }</span>
                         }
@@ -680,21 +678,21 @@ import "cogentcore.org/core/tensor"
 // RunningAvg computes a running-average activation-based receptive field
 // for activities act relative to source activations src (the thing we're projecting rf onto)
 // accumulating into output out, with time constant tau.
-// act and src are projected into a 2D space (tensor.Prjn2D* methods), and
+// act and src are projected into a 2D space (tensor.Projection2D* methods), and
 // resulting out is 4D of act outer and src inner.
 func RunningAvg(out *tensor.Float32, act, src tensor.Tensor, tau float32) <span class="cov0" title="0">{
         dt := 1 / tau
         cdt := 1 - dt
-        aNy, aNx, _, _ := tensor.Prjn2DShape(act.Shape(), false)
-        tNy, tNx, _, _ := tensor.Prjn2DShape(src.Shape(), false)
+        aNy, aNx, _, _ := tensor.Projection2DShape(act.Shape(), false)
+        tNy, tNx, _, _ := tensor.Projection2DShape(src.Shape(), false)
         oshp := []int{aNy, aNx, tNy, tNx}
         out.SetShape(oshp, "ActY", "ActX", "SrcY", "SrcX")
         for ay := 0; ay &lt; aNy; ay++ </span><span class="cov0" title="0">{
                 for ax := 0; ax &lt; aNx; ax++ </span><span class="cov0" title="0">{
-                        av := float32(tensor.Prjn2DValue(act, false, ay, ax))
+                        av := float32(tensor.Projection2DValue(act, false, ay, ax))
                         for ty := 0; ty &lt; tNy; ty++ </span><span class="cov0" title="0">{
                                 for tx := 0; tx &lt; tNx; tx++ </span><span class="cov0" title="0">{
-                                        tv := float32(tensor.Prjn2DValue(src, false, ty, tx))
+                                        tv := float32(tensor.Projection2DValue(src, false, ty, tx))
                                         oi := []int{ay, ax, ty, tx}
                                         oo := out.Shape().Offset(oi)
                                         ov := out.Values[oo]
@@ -1892,7 +1890,7 @@ type softMaxForSerialization struct {
         Weights []float32 `json:"weights"`
 }
 
-// Save saves the decoder weights to given file path.
+// Save saves the decoder weights to given file paths.
 // If path ends in .gz, it will be gzipped.
 func (sm *SoftMax) Save(path string) error <span class="cov8" title="1">{
         file, err := os.Create(path)
@@ -1915,7 +1913,7 @@ func (sm *SoftMax) Save(path string) error <span class="cov8" title="1">{
         return encoder.Encode(softMaxForSerialization{Weights: sm.Weights.Values})</span>
 }
 
-// Load loads the decoder weights from given file path.
+// Load loads the decoder weights from given file paths.
 // If the shape of the decoder does not match the shape of the saved weights,
 // an error will be returned.
 func (sm *SoftMax) Load(path string) error <span class="cov8" title="1">{
@@ -4880,6 +4878,7 @@ package elog
 import (
         "fmt"
         "reflect"
+        "time"
 
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/tensor/stats/split"
@@ -5131,7 +5130,7 @@ func (lg *Logs) AddPerTrlMSec(itemName string, times ...etime.Times) *Item <span
                                 tmr := ctx.Stats.StopTimer(nm)
                                 trls := ctx.Logs.Table(ctx.Mode, times[2])
                                 tmr.N = trls.Rows
-                                pertrl := tmr.AvgMSecs()
+                                pertrl := float64(tmr.Avg()) / float64(time.Millisecond)
                                 if ctx.Row == 0 </span><span class="cov0" title="0">{
                                         pertrl = 0 // first one is always inaccruate
                                 }</span>
@@ -5450,46 +5449,46 @@ func (i *LayerType) UnmarshalText(text []byte) error <span class="cov0" title="0
         return enums.UnmarshalText(i, text, "LayerType")
 }</span>
 
-var _PrjnTypeValues = []PrjnType{0, 1, 2, 3}
+var _PathTypeValues = []PathType{0, 1, 2, 3}
 
-// PrjnTypeN is the highest valid value for type PrjnType, plus one.
-const PrjnTypeN PrjnType = 4
+// PathTypeN is the highest valid value for type PathType, plus one.
+const PathTypeN PathType = 4
 
-var _PrjnTypeValueMap = map[string]PrjnType{`Forward`: 0, `Back`: 1, `Lateral`: 2, `Inhib`: 3}
+var _PathTypeValueMap = map[string]PathType{`Forward`: 0, `Back`: 1, `Lateral`: 2, `Inhib`: 3}
 
-var _PrjnTypeDescMap = map[PrjnType]string{0: `Forward is a feedforward, bottom-up projection from sensory inputs to higher layers`, 1: `Back is a feedback, top-down projection from higher layers back to lower layers`, 2: `Lateral is a lateral projection within the same layer / area`, 3: `Inhib is an inhibitory projection that drives inhibitory synaptic inputs instead of excitatory`}
+var _PathTypeDescMap = map[PathType]string{0: `Forward is a feedforward, bottom-up pathway from sensory inputs to higher layers`, 1: `Back is a feedback, top-down pathway from higher layers back to lower layers`, 2: `Lateral is a lateral pathway within the same layer / area`, 3: `Inhib is an inhibitory pathway that drives inhibitory synaptic inputs instead of excitatory`}
 
-var _PrjnTypeMap = map[PrjnType]string{0: `Forward`, 1: `Back`, 2: `Lateral`, 3: `Inhib`}
+var _PathTypeMap = map[PathType]string{0: `Forward`, 1: `Back`, 2: `Lateral`, 3: `Inhib`}
 
-// String returns the string representation of this PrjnType value.
-func (i PrjnType) String() string <span class="cov0" title="0">{ return enums.String(i, _PrjnTypeMap) }</span>
+// String returns the string representation of this PathType value.
+func (i PathType) String() string <span class="cov0" title="0">{ return enums.String(i, _PathTypeMap) }</span>
 
-// SetString sets the PrjnType value from its string representation,
+// SetString sets the PathType value from its string representation,
 // and returns an error if the string is invalid.
-func (i *PrjnType) SetString(s string) error <span class="cov0" title="0">{
-        return enums.SetString(i, s, _PrjnTypeValueMap, "PrjnType")
+func (i *PathType) SetString(s string) error <span class="cov0" title="0">{
+        return enums.SetString(i, s, _PathTypeValueMap, "PathType")
 }</span>
 
-// Int64 returns the PrjnType value as an int64.
-func (i PrjnType) Int64() int64 <span class="cov0" title="0">{ return int64(i) }</span>
+// Int64 returns the PathType value as an int64.
+func (i PathType) Int64() int64 <span class="cov0" title="0">{ return int64(i) }</span>
 
-// SetInt64 sets the PrjnType value from an int64.
-func (i *PrjnType) SetInt64(in int64) <span class="cov0" title="0">{ *i = PrjnType(in) }</span>
+// SetInt64 sets the PathType value from an int64.
+func (i *PathType) SetInt64(in int64) <span class="cov0" title="0">{ *i = PathType(in) }</span>
 
-// Desc returns the description of the PrjnType value.
-func (i PrjnType) Desc() string <span class="cov0" title="0">{ return enums.Desc(i, _PrjnTypeDescMap) }</span>
+// Desc returns the description of the PathType value.
+func (i PathType) Desc() string <span class="cov0" title="0">{ return enums.Desc(i, _PathTypeDescMap) }</span>
 
-// PrjnTypeValues returns all possible values for the type PrjnType.
-func PrjnTypeValues() []PrjnType <span class="cov0" title="0">{ return _PrjnTypeValues }</span>
+// PathTypeValues returns all possible values for the type PathType.
+func PathTypeValues() []PathType <span class="cov0" title="0">{ return _PathTypeValues }</span>
 
-// Values returns all possible values for the type PrjnType.
-func (i PrjnType) Values() []enums.Enum <span class="cov0" title="0">{ return enums.Values(_PrjnTypeValues) }</span>
+// Values returns all possible values for the type PathType.
+func (i PathType) Values() []enums.Enum <span class="cov0" title="0">{ return enums.Values(_PathTypeValues) }</span>
 
 // MarshalText implements the [encoding.TextMarshaler] interface.
-func (i PrjnType) MarshalText() ([]byte, error) <span class="cov0" title="0">{ return []byte(i.String()), nil }</span>
+func (i PathType) MarshalText() ([]byte, error) <span class="cov0" title="0">{ return []byte(i.String()), nil }</span>
 
 // UnmarshalText implements the [encoding.TextUnmarshaler] interface.
-func (i *PrjnType) UnmarshalText(text []byte) error <span class="cov0" title="0">{ return enums.UnmarshalText(i, text, "PrjnType") }</span>
+func (i *PathType) UnmarshalText(text []byte) error <span class="cov0" title="0">{ return enums.UnmarshalText(i, text, "PathType") }</span>
 </pre>
 		
 		<pre class="file" id="file45" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
@@ -5539,7 +5538,7 @@ type Layer interface {
         IsOff() bool
 
         // SetOff sets the "off" (lesioned) status of layer. Also sets the Off state of all
-        // projections from this layer to other layers.
+        // pathways from this layer to other layers.
         SetOff(off bool)
 
         // Shape returns the organization of units in the layer, in terms of an array of dimensions.
@@ -5687,62 +5686,62 @@ type Layer interface {
         // di is a data parallel index di, for networks capable of processing input patterns in parallel.
         UnitValue(varNm string, idx []int, di int) float32
 
-        // NRecvPrjns returns the number of receiving projections
-        NRecvPrjns() int
+        // NRecvPaths returns the number of receiving pathways
+        NRecvPaths() int
 
-        // RecvPrjn returns a specific receiving projection
-        RecvPrjn(idx int) Prjn
+        // RecvPath returns a specific receiving pathway
+        RecvPath(idx int) Path
 
-        // NSendPrjns returns the number of sending projections
-        NSendPrjns() int
+        // NSendPaths returns the number of sending pathways
+        NSendPaths() int
 
-        // SendPrjn returns a specific sending projection
-        SendPrjn(idx int) Prjn
+        // SendPath returns a specific sending pathway
+        SendPath(idx int) Path
 
-        // SendNameTry looks for a projection connected to this layer whose sender layer has a given name
-        SendNameTry(sender string) (Prjn, error)
+        // SendNameTry looks for a pathway connected to this layer whose sender layer has a given name
+        SendNameTry(sender string) (Path, error)
 
-        // SendNameTypeTry looks for a projection connected to this layer whose sender layer has a given name and type
-        SendNameTypeTry(sender, typ string) (Prjn, error)
+        // SendNameTypeTry looks for a pathway connected to this layer whose sender layer has a given name and type
+        SendNameTypeTry(sender, typ string) (Path, error)
 
-        // RecvNameTry looks for a projection connected to this layer whose receiver layer has a given name
-        RecvNameTry(recv string) (Prjn, error)
+        // RecvNameTry looks for a pathway connected to this layer whose receiver layer has a given name
+        RecvNameTry(recv string) (Path, error)
 
-        // RecvNameTypeTry looks for a projection connected to this layer whose receiver layer has a given name and type
-        RecvNameTypeTry(recv, typ string) (Prjn, error)
+        // RecvNameTypeTry looks for a pathway connected to this layer whose receiver layer has a given name and type
+        RecvNameTypeTry(recv, typ string) (Path, error)
 
-        // RecvPrjnValues fills in values of given synapse variable name,
-        // for projection from given sending layer and neuron 1D index,
+        // RecvPathValues fills in values of given synapse variable name,
+        // for pathway from given sending layer and neuron 1D index,
         // for all receiving neurons in this layer,
         // into given float32 slice (only resized if not big enough).
-        // prjnType is the string representation of the prjn type -- used if non-empty,
-        // useful when there are multiple projections between two layers.
+        // pathType is the string representation of the path type -- used if non-empty,
+        // useful when there are multiple pathways between two layers.
         // Returns error on invalid var name.
         // If the receiving neuron is not connected to the given sending layer or neuron
         // then the value is set to math32.NaN().
-        // Returns error on invalid var name or lack of recv prjn (vals always set to nan on prjn err).
-        RecvPrjnValues(vals *[]float32, varNm string, sendLay Layer, sendIndex1D int, prjnType string) error
+        // Returns error on invalid var name or lack of recv path (vals always set to nan on path err).
+        RecvPathValues(vals *[]float32, varNm string, sendLay Layer, sendIndex1D int, pathType string) error
 
-        // SendPrjnValues fills in values of given synapse variable name,
-        // for projection into given receiving layer and neuron 1D index,
+        // SendPathValues fills in values of given synapse variable name,
+        // for pathway into given receiving layer and neuron 1D index,
         // for all sending neurons in this layer,
         // into given float32 slice (only resized if not big enough).
-        // prjnType is the string representation of the prjn type -- used if non-empty,
-        // useful when there are multiple projections between two layers.
+        // pathType is the string representation of the path type -- used if non-empty,
+        // useful when there are multiple pathways between two layers.
         // Returns error on invalid var name.
         // If the sending neuron is not connected to the given receiving layer or neuron
         // then the value is set to math32.NaN().
-        // Returns error on invalid var name or lack of recv prjn (vals always set to nan on prjn err).
-        SendPrjnValues(vals *[]float32, varNm string, recvLay Layer, recvIndex1D int, prjnType string) error
+        // Returns error on invalid var name or lack of recv path (vals always set to nan on path err).
+        SendPathValues(vals *[]float32, varNm string, recvLay Layer, recvIndex1D int, pathType string) error
 
-        // Defaults sets default parameter values for all Layer and recv projection parameters
+        // Defaults sets default parameter values for all Layer and recv pathway parameters
         Defaults()
 
-        // UpdateParams() updates parameter values for all Layer and recv projection parameters,
+        // UpdateParams() updates parameter values for all Layer and recv pathway parameters,
         // based on any other params that might have changed.
         UpdateParams()
 
-        // ApplyParams applies given parameter style Sheet to this layer and its recv projections.
+        // ApplyParams applies given parameter style Sheet to this layer and its recv pathways.
         // Calls UpdateParams on anything set to ensure derived parameters are all updated.
         // If setMsg is true, then a message is printed to confirm each parameter that is set.
         // it always prints a message if a parameter fails to be set.
@@ -5774,7 +5773,7 @@ type Layer interface {
         // SetWts sets the weights for this layer from weights.Layer decoded values
         SetWts(lw *weights.Layer) error
 
-        // Build constructs the layer and projection state based on the layer shapes
+        // Build constructs the layer and pathway state based on the layer shapes
         // and patterns of interconnectivity
         Build() error
 
@@ -5880,44 +5879,44 @@ const (
 
 // we keep these here to make it easier for other packages to implement the emer.Layer interface
 // by just calling these methods
-func SendNameTry(l Layer, sender string) (Prjn, error) <span class="cov0" title="0">{
-        for pi := 0; pi &lt; l.NRecvPrjns(); pi++ </span><span class="cov0" title="0">{
-                pj := l.RecvPrjn(pi)
+func SendNameTry(l Layer, sender string) (Path, error) <span class="cov0" title="0">{
+        for pi := 0; pi &lt; l.NRecvPaths(); pi++ </span><span class="cov0" title="0">{
+                pj := l.RecvPath(pi)
                 if pj.SendLay().Name() == sender </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of projections", sender)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of pathways", sender)</span>
 }
 
-func RecvNameTry(l Layer, recv string) (Prjn, error) <span class="cov0" title="0">{
-        for pi := 0; pi &lt; l.NSendPrjns(); pi++ </span><span class="cov0" title="0">{
-                pj := l.SendPrjn(pi)
+func RecvNameTry(l Layer, recv string) (Path, error) <span class="cov0" title="0">{
+        for pi := 0; pi &lt; l.NSendPaths(); pi++ </span><span class="cov0" title="0">{
+                pj := l.SendPath(pi)
                 if pj.RecvLay().Name() == recv </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v not found in list of projections", recv)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v not found in list of pathways", recv)</span>
 }
 
-func SendNameTypeTry(l Layer, sender, typ string) (Prjn, error) <span class="cov0" title="0">{
-        for pi := 0; pi &lt; l.NRecvPrjns(); pi++ </span><span class="cov0" title="0">{
-                pj := l.RecvPrjn(pi)
-                if pj.SendLay().Name() == sender &amp;&amp; pj.PrjnTypeName() == typ </span><span class="cov0" title="0">{
+func SendNameTypeTry(l Layer, sender, typ string) (Path, error) <span class="cov0" title="0">{
+        for pi := 0; pi &lt; l.NRecvPaths(); pi++ </span><span class="cov0" title="0">{
+                pj := l.RecvPath(pi)
+                if pj.SendLay().Name() == sender &amp;&amp; pj.PathTypeName() == typ </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of projections", sender)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of pathways", sender)</span>
 }
 
-func RecvNameTypeTry(l Layer, recv, typ string) (Prjn, error) <span class="cov0" title="0">{
-        for pi := 0; pi &lt; l.NSendPrjns(); pi++ </span><span class="cov0" title="0">{
-                pj := l.SendPrjn(pi)
-                if pj.RecvLay().Name() == recv &amp;&amp; pj.PrjnTypeName() == typ </span><span class="cov0" title="0">{
+func RecvNameTypeTry(l Layer, recv, typ string) (Path, error) <span class="cov0" title="0">{
+        for pi := 0; pi &lt; l.NSendPaths(); pi++ </span><span class="cov0" title="0">{
+                pj := l.SendPath(pi)
+                if pj.RecvLay().Name() == recv &amp;&amp; pj.PathTypeName() == typ </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v, type: %v not found in list of projections", recv, typ)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v, type: %v not found in list of pathways", recv, typ)</span>
 }
 </pre>
 		
@@ -6026,7 +6025,7 @@ type NetParams struct {
         // the network to apply parameters to
         Network Network `view:"-"`
 
-        // list of hyper parameters compiled from the network parameters, using the layers and projections from the network, so that the same styling logic as for regular parameters can be used
+        // list of hyper parameters compiled from the network parameters, using the layers and pathways from the network, so that the same styling logic as for regular parameters can be used
         NetHypers params.Flex `view:"-"`
 
         // print out messages for each parameter that is set
@@ -6288,7 +6287,7 @@ type Params struct {
         // map of objects to apply parameters to -- the key is the name of the Sheet for each object, e.g.,
         Objects map[string]any `view:"-" Network", "Sim" are typically used"`
 
-        // list of hyper parameters compiled from the network parameters, using the layers and projections from the network, so that the same styling logic as for regular parameters can be used
+        // list of hyper parameters compiled from the network parameters, using the layers and pathways from the network, so that the same styling logic as for regular parameters can be used
         NetHypers params.Flex `view:"-"`
 
         // print out messages for each parameter that is set
@@ -6543,7 +6542,7 @@ func (pr *Params) SetObjectSet(objName, setName string) error <span class="cov0"
 }
 
 // NetworkHyperParams returns the compiled hyper parameters from given Sheet
-// for each layer and projection in the network -- applies the standard css
+// for each layer and pathway in the network -- applies the standard css
 // styling logic for the hyper parameters.
 func NetworkHyperParams(net Network, sheet *params.Sheet) params.Flex <span class="cov0" title="0">{
         hypers := params.Flex{}
@@ -6554,15 +6553,15 @@ func NetworkHyperParams(net Network, sheet *params.Sheet) params.Flex <span clas
                 // typ := ly.Type().String()
                 hypers[nm] = &amp;params.FlexVal{Nm: nm, Type: "Layer", Cls: ly.Class(), Obj: params.Hypers{}}
         }</span>
-        // separate projections
+        // separate pathways
         <span class="cov0" title="0">for li := 0; li &lt; nl; li++ </span><span class="cov0" title="0">{
                 ly := net.Layer(li)
-                np := ly.NRecvPrjns()
+                np := ly.NRecvPaths()
                 for pi := 0; pi &lt; np; pi++ </span><span class="cov0" title="0">{
-                        pj := ly.RecvPrjn(pi)
+                        pj := ly.RecvPath(pi)
                         nm := pj.Name()
                         // typ := pj.Type().String()
-                        hypers[nm] = &amp;params.FlexVal{Nm: nm, Type: "Prjn", Cls: pj.Class(), Obj: params.Hypers{}}
+                        hypers[nm] = &amp;params.FlexVal{Nm: nm, Type: "Path", Cls: pj.Class(), Obj: params.Hypers{}}
                 }</span>
         }
         <span class="cov0" title="0">for nm, vl := range hypers </span><span class="cov0" title="0">{
@@ -6576,8 +6575,8 @@ func NetworkHyperParams(net Network, sheet *params.Sheet) params.Flex <span clas
         <span class="cov0" title="0">return hypers</span>
 }
 
-// SetFloatParam sets given float32 param value to layer or projection
-// (typ = Layer or Prjn) of given name, at given path (which can start
+// SetFloatParam sets given float32 param value to layer or pathway
+// (typ = Layer or Path) of given name, at given path (which can start
 // with the typ name).
 // Returns an error (and logs it automatically) for any failure.
 func SetFloatParam(net Network, name, typ, path string, val float32) error <span class="cov0" title="0">{
@@ -6595,8 +6594,8 @@ func SetFloatParam(net Network, name, typ, path string, val float32) error <span
                         slog.Error(err.Error())
                         return err
                 }</span>
-        case "Prjn":<span class="cov0" title="0">
-                pj, err := net.PrjnByNameTry(name)
+        case "Path":<span class="cov0" title="0">
+                pj, err := net.PathByNameTry(name)
                 if err != nil </span><span class="cov0" title="0">{
                         slog.Error(err.Error())
                         return err
@@ -6623,62 +6622,59 @@ import (
 
         "cogentcore.org/core/base/reflectx"
         "github.com/emer/emergent/v2/params"
-        "github.com/emer/emergent/v2/prjn"
+        "github.com/emer/emergent/v2/paths"
         "github.com/emer/emergent/v2/weights"
 )
 
-// Prjn defines the basic interface for a projection which connects two layers.
+// Path defines the basic interface for a pathway which connects two layers.
 // Name is set automatically to: SendLay().Name() + "To" + RecvLay().Name()
-type Prjn interface {
+type Path interface {
         params.Styler // TypeName, Name, and Class methods for parameter styling
 
-        // Init MUST be called to initialize the prjn's pointer to itself as an emer.Prjn
+        // Init MUST be called to initialize the path's pointer to itself as an emer.Path
         // which enables the proper interface methods to be called.
-        Init(prjn Prjn)
+        Init(path Path)
 
-        // SendLay returns the sending layer for this projection
+        // SendLay returns the sending layer for this pathway
         SendLay() Layer
 
-        // RecvLay returns the receiving layer for this projection
+        // RecvLay returns the receiving layer for this pathway
         RecvLay() Layer
 
         // Pattern returns the pattern of connectivity for interconnecting the layers
-        Pattern() prjn.Pattern
+        Pattern() paths.Pattern
 
         // SetPattern sets the pattern of connectivity for interconnecting the layers.
-        // Returns Prjn so it can be chained to set other properties too
-        SetPattern(pat prjn.Pattern) Prjn
+        // Returns Path so it can be chained to set other properties too
+        SetPattern(pat paths.Pattern) Path
 
-        // Type returns the functional type of projection according to PrjnType (extensible in
+        // Type returns the functional type of pathway according to PathType (extensible in
         // more specialized algorithms)
-        Type() PrjnType
+        Type() PathType
 
-        // SetType sets the functional type of projection according to PrjnType
-        // Returns Prjn so it can be chained to set other properties too
-        SetType(typ PrjnType) Prjn
+        // SetType sets the functional type of pathway according to PathType
+        // Returns Path so it can be chained to set other properties too
+        SetType(typ PathType) Path
 
-        // PrjnTypeName returns the string rep of functional type of projection
-        // according to PrjnType (extensible in more specialized algorithms, by
+        // PathTypeName returns the string rep of functional type of pathway
+        // according to PathType (extensible in more specialized algorithms, by
         // redefining this method as needed).
-        PrjnTypeName() string
+        PathTypeName() string
 
-        // Connect sets the basic connection parameters for this projection (send, recv, pattern, and type)
-        // Connect(send, recv Layer, pat prjn.Pattern, typ PrjnType)
-
-        // AddClass adds a CSS-style class name(s) for this prjn,
+        // AddClass adds a CSS-style class name(s) for this path,
         // ensuring that it is not a duplicate, and properly space separated.
-        // Returns Prjn so it can be chained to set other properties too
-        AddClass(cls ...string) Prjn
+        // Returns Path so it can be chained to set other properties too
+        AddClass(cls ...string) Path
 
         // Label satisfies the core.Labeler interface for getting the name of objects generically
         Label() string
 
-        // IsOff returns true if projection or either send or recv layer has been turned Off.
+        // IsOff returns true if pathway or either send or recv layer has been turned Off.
         // Useful for experimentation
         IsOff() bool
 
-        // SetOff sets the projection Off status (i.e., lesioned). Careful: Layer.SetOff(true) will
-        // reactivate that layer's projections, so projection-level lesioning should always be called
+        // SetOff sets the pathway Off status (i.e., lesioned). Careful: Layer.SetOff(true) will
+        // reactivate that layer's pathways, so pathway-level lesioning should always be called
         // after layer-level lesioning.
         SetOff(off bool)
 
@@ -6703,15 +6699,15 @@ type Prjn interface {
         SynIndex(sidx, ridx int) int
 
         // SynVarIndex returns the index of given variable within the synapse,
-        // according to *this prjn's* SynVarNames() list (using a map to lookup index),
+        // according to *this path's* SynVarNames() list (using a map to lookup index),
         // or -1 and error message if not found.
         SynVarIndex(varNm string) (int, error)
 
         // SynVarNum returns the number of synapse-level variables
-        // for this prjn.  This is needed for extending indexes in derived types.
+        // for this paths.  This is needed for extending indexes in derived types.
         SynVarNum() int
 
-        // Syn1DNum returns the number of synapses for this prjn as a 1D array.
+        // Syn1DNum returns the number of synapses for this path as a 1D array.
         // This is the max idx for SynVal1D and the number of vals set by SynValues.
         Syn1DNum() int
 
@@ -6739,14 +6735,14 @@ type Prjn interface {
         // Returns error for access errors.
         SetSynValue(varNm string, sidx, ridx int, val float32) error
 
-        // Defaults sets default parameter values for all Prjn parameters
+        // Defaults sets default parameter values for all Path parameters
         Defaults()
 
-        // UpdateParams() updates parameter values for all Prjn parameters,
+        // UpdateParams() updates parameter values for all Path parameters,
         // based on any other params that might have changed.
         UpdateParams()
 
-        // ApplyParams applies given parameter style Sheet to this projection.
+        // ApplyParams applies given parameter style Sheet to this pathway.
         // Calls UpdateParams if anything set to ensure derived parameters are all updated.
         // If setMsg is true, then a message is printed to confirm each parameter that is set.
         // it always prints a message if a parameter fails to be set.
@@ -6764,29 +6760,29 @@ type Prjn interface {
         // AllParams returns a listing of all parameters in the Projection
         AllParams() string
 
-        // WriteWtsJSON writes the weights from this projection from the receiver-side perspective
+        // WriteWtsJSON writes the weights from this pathway from the receiver-side perspective
         // in a JSON text format.  We build in the indentation logic to make it much faster and
         // more efficient.
         WriteWtsJSON(w io.Writer, depth int)
 
-        // ReadWtsJSON reads the weights from this projection from the receiver-side perspective
-        // in a JSON text format.  This is for a set of weights that were saved *for one prjn only*
+        // ReadWtsJSON reads the weights from this pathway from the receiver-side perspective
+        // in a JSON text format.  This is for a set of weights that were saved *for one path only*
         // and is not used for the network-level ReadWtsJSON, which reads into a separate
         // structure -- see SetWts method.
         ReadWtsJSON(r io.Reader) error
 
-        // SetWts sets the weights for this projection from weights.Prjn decoded values
-        SetWts(pw *weights.Prjn) error
+        // SetWts sets the weights for this pathway from weights.Path decoded values
+        SetWts(pw *weights.Path) error
 
-        // Build constructs the full connectivity among the layers as specified in this projection.
+        // Build constructs the full connectivity among the layers as specified in this pathway.
         Build() error
 }
 
-// Prjns is a slice of projections
-type Prjns []Prjn
+// Paths is a slice of pathways
+type Paths []Path
 
 // ElemLabel satisfies the core.SliceLabeler interface to provide labels for slice elements
-func (pl *Prjns) ElemLabel(idx int) string <span class="cov0" title="0">{
+func (pl *Paths) ElemLabel(idx int) string <span class="cov0" title="0">{
         if len(*pl) == 0 </span><span class="cov0" title="0">{
                 return "(empty)"
         }</span>
@@ -6800,13 +6796,13 @@ func (pl *Prjns) ElemLabel(idx int) string <span class="cov0" title="0">{
         <span class="cov0" title="0">return pj.Name()</span>
 }
 
-// Add adds a projection to the list
-func (pl *Prjns) Add(p Prjn) <span class="cov0" title="0">{
+// Add adds a pathway to the list
+func (pl *Paths) Add(p Path) <span class="cov0" title="0">{
         (*pl) = append(*pl, p)
 }</span>
 
-// Send finds the projection with given send layer
-func (pl *Prjns) Send(send Layer) (Prjn, bool) <span class="cov0" title="0">{
+// Send finds the pathway with given send layer
+func (pl *Paths) Send(send Layer) (Path, bool) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.SendLay() == send </span><span class="cov0" title="0">{
                         return pj, true
@@ -6815,8 +6811,8 @@ func (pl *Prjns) Send(send Layer) (Prjn, bool) <span class="cov0" title="0">{
         <span class="cov0" title="0">return nil, false</span>
 }
 
-// Recv finds the projection with given recv layer
-func (pl *Prjns) Recv(recv Layer) (Prjn, bool) <span class="cov0" title="0">{
+// Recv finds the pathway with given recv layer
+func (pl *Paths) Recv(recv Layer) (Path, bool) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.RecvLay() == recv </span><span class="cov0" title="0">{
                         return pj, true
@@ -6825,89 +6821,89 @@ func (pl *Prjns) Recv(recv Layer) (Prjn, bool) <span class="cov0" title="0">{
         <span class="cov0" title="0">return nil, false</span>
 }
 
-// SendName finds the projection with given send layer name, nil if not found
+// SendName finds the pathway with given send layer name, nil if not found
 // see Try version for error checking.
-func (pl *Prjns) SendName(sender string) Prjn <span class="cov0" title="0">{
+func (pl *Paths) SendName(sender string) Path <span class="cov0" title="0">{
         pj, _ := pl.SendNameTry(sender)
         return pj
 }</span>
 
-// RecvName finds the projection with given recv layer name, nil if not found
+// RecvName finds the pathway with given recv layer name, nil if not found
 // see Try version for error checking.
-func (pl *Prjns) RecvName(recv string) Prjn <span class="cov0" title="0">{
+func (pl *Paths) RecvName(recv string) Path <span class="cov0" title="0">{
         pj, _ := pl.RecvNameTry(recv)
         return pj
 }</span>
 
-// SendNameTry finds the projection with given send layer name.
+// SendNameTry finds the pathway with given send layer name.
 // returns error message if not found
-func (pl *Prjns) SendNameTry(sender string) (Prjn, error) <span class="cov0" title="0">{
+func (pl *Paths) SendNameTry(sender string) (Path, error) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.SendLay().Name() == sender </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of projections", sender)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v not found in list of pathways", sender)</span>
 }
 
-// SendNameTypeTry finds the projection with given send layer name and Type string.
+// SendNameTypeTry finds the pathway with given send layer name and Type string.
 // returns error message if not found.
-func (pl *Prjns) SendNameTypeTry(sender, typ string) (Prjn, error) <span class="cov0" title="0">{
+func (pl *Paths) SendNameTypeTry(sender, typ string) (Path, error) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.SendLay().Name() == sender </span><span class="cov0" title="0">{
-                        tstr := pj.PrjnTypeName()
+                        tstr := pj.PathTypeName()
                         if tstr == typ </span><span class="cov0" title="0">{
                                 return pj, nil
                         }</span>
                 }
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v, type: %v not found in list of projections", sender, typ)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("sending layer: %v, type: %v not found in list of pathways", sender, typ)</span>
 }
 
-// RecvNameTry finds the projection with given recv layer name.
+// RecvNameTry finds the pathway with given recv layer name.
 // returns error message if not found
-func (pl *Prjns) RecvNameTry(recv string) (Prjn, error) <span class="cov0" title="0">{
+func (pl *Paths) RecvNameTry(recv string) (Path, error) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.RecvLay().Name() == recv </span><span class="cov0" title="0">{
                         return pj, nil
                 }</span>
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v not found in list of projections", recv)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v not found in list of pathways", recv)</span>
 }
 
-// RecvNameTypeTry finds the projection with given recv layer name and Type string.
+// RecvNameTypeTry finds the pathway with given recv layer name and Type string.
 // returns error message if not found.
-func (pl *Prjns) RecvNameTypeTry(recv, typ string) (Prjn, error) <span class="cov0" title="0">{
+func (pl *Paths) RecvNameTypeTry(recv, typ string) (Path, error) <span class="cov0" title="0">{
         for _, pj := range *pl </span><span class="cov0" title="0">{
                 if pj.RecvLay().Name() == recv </span><span class="cov0" title="0">{
-                        tstr := pj.PrjnTypeName()
+                        tstr := pj.PathTypeName()
                         if tstr == typ </span><span class="cov0" title="0">{
                                 return pj, nil
                         }</span>
                 }
         }
-        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v, type: %v not found in list of projections", recv, typ)</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("receiving layer: %v, type: %v not found in list of pathways", recv, typ)</span>
 }
 
 //////////////////////////////////////////////////////////////////////////////////////
-//  PrjnType
+//  PathType
 
-// PrjnType is the type of the projection (extensible for more specialized algorithms).
+// PathType is the type of the pathway (extensible for more specialized algorithms).
 // Class parameter styles automatically key off of these types.
-type PrjnType int32 //enums:enum
+type PathType int32 //enums:enum
 
-// The projection types
+// The pathway types
 const (
-        // Forward is a feedforward, bottom-up projection from sensory inputs to higher layers
-        Forward PrjnType = iota
+        // Forward is a feedforward, bottom-up pathway from sensory inputs to higher layers
+        Forward PathType = iota
 
-        // Back is a feedback, top-down projection from higher layers back to lower layers
+        // Back is a feedback, top-down pathway from higher layers back to lower layers
         Back
 
-        // Lateral is a lateral projection within the same layer / area
+        // Lateral is a lateral pathway within the same layer / area
         Lateral
 
-        // Inhib is an inhibitory projection that drives inhibitory synaptic inputs instead of excitatory
+        // Inhib is an inhibitory pathway that drives inhibitory synaptic inputs instead of excitatory
         Inhib
 )
 </pre>
@@ -11886,6 +11882,7 @@ package estats
 import (
         "fmt"
 
+        "cogentcore.org/core/base/timer"
         "cogentcore.org/core/plot/plotview"
         "cogentcore.org/core/tensor"
         "cogentcore.org/core/tensor/stats/pca"
@@ -11893,7 +11890,6 @@ import (
         "github.com/emer/emergent/v2/actrf"
         "github.com/emer/emergent/v2/confusion"
         "github.com/emer/emergent/v2/decoder"
-        "github.com/emer/emergent/v2/timer"
 )
 
 // Stats provides maps for storing statistics as named scalar and tensor values.
@@ -14299,42 +14295,42 @@ type LayData struct {
         // the full data, in that order
         Data []float32
 
-        // receiving projection data -- shared with SendPrjns
-        RecvPrjns []*PrjnData
+        // receiving pathway data -- shared with SendPaths
+        RecvPaths []*PathData
 
-        // sending projection data -- shared with RecvPrjns
-        SendPrjns []*PrjnData
+        // sending pathway data -- shared with RecvPaths
+        SendPaths []*PathData
 }
 
-// AllocSendPrjns allocates Sending projections for given layer.
+// AllocSendPaths allocates Sending pathways for given layer.
 // does nothing if already allocated.
-func (ld *LayData) AllocSendPrjns(ly emer.Layer) <span class="cov0" title="0">{
-        nsp := ly.NSendPrjns()
-        if len(ld.SendPrjns) == nsp </span><span class="cov0" title="0">{
-                for si := 0; si &lt; ly.NSendPrjns(); si++ </span><span class="cov0" title="0">{
-                        pj := ly.SendPrjn(si)
-                        spd := ld.SendPrjns[si]
-                        spd.Prjn = pj
+func (ld *LayData) AllocSendPaths(ly emer.Layer) <span class="cov0" title="0">{
+        nsp := ly.NSendPaths()
+        if len(ld.SendPaths) == nsp </span><span class="cov0" title="0">{
+                for si := 0; si &lt; ly.NSendPaths(); si++ </span><span class="cov0" title="0">{
+                        pj := ly.SendPath(si)
+                        spd := ld.SendPaths[si]
+                        spd.Path = pj
                 }</span>
                 <span class="cov0" title="0">return</span>
         }
-        <span class="cov0" title="0">ld.SendPrjns = make([]*PrjnData, nsp)
-        for si := 0; si &lt; ly.NSendPrjns(); si++ </span><span class="cov0" title="0">{
-                pj := ly.SendPrjn(si)
-                pd := &amp;PrjnData{Send: pj.SendLay().Name(), Recv: pj.RecvLay().Name(), Prjn: pj}
-                ld.SendPrjns[si] = pd
+        <span class="cov0" title="0">ld.SendPaths = make([]*PathData, nsp)
+        for si := 0; si &lt; ly.NSendPaths(); si++ </span><span class="cov0" title="0">{
+                pj := ly.SendPath(si)
+                pd := &amp;PathData{Send: pj.SendLay().Name(), Recv: pj.RecvLay().Name(), Path: pj}
+                ld.SendPaths[si] = pd
                 pd.Alloc()
         }</span>
 }
 
-// FreePrjns nils prjn data -- for NoSynDat
-func (ld *LayData) FreePrjns() <span class="cov0" title="0">{
-        ld.RecvPrjns = nil
-        ld.SendPrjns = nil
+// FreePaths nils path data -- for NoSynDat
+func (ld *LayData) FreePaths() <span class="cov0" title="0">{
+        ld.RecvPaths = nil
+        ld.SendPaths = nil
 }</span>
 
-// PrjnData holds display state for a projection
-type PrjnData struct {
+// PathData holds display state for a pathway
+type PathData struct {
 
         // name of sending layer
         Send string
@@ -14342,8 +14338,8 @@ type PrjnData struct {
         // name of recv layer
         Recv string
 
-        // source projection
-        Prjn emer.Prjn
+        // source pathway
+        Path emer.Path
 
         // synaptic data, by variable in SynVars and number of data points
         SynData []float32
@@ -14351,8 +14347,8 @@ type PrjnData struct {
 
 // Alloc allocates SynData to hold number of variables * nsyn synapses.
 // If already has capacity, nothing happens.
-func (pd *PrjnData) Alloc() <span class="cov0" title="0">{
-        pj := pd.Prjn
+func (pd *PathData) Alloc() <span class="cov0" title="0">{
+        pj := pd.Path
         nvar := pj.SynVarNum()
         nsyn := pj.Syn1DNum()
         nt := nvar * nsyn
@@ -14363,10 +14359,10 @@ func (pd *PrjnData) Alloc() <span class="cov0" title="0">{
         }</span>
 }
 
-// RecordData records synaptic data from given prjn.
+// RecordData records synaptic data from given paths.
 // must use sender or recv based depending on natural ordering.
-func (pd *PrjnData) RecordData(nd *NetData) <span class="cov0" title="0">{
-        pj := pd.Prjn
+func (pd *PathData) RecordData(nd *NetData) <span class="cov0" title="0">{
+        pj := pd.Path
         vnms := pj.SynVarNames()
         nvar := pj.SynVarNum()
         nsyn := pj.Syn1DNum()
@@ -14462,8 +14458,8 @@ func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
                 return
         }</span>
         <span class="cov0" title="0">nv := sw.NetView
-        nv.Data.PrjnUnIndex = unIndex
-        nv.Data.PrjnLay = lay.Name()
+        nv.Data.PathUnIndex = unIndex
+        nv.Data.PathLay = lay.Name()
         nv.UpdateView()
         e.SetHandled()</span>
 }
@@ -15302,14 +15298,14 @@ type NetData struct { //types:add
         // copied from Params -- do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive
         NoSynData bool
 
-        // name of the layer with unit for viewing projections (connection / synapse-level values)
-        PrjnLay string
+        // name of the layer with unit for viewing pathways (connection / synapse-level values)
+        PathLay string
 
-        // 1D index of unit within PrjnLay for for viewing projections
-        PrjnUnIndex int
+        // 1D index of unit within PathLay for for viewing pathways
+        PathUnIndex int
 
-        // copied from NetView Params: if non-empty, this is the type projection to show when there are multiple projections from the same layer -- e.g., Inhib, Lateral, Forward, etc
-        PrjnType string `edit:"-"`
+        // copied from NetView Params: if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc
+        PathType string `edit:"-"`
 
         // the list of unit variables saved
         UnVars []string
@@ -15415,23 +15411,23 @@ makeData:
                         ld := &amp;LayData{LayName: nm, NUnits: lay.Shape().Len()}
                         nd.LayData[nm] = ld
                         if nd.NoSynData </span><span class="cov0" title="0">{
-                                ld.FreePrjns()
+                                ld.FreePaths()
                         }</span> else<span class="cov0" title="0"> {
-                                ld.AllocSendPrjns(lay)
+                                ld.AllocSendPaths(lay)
                         }</span>
                 }
                 <span class="cov0" title="0">if !nd.NoSynData </span><span class="cov0" title="0">{
                         for li := 0; li &lt; nlay; li++ </span><span class="cov0" title="0">{
                                 rlay := nd.Net.Layer(li)
                                 rld := nd.LayData[rlay.Name()]
-                                rld.RecvPrjns = make([]*PrjnData, rlay.NRecvPrjns())
-                                for ri := 0; ri &lt; rlay.NRecvPrjns(); ri++ </span><span class="cov0" title="0">{
-                                        rpj := rlay.RecvPrjn(ri)
+                                rld.RecvPaths = make([]*PathData, rlay.NRecvPaths())
+                                for ri := 0; ri &lt; rlay.NRecvPaths(); ri++ </span><span class="cov0" title="0">{
+                                        rpj := rlay.RecvPath(ri)
                                         slay := rpj.SendLay()
                                         sld := nd.LayData[slay.Name()]
-                                        for _, spj := range sld.SendPrjns </span><span class="cov0" title="0">{
-                                                if spj.Prjn == rpj </span><span class="cov0" title="0">{
-                                                        rld.RecvPrjns[ri] = spj // link
+                                        for _, spj := range sld.SendPaths </span><span class="cov0" title="0">{
+                                                if spj.Path == rpj </span><span class="cov0" title="0">{
+                                                        rld.RecvPaths[ri] = spj // link
                                                 }</span>
                                         }
                                 }
@@ -15442,9 +15438,9 @@ makeData:
                         lay := nd.Net.Layer(li)
                         ld := nd.LayData[lay.Name()]
                         if nd.NoSynData </span><span class="cov0" title="0">{
-                                ld.FreePrjns()
+                                ld.FreePaths()
                         }</span> else<span class="cov0" title="0"> {
-                                ld.AllocSendPrjns(lay)
+                                ld.AllocSendPaths(lay)
                         }</span>
                 }
         }
@@ -15613,8 +15609,8 @@ func (nd *NetData) RecordSyns() <span class="cov0" title="0">{
                 lay := nd.Net.Layer(li)
                 laynm := lay.Name()
                 ld := nd.LayData[laynm]
-                for si := 0; si &lt; lay.NSendPrjns(); si++ </span><span class="cov0" title="0">{
-                        spd := ld.SendPrjns[si]
+                for si := 0; si &lt; lay.NSendPaths(); si++ </span><span class="cov0" title="0">{
+                        spd := ld.SendPaths[si]
                         spd.RecordData(nd)
                 }</span>
         }
@@ -15702,21 +15698,21 @@ func (nd *NetData) UnitValueIndex(laynm string, vnm string, uidx1d int, ridx int
 }
 
 // RecvUnitVal returns the value for given layer, variable name, unit index,
-// for receiving projection variable, based on recorded synaptic projection data.
+// for receiving pathway variable, based on recorded synaptic pathway data.
 // Returns false if value unavailable for any reason (including recorded as such as NaN).
 func (nd *NetData) RecvUnitValue(laynm string, vnm string, uidx1d int) (float32, bool) <span class="cov0" title="0">{
         ld, ok := nd.LayData[laynm]
-        if nd.NoSynData || !ok || nd.PrjnLay == "" </span><span class="cov0" title="0">{
+        if nd.NoSynData || !ok || nd.PathLay == "" </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">recvLay := nd.Net.LayerByName(nd.PrjnLay)
+        <span class="cov0" title="0">recvLay := nd.Net.LayerByName(nd.PathLay)
         if recvLay == nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">var pj emer.Prjn
+        <span class="cov0" title="0">var pj emer.Path
         var err error
-        if nd.PrjnType != "" </span><span class="cov0" title="0">{
-                pj, err = recvLay.SendNameTypeTry(laynm, nd.PrjnType)
+        if nd.PathType != "" </span><span class="cov0" title="0">{
+                pj, err = recvLay.SendNameTypeTry(laynm, nd.PathType)
                 if pj == nil </span><span class="cov0" title="0">{
                         pj, err = recvLay.SendNameTry(laynm)
                 }</span>
@@ -15726,9 +15722,9 @@ func (nd *NetData) RecvUnitValue(laynm string, vnm string, uidx1d int) (float32,
         <span class="cov0" title="0">if pj == nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">var spd *PrjnData
-        for _, pd := range ld.SendPrjns </span><span class="cov0" title="0">{
-                if pd.Prjn == pj </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">var spd *PathData
+        for _, pd := range ld.SendPaths </span><span class="cov0" title="0">{
+                if pd.Path == pj </span><span class="cov0" title="0">{
                         spd = pd
                         break</span>
                 }
@@ -15740,7 +15736,7 @@ func (nd *NetData) RecvUnitValue(laynm string, vnm string, uidx1d int) (float32,
         if err != nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">synIndex := pj.SynIndex(uidx1d, nd.PrjnUnIndex)
+        <span class="cov0" title="0">synIndex := pj.SynIndex(uidx1d, nd.PathUnIndex)
         if synIndex &lt; 0 </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
@@ -15750,21 +15746,21 @@ func (nd *NetData) RecvUnitValue(laynm string, vnm string, uidx1d int) (float32,
 }
 
 // SendUnitVal returns the value for given layer, variable name, unit index,
-// for sending projection variable, based on recorded synaptic projection data.
+// for sending pathway variable, based on recorded synaptic pathway data.
 // Returns false if value unavailable for any reason (including recorded as such as NaN).
 func (nd *NetData) SendUnitValue(laynm string, vnm string, uidx1d int) (float32, bool) <span class="cov0" title="0">{
         ld, ok := nd.LayData[laynm]
-        if nd.NoSynData || !ok || nd.PrjnLay == "" </span><span class="cov0" title="0">{
+        if nd.NoSynData || !ok || nd.PathLay == "" </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">sendLay := nd.Net.LayerByName(nd.PrjnLay)
+        <span class="cov0" title="0">sendLay := nd.Net.LayerByName(nd.PathLay)
         if sendLay == nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">var pj emer.Prjn
+        <span class="cov0" title="0">var pj emer.Path
         var err error
-        if nd.PrjnType != "" </span><span class="cov0" title="0">{
-                pj, err = sendLay.RecvNameTypeTry(laynm, nd.PrjnType)
+        if nd.PathType != "" </span><span class="cov0" title="0">{
+                pj, err = sendLay.RecvNameTypeTry(laynm, nd.PathType)
                 if pj == nil </span><span class="cov0" title="0">{
                         pj, err = sendLay.RecvNameTry(laynm)
                 }</span>
@@ -15774,9 +15770,9 @@ func (nd *NetData) SendUnitValue(laynm string, vnm string, uidx1d int) (float32,
         <span class="cov0" title="0">if pj == nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">var rpd *PrjnData
-        for _, pd := range ld.RecvPrjns </span><span class="cov0" title="0">{
-                if pd.Prjn == pj </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">var rpd *PathData
+        for _, pd := range ld.RecvPaths </span><span class="cov0" title="0">{
+                if pd.Path == pj </span><span class="cov0" title="0">{
                         rpd = pd
                         break</span>
                 }
@@ -15788,7 +15784,7 @@ func (nd *NetData) SendUnitValue(laynm string, vnm string, uidx1d int) (float32,
         if err != nil </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
-        <span class="cov0" title="0">synIndex := pj.SynIndex(nd.PrjnUnIndex, uidx1d)
+        <span class="cov0" title="0">synIndex := pj.SynIndex(nd.PathUnIndex, uidx1d)
         if synIndex &lt; 0 </span><span class="cov0" title="0">{
                 return 0, false
         }</span>
@@ -15892,12 +15888,12 @@ func (nd *NetData) WriteJSON(w io.Writer) error <span class="cov0" title="0">{
 // Useful for replaying detailed trace for units of interest.
 func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotview.PlotView) <span class="cov0" title="0">{ //types:add
         nd := &amp;nv.Data
-        if nd.PrjnLay == "" || nd.PrjnUnIndex &lt; 0 </span><span class="cov0" title="0">{
+        if nd.PathLay == "" || nd.PathUnIndex &lt; 0 </span><span class="cov0" title="0">{
                 fmt.Printf("NetView:PlotSelectedUnit -- no unit selected\n")
                 return nil, nil
         }</span>
 
-        <span class="cov0" title="0">selnm := nd.PrjnLay + fmt.Sprintf("[%d]", nd.PrjnUnIndex)
+        <span class="cov0" title="0">selnm := nd.PathLay + fmt.Sprintf("[%d]", nd.PathUnIndex)
 
         b := core.NewBody("netview-selectedunit").SetTitle("NetView SelectedUnit Plot: " + selnm)
         plt := plotview.NewPlotView(b)
@@ -15929,18 +15925,18 @@ func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotview.PlotView) <span c
 // SelectedUnitTable returns a table with all of the data for the
 // currently-selected unit, and data parallel index.
 func (nd *NetData) SelectedUnitTable(di int) *table.Table <span class="cov0" title="0">{
-        if nd.PrjnLay == "" || nd.PrjnUnIndex &lt; 0 </span><span class="cov0" title="0">{
+        if nd.PathLay == "" || nd.PathUnIndex &lt; 0 </span><span class="cov0" title="0">{
                 fmt.Printf("NetView:SelectedUnitTable -- no unit selected\n")
                 return nil
         }</span>
 
-        <span class="cov0" title="0">ld, ok := nd.LayData[nd.PrjnLay]
+        <span class="cov0" title="0">ld, ok := nd.LayData[nd.PathLay]
         if !ok </span><span class="cov0" title="0">{
                 fmt.Printf("NetView:SelectedUnitTable -- layer name incorrect\n")
                 return nil
         }</span>
 
-        <span class="cov0" title="0">selnm := nd.PrjnLay + fmt.Sprintf("[%d]", nd.PrjnUnIndex)
+        <span class="cov0" title="0">selnm := nd.PathLay + fmt.Sprintf("[%d]", nd.PathUnIndex)
 
         dt := &amp;table.Table{}
         dt.SetMetaData("name", "NetView: "+selnm)
@@ -15951,7 +15947,7 @@ func (nd *NetData) SelectedUnitTable(di int) *table.Table <span class="cov0" tit
         vlen := len(nd.UnVars)
         nu := ld.NUnits
         nvu := vlen * nd.MaxData * nu
-        uidx1d := nd.PrjnUnIndex
+        uidx1d := nd.PathUnIndex
 
         dt.AddIntColumn("Rec")
         for _, vnm := range nd.UnVars </span><span class="cov0" title="0">{
@@ -16150,7 +16146,7 @@ func (nv *NetView) Record(counters string, rastCtr int) <span class="cov0" title
         if counters != "" </span><span class="cov0" title="0">{
                 nv.LastCtrs = counters
         }</span>
-        <span class="cov0" title="0">nv.Data.PrjnType = nv.Params.PrjnType
+        <span class="cov0" title="0">nv.Data.PathType = nv.Params.PathType
         nv.Data.Record(nv.LastCtrs, rastCtr, nv.Params.Raster.Max)
         nv.RecTrackLatest()</span> // if we make a new record, then user expectation is to track latest..
 }
@@ -16445,7 +16441,7 @@ func (nv *NetView) RecTrackLatest() bool <span class="cov0" title="0">{
         return true</span>
 }
 
-// NetVarsList returns the list of layer and prjn variables for given network.
+// NetVarsList returns the list of layer and path variables for given network.
 // layEven ensures that the number of layer variables is an even number if true
 // (used for display but not storage).
 func (nv *NetView) NetVarsList(net emer.Network, layEven bool) (nvars, synvars []string) <span class="cov0" title="0">{
@@ -16488,13 +16484,13 @@ func (nv *NetView) VarsListUpdate() <span class="cov0" title="0">{
         }</span>
 
         <span class="cov0" title="0">unprops := nv.Net.UnitVarProps()
-        prjnprops := nv.Net.SynVarProps()
+        pathprops := nv.Net.SynVarProps()
         for _, nm := range nv.Vars </span><span class="cov0" title="0">{
                 vp := &amp;VarParams{Var: nm}
                 vp.Defaults()
                 var vtag string
                 if strings.HasPrefix(nm, "r.") || strings.HasPrefix(nm, "s.") </span><span class="cov0" title="0">{
-                        vtag = prjnprops[nm[2:]]
+                        vtag = pathprops[nm[2:]]
                 }</span> else<span class="cov0" title="0"> {
                         vtag = unprops[nm]
                 }</span>
@@ -16583,13 +16579,13 @@ func (nv *NetView) VarsConfig() <span class="cov0" title="0">{
                 return
         }</span>
         <span class="cov0" title="0">unprops := nv.Net.UnitVarProps()
-        prjnprops := nv.Net.SynVarProps()
+        pathprops := nv.Net.SynVarProps()
         for _, vn := range nv.Vars </span><span class="cov0" title="0">{
                 vn := vn
                 vb := core.NewButton(vl).SetText(vn).SetType(core.ButtonAction)
                 pstr := ""
                 if strings.HasPrefix(vn, "r.") || strings.HasPrefix(vn, "s.") </span><span class="cov0" title="0">{
-                        pstr = prjnprops[vn[2:]]
+                        pstr = pathprops[vn[2:]]
                 }</span> else<span class="cov0" title="0"> {
                         pstr = unprops[vn]
                 }</span>
@@ -16770,7 +16766,7 @@ func (nv *NetView) UnitValColor(lay emer.Layer, idx1d int, raw float32, hasval b
         }
         <span class="cov0" title="0">if !hasval </span><span class="cov0" title="0">{
                 scaled = 0
-                if lay.Name() == nv.Data.PrjnLay &amp;&amp; idx1d == nv.Data.PrjnUnIndex </span><span class="cov0" title="0">{
+                if lay.Name() == nv.Data.PathLay &amp;&amp; idx1d == nv.Data.PathUnIndex </span><span class="cov0" title="0">{
                         clr = color.RGBA{0x20, 0x80, 0x20, 0x80}
                 }</span> else<span class="cov0" title="0"> {
                         clr = NilColor
@@ -16871,7 +16867,7 @@ func (nv *NetView) ConfigToolbar(tb *core.Toolbar) <span class="cov0" title="0">
                 views.NewFuncButton(m, nv.ShowNonDefaultParams).SetIcon(icons.Info)
                 views.NewFuncButton(m, nv.ShowAllParams).SetIcon(icons.Info)
                 views.NewFuncButton(m, nv.ShowKeyLayerParams).SetIcon(icons.Info)
-                views.NewFuncButton(m, nv.ShowKeyPrjnParams).SetIcon(icons.Info)
+                views.NewFuncButton(m, nv.ShowKeyPathParams).SetIcon(icons.Info)
         }</span>)
         <span class="cov0" title="0">core.NewButton(tb).SetText("Net Data").SetIcon(icons.Save).SetMenu(func(m *core.Scene) </span><span class="cov0" title="0">{
                 views.NewFuncButton(m, nv.Data.SaveJSON).SetText("Save Net Data").SetIcon(icons.Save)
@@ -17194,11 +17190,11 @@ func (nv *NetView) ShowKeyLayerParams() string <span class="cov0" title="0">{ //
         return nds
 }</span>
 
-// ShowKeyPrjnParams shows a dialog with a listing for all Recv projections in the network,
-// of the most important projection-level params (specific to each algorithm)
-func (nv *NetView) ShowKeyPrjnParams() string <span class="cov0" title="0">{ //types:add
-        nds := nv.Net.KeyPrjnParams()
-        texteditor.TextDialog(nv, "Key Prjn Params: "+nv.Nm, nds)
+// ShowKeyPathParams shows a dialog with a listing for all Recv pathways in the network,
+// of the most important pathway-level params (specific to each algorithm)
+func (nv *NetView) ShowKeyPathParams() string <span class="cov0" title="0">{ //types:add
+        nds := nv.Net.KeyPathParams()
+        texteditor.TextDialog(nv, "Key Path Params: "+nv.Nm, nds)
         return nds
 }</span>
 </pre>
@@ -17261,8 +17257,8 @@ type Params struct { //types:add
         // do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive
         NoSynData bool
 
-        // if non-empty, this is the type projection to show when there are multiple projections from the same layer -- e.g., Inhib, Lateral, Forward, etc
-        PrjnType string
+        // if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc
+        PathType string
 
         // maximum number of records to store to enable rewinding through prior states
         MaxRecs int `min:"1"`
@@ -17413,9 +17409,9 @@ import (
         "cogentcore.org/core/xyz/xyzview"
 )
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.LayData", IDName: "lay-data", Doc: "LayData maintains a record of all the data for a given layer", Fields: []types.Field{{Name: "LayName", Doc: "the layer name"}, {Name: "NUnits", Doc: "cached number of units"}, {Name: "Data", Doc: "the full data, in that order"}, {Name: "RecvPrjns", Doc: "receiving projection data -- shared with SendPrjns"}, {Name: "SendPrjns", Doc: "sending projection data -- shared with RecvPrjns"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.LayData", IDName: "lay-data", Doc: "LayData maintains a record of all the data for a given layer", Fields: []types.Field{{Name: "LayName", Doc: "the layer name"}, {Name: "NUnits", Doc: "cached number of units"}, {Name: "Data", Doc: "the full data, in that order"}, {Name: "RecvPaths", Doc: "receiving pathway data -- shared with SendPaths"}, {Name: "SendPaths", Doc: "sending pathway data -- shared with RecvPaths"}}})
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.PrjnData", IDName: "prjn-data", Doc: "PrjnData holds display state for a projection", Fields: []types.Field{{Name: "Send", Doc: "name of sending layer"}, {Name: "Recv", Doc: "name of recv layer"}, {Name: "Prjn", Doc: "source projection"}, {Name: "SynData", Doc: "synaptic data, by variable in SynVars and number of data points"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.PathData", IDName: "path-data", Doc: "PathData holds display state for a pathway", Fields: []types.Field{{Name: "Send", Doc: "name of sending layer"}, {Name: "Recv", Doc: "name of recv layer"}, {Name: "Path", Doc: "source pathway"}, {Name: "SynData", Doc: "synaptic data, by variable in SynVars and number of data points"}}})
 
 // SceneType is the [types.Type] for [Scene]
 var SceneType = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.Scene", IDName: "scene", Doc: "Scene is a Widget for managing the 3D Scene of the NetView", Embeds: []types.Field{{Name: "Scene"}}, Fields: []types.Field{{Name: "NetView"}}, Instance: &amp;Scene{}})
@@ -17503,10 +17499,10 @@ func (t *LayName) SetMat(v xyz.Material) *LayName <span class="cov0" title="0">{
 // SetText sets the [LayName.Text]
 func (t *LayName) SetText(v string) *LayName <span class="cov0" title="0">{ t.Text = v; return t }</span>
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetData", IDName: "net-data", Doc: "NetData maintains a record of all the network data that has been displayed\nup to a given maximum number of records (updates), using efficient ring index logic\nwith no copying to store in fixed-sized buffers.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Methods: []types.Method{{Name: "OpenJSON", Doc: "OpenJSON opens colors from a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}, {Name: "SaveJSON", Doc: "SaveJSON saves colors to a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "NoSynData", Doc: "copied from Params -- do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PrjnLay", Doc: "name of the layer with unit for viewing projections (connection / synapse-level values)"}, {Name: "PrjnUnIndex", Doc: "1D index of unit within PrjnLay for for viewing projections"}, {Name: "PrjnType", Doc: "copied from NetView Params: if non-empty, this is the type projection to show when there are multiple projections from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "UnVars", Doc: "the list of unit variables saved"}, {Name: "UnVarIndexes", Doc: "index of each variable in the Vars slice"}, {Name: "SynVars", Doc: "the list of synaptic variables saved"}, {Name: "SynVarIndexes", Doc: "index of synaptic variable in the SynVars slice"}, {Name: "Ring", Doc: "the circular ring index -- Max here is max number of values to store, Len is number stored, and Index(Len-1) is the most recent one, etc"}, {Name: "MaxData", Doc: "max data parallel data per unit"}, {Name: "LayData", Doc: "the layer data -- map keyed by layer name"}, {Name: "UnMinPer", Doc: "unit var min values for each Ring.Max * variable"}, {Name: "UnMaxPer", Doc: "unit var max values for each Ring.Max * variable"}, {Name: "UnMinVar", Doc: "min values for unit variables"}, {Name: "UnMaxVar", Doc: "max values for unit variables"}, {Name: "SynMinVar", Doc: "min values for syn variables"}, {Name: "SynMaxVar", Doc: "max values for syn variables"}, {Name: "Counters", Doc: "counter strings"}, {Name: "RasterCtrs", Doc: "raster counter values"}, {Name: "RasterMap", Doc: "map of raster counter values to record numbers"}, {Name: "RastCtr", Doc: "dummy raster counter when passed a -1 -- increments and wraps around"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetData", IDName: "net-data", Doc: "NetData maintains a record of all the network data that has been displayed\nup to a given maximum number of records (updates), using efficient ring index logic\nwith no copying to store in fixed-sized buffers.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Methods: []types.Method{{Name: "OpenJSON", Doc: "OpenJSON opens colors from a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}, {Name: "SaveJSON", Doc: "SaveJSON saves colors to a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "NoSynData", Doc: "copied from Params -- do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PathLay", Doc: "name of the layer with unit for viewing pathways (connection / synapse-level values)"}, {Name: "PathUnIndex", Doc: "1D index of unit within PathLay for for viewing pathways"}, {Name: "PathType", Doc: "copied from NetView Params: if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "UnVars", Doc: "the list of unit variables saved"}, {Name: "UnVarIndexes", Doc: "index of each variable in the Vars slice"}, {Name: "SynVars", Doc: "the list of synaptic variables saved"}, {Name: "SynVarIndexes", Doc: "index of synaptic variable in the SynVars slice"}, {Name: "Ring", Doc: "the circular ring index -- Max here is max number of values to store, Len is number stored, and Index(Len-1) is the most recent one, etc"}, {Name: "MaxData", Doc: "max data parallel data per unit"}, {Name: "LayData", Doc: "the layer data -- map keyed by layer name"}, {Name: "UnMinPer", Doc: "unit var min values for each Ring.Max * variable"}, {Name: "UnMaxPer", Doc: "unit var max values for each Ring.Max * variable"}, {Name: "UnMinVar", Doc: "min values for unit variables"}, {Name: "UnMaxVar", Doc: "max values for unit variables"}, {Name: "SynMinVar", Doc: "min values for syn variables"}, {Name: "SynMaxVar", Doc: "max values for syn variables"}, {Name: "Counters", Doc: "counter strings"}, {Name: "RasterCtrs", Doc: "raster counter values"}, {Name: "RasterMap", Doc: "map of raster counter values to record numbers"}, {Name: "RastCtr", Doc: "dummy raster counter when passed a -1 -- increments and wraps around"}}})
 
 // NetViewType is the [types.Type] for [NetView]
-var NetViewType = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetView", IDName: "net-view", Doc: "NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d\n3D framework.", Methods: []types.Method{{Name: "PlotSelectedUnit", Doc: "PlotSelectedUnit opens a window with a plot of all the data for the\ncurrently selected unit.\nUseful for replaying detailed trace for units of interest.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"Table", "PlotView"}}, {Name: "Current", Doc: "Current records the current state of the network, including synaptic values,\nand updates the display.  Use this when switching to NetView tab after network\nhas been running while viewing another tab, because the network state\nis typically not recored then.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}, {Name: "SaveWeights", Doc: "SaveWeights saves the network weights -- when called with views.CallMethod\nit will auto-prompt for filename", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "OpenWeights", Doc: "OpenWeights opens the network weights -- when called with views.CallMethod\nit will auto-prompt for filename", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "ShowNonDefaultParams", Doc: "ShowNonDefaultParams shows a dialog of all the parameters that\nare not at their default values in the network.  Useful for setting params.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowAllParams", Doc: "ShowAllParams shows a dialog of all the parameters in the network.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyLayerParams", Doc: "ShowKeyLayerParams shows a dialog with a listing for all layers in the network,\nof the most important layer-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyPrjnParams", Doc: "ShowKeyPrjnParams shows a dialog with a listing for all Recv projections in the network,\nof the most important projection-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}}, Embeds: []types.Field{{Name: "Layout"}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "Var", Doc: "current variable that we're viewing"}, {Name: "Di", Doc: "current data parallel index di, for networks capable of processing input patterns in parallel."}, {Name: "Vars", Doc: "the list of variables to view"}, {Name: "SynVars", Doc: "list of synaptic variables"}, {Name: "SynVarsMap", Doc: "map of synaptic variable names to index"}, {Name: "VarParams", Doc: "parameters for the list of variables to view"}, {Name: "CurVarParams", Doc: "current var params -- only valid during Update of display"}, {Name: "Params", Doc: "parameters controlling how the view is rendered"}, {Name: "ColorMap", Doc: "color map for mapping values to colors -- set by name in Params"}, {Name: "ColorMapVal", Doc: "color map value representing ColorMap"}, {Name: "RecNo", Doc: "record number to display -- use -1 to always track latest, otherwise in range"}, {Name: "LastCtrs", Doc: "last non-empty counters string provided -- re-used if no new one"}, {Name: "Data", Doc: "contains all the network data with history"}, {Name: "DataMu", Doc: "mutex on data access"}}, Instance: &amp;NetView{}})
+var NetViewType = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetView", IDName: "net-view", Doc: "NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d\n3D framework.", Methods: []types.Method{{Name: "PlotSelectedUnit", Doc: "PlotSelectedUnit opens a window with a plot of all the data for the\ncurrently selected unit.\nUseful for replaying detailed trace for units of interest.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"Table", "PlotView"}}, {Name: "Current", Doc: "Current records the current state of the network, including synaptic values,\nand updates the display.  Use this when switching to NetView tab after network\nhas been running while viewing another tab, because the network state\nis typically not recored then.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}, {Name: "SaveWeights", Doc: "SaveWeights saves the network weights -- when called with views.CallMethod\nit will auto-prompt for filename", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "OpenWeights", Doc: "OpenWeights opens the network weights -- when called with views.CallMethod\nit will auto-prompt for filename", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "ShowNonDefaultParams", Doc: "ShowNonDefaultParams shows a dialog of all the parameters that\nare not at their default values in the network.  Useful for setting params.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowAllParams", Doc: "ShowAllParams shows a dialog of all the parameters in the network.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyLayerParams", Doc: "ShowKeyLayerParams shows a dialog with a listing for all layers in the network,\nof the most important layer-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyPathParams", Doc: "ShowKeyPathParams shows a dialog with a listing for all Recv pathways in the network,\nof the most important pathway-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}}, Embeds: []types.Field{{Name: "Layout"}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "Var", Doc: "current variable that we're viewing"}, {Name: "Di", Doc: "current data parallel index di, for networks capable of processing input patterns in parallel."}, {Name: "Vars", Doc: "the list of variables to view"}, {Name: "SynVars", Doc: "list of synaptic variables"}, {Name: "SynVarsMap", Doc: "map of synaptic variable names to index"}, {Name: "VarParams", Doc: "parameters for the list of variables to view"}, {Name: "CurVarParams", Doc: "current var params -- only valid during Update of display"}, {Name: "Params", Doc: "parameters controlling how the view is rendered"}, {Name: "ColorMap", Doc: "color map for mapping values to colors -- set by name in Params"}, {Name: "ColorMapVal", Doc: "color map value representing ColorMap"}, {Name: "RecNo", Doc: "record number to display -- use -1 to always track latest, otherwise in range"}, {Name: "LastCtrs", Doc: "last non-empty counters string provided -- re-used if no new one"}, {Name: "Data", Doc: "contains all the network data with history"}, {Name: "DataMu", Doc: "mutex on data access"}}, Instance: &amp;NetView{}})
 
 // NewNetView adds a new [NetView] with the given name to the given parent:
 // NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d
@@ -17578,7 +17574,7 @@ func (t *NetView) SetTooltip(v string) *NetView <span class="cov0" title="0">{ t
 
 var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.RasterParams", IDName: "raster-params", Doc: "RasterParams holds parameters controlling the raster plot view", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "On", Doc: "if true, show a raster plot over time, otherwise units"}, {Name: "XAxis", Doc: "if true, the raster counter (time) is plotted across the X axis -- otherwise the Z depth axis"}, {Name: "Max", Doc: "maximum count for the counter defining the raster plot"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. 1 default"}, {Name: "UnitHeight", Doc: "height multiplier for units, where 1 = full height.. 0.2 default"}}})
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.Params", IDName: "params", Doc: "Params holds parameters controlling how the view is rendered", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Raster", Doc: "raster plot parameters"}, {Name: "NoSynData", Doc: "do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PrjnType", Doc: "if non-empty, this is the type projection to show when there are multiple projections from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "MaxRecs", Doc: "maximum number of records to store to enable rewinding through prior states"}, {Name: "NVarCols", Doc: "number of variable columns"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. .9 default"}, {Name: "LayNmSize", Doc: "size of the layer name labels -- entire network view is unit sized"}, {Name: "ColorMap", Doc: "name of color map to use"}, {Name: "ZeroAlpha", Doc: "opacity (0-1) of zero values -- greater magnitude values become increasingly opaque on either side of this minimum"}, {Name: "NetView", Doc: "our netview, for update method"}, {Name: "NFastSteps", Doc: "the number of records to jump for fast forward/backward"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.Params", IDName: "params", Doc: "Params holds parameters controlling how the view is rendered", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Raster", Doc: "raster plot parameters"}, {Name: "NoSynData", Doc: "do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PathType", Doc: "if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "MaxRecs", Doc: "maximum number of records to store to enable rewinding through prior states"}, {Name: "NVarCols", Doc: "number of variable columns"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. .9 default"}, {Name: "LayNmSize", Doc: "size of the layer name labels -- entire network view is unit sized"}, {Name: "ColorMap", Doc: "name of color map to use"}, {Name: "ZeroAlpha", Doc: "opacity (0-1) of zero values -- greater magnitude values become increasingly opaque on either side of this minimum"}, {Name: "NetView", Doc: "our netview, for update method"}, {Name: "NFastSteps", Doc: "the number of records to jump for fast forward/backward"}}})
 
 var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.VarParams", IDName: "var-params", Doc: "VarParams holds parameters for display of each variable", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Var", Doc: "name of the variable"}, {Name: "ZeroCtr", Doc: "keep Min - Max centered around 0, and use negative heights for units -- else use full min-max range for height (no negative heights)"}, {Name: "Range", Doc: "range to display"}, {Name: "MinMax", Doc: "if not using fixed range, this is the actual range of data"}}})
 
@@ -18095,7 +18091,7 @@ func (ps *Sheet) Apply(obj any, setMsg bool) (bool, error) <span class="cov8" ti
 // SelMatchReset resets the Sel.NMatch counter used to find cases where no Sel
 // matched any target objects.  Call at start of application process, which
 // may be at an outer-loop of Apply calls (e.g., for a Network, Apply is called
-// for each Layer and Prjn), so this must be called separately.
+// for each Layer and Path), so this must be called separately.
 // See SelNoMatchWarn for warning call at end.
 func (ps *Sheet) SelMatchReset(setName string) <span class="cov0" title="0">{
         for _, sl := range *ps </span><span class="cov0" title="0">{
@@ -19755,8 +19751,8 @@ import (
 
 // Params is a name-value map for parameter values that can be applied
 // to any numeric type in any object.
-// The name must be a dot-separated path to a specific parameter, e.g., Prjn.Learn.Lrate
-// The first part of the path is the overall target object type, e.g., "Prjn" or "Layer",
+// The name must be a dot-separated path to a specific parameter, e.g., Path.Learn.Lrate
+// The first part of the path is the overall target object type, e.g., "Path" or "Layer",
 // which is used for determining if the parameter applies to a given object type.
 //
 // All of the params in one map must apply to the same target type because
@@ -20110,7 +20106,7 @@ type Styler interface {
         // TypeName returns the name of this type. CSS Sel selector with no prefix
         // operates on type name.  This type is used *in addition* to the actual
         // Go type name of the object, and is a kind of type-category (e.g., Layer
-        // or Prjn in emergent network objects)
+        // or Path in emergent network objects)
         TypeName() string
 
         // Class returns the space-separated list of class selectors (tags).
@@ -21054,847 +21050,7 @@ func Shuffle(dt *table.Table, rows []int, colNames []string, colIndependent bool
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package popcode
-
-//go:generate core generate -add-types
-
-import (
-        "sort"
-
-        "cogentcore.org/core/math32"
-)
-
-type PopCodes int
-
-const (
-        // GaussBump = gaussian bump, with value = weighted average of tuned unit values
-        GaussBump PopCodes = iota
-
-        // Localist = each unit represents a distinct value; intermediate values represented by graded activity of neighbors; overall activity is weighted-average across all units
-        Localist
-)
-
-// popcode.OneD provides encoding and decoding of population
-// codes, used to represent a single continuous (scalar) value
-// across a population of units / neurons (1 dimensional)
-type OneD struct {
-
-        // how to encode the value
-        Code PopCodes
-
-        // minimum value representable -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
-        Min float32
-
-        // maximum value representable -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
-        Max float32
-
-        // sigma parameter of a gaussian specifying the tuning width of the coarse-coded units, in normalized 0-1 range
-        Sigma float32 `default:"0.2"`
-
-        // ensure that encoded and decoded value remains within specified range
-        Clip bool
-
-        // for decoding, threshold to cut off small activation contributions to overall average value (i.e., if unit's activation is below this threshold, it doesn't contribute to weighted average computation)
-        Thr float32 `default:"0.1"`
-
-        // minimum total activity of all the units representing a value: when computing weighted average value, this is used as a minimum for the sum that you divide by
-        MinSum float32 `default:"0.2"`
-}
-
-func (pc *OneD) Defaults() <span class="cov8" title="1">{
-        pc.Code = GaussBump
-        pc.Min = -0.5
-        pc.Max = 1.5
-        pc.Sigma = 0.2
-        pc.Clip = true
-        pc.Thr = 0.1
-        pc.MinSum = 0.2
-}</span>
-
-func (pc *OneD) ShouldShow(field string) bool <span class="cov0" title="0">{
-        switch field </span>{
-        case "Sigma":<span class="cov0" title="0">
-                return pc.Code == GaussBump</span>
-        default:<span class="cov0" title="0">
-                return true</span>
-        }
-}
-
-// SetRange sets the min, max and sigma values
-func (pc *OneD) SetRange(min, max, sigma float32) <span class="cov0" title="0">{
-        pc.Min = min
-        pc.Max = max
-        pc.Sigma = sigma
-}</span>
-
-const (
-        // Add is used for popcode Encode methods, add arg -- indicates to add values
-        // to any existing values in the target vector / tensor:
-        // used for encoding additional values (see DecodeN for decoding).
-        Add = true
-
-        // Set is used for popcode Encode methods, add arg -- indicates to set values
-        // in any existing values in the target vector / tensor:
-        // used for encoding first / only values.
-        Set = false
-)
-
-// Encode generates a pattern of activation of given size to encode given value.
-// n must be 2 or more. pat slice will be constructed if len != n.
-// If add == false (use Set const for clarity), values are set to pattern
-// else if add == true (Add), then values are added to any existing,
-// for encoding additional values in same pattern.
-func (pc *OneD) Encode(pat *[]float32, val float32, n int, add bool) <span class="cov8" title="1">{
-        if len(*pat) != n </span><span class="cov8" title="1">{
-                *pat = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">if pc.Clip </span><span class="cov8" title="1">{
-                val = math32.Clamp(val, pc.Min, pc.Max)
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        gnrm := 1 / (rng * pc.Sigma)
-        incr := rng / float32(n-1)
-        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min + incr*float32(i)
-                act := float32(0)
-                switch pc.Code </span>{
-                case GaussBump:<span class="cov8" title="1">
-                        dist := gnrm * (trg - val)
-                        act = math32.Exp(-(dist * dist))</span>
-                case Localist:<span class="cov0" title="0">
-                        dist := math32.Abs(trg - val)
-                        if dist &gt; incr </span><span class="cov0" title="0">{
-                                act = 0
-                        }</span> else<span class="cov0" title="0"> {
-                                act = 1.0 - (dist / incr)
-                        }</span>
-                }
-                <span class="cov8" title="1">if add </span><span class="cov8" title="1">{
-                        (*pat)[i] += act
-                }</span> else<span class="cov8" title="1"> {
-                        (*pat)[i] = act
-                }</span>
-        }
-}
-
-// Decode decodes value from a pattern of activation
-// as the activation-weighted-average of the unit's preferred
-// tuning values.
-// must have 2 or more values in pattern pat.
-func (pc *OneD) Decode(pat []float32) float32 <span class="cov8" title="1">{
-        n := len(pat)
-        if n &lt; 2 </span><span class="cov0" title="0">{
-                return 0
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        incr := rng / float32(n-1)
-        avg := float32(0)
-        sum := float32(0)
-        for i, act := range pat </span><span class="cov8" title="1">{
-                if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                        act = 0
-                }</span>
-                <span class="cov8" title="1">trg := pc.Min + incr*float32(i)
-                avg += trg * act
-                sum += act</span>
-        }
-        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
-        avg /= sum
-        return avg</span>
-}
-
-// Values sets the vals slice to the target preferred tuning values
-// for each unit, for a distribution of given size n.
-// n must be 2 or more.
-// vals slice will be constructed if len != n
-func (pc *OneD) Values(vals *[]float32, n int) <span class="cov8" title="1">{
-        if len(*vals) != n </span><span class="cov8" title="1">{
-                *vals = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        incr := rng / float32(n-1)
-        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min + incr*float32(i)
-                (*vals)[i] = trg
-        }</span>
-}
-
-// DecodeNPeaks decodes N values from a pattern of activation
-// using a neighborhood of specified width around local maxima,
-// which is the amount on either side of the central point to
-// accumulate (0 = localist, single points, 1 = +/- 1 point on
-// either side, etc).
-// Allocates a temporary slice of size pat, and sorts that: relatively expensive
-func (pc *OneD) DecodeNPeaks(pat []float32, nvals, width int) []float32 <span class="cov8" title="1">{
-        n := len(pat)
-        if n &lt; 2 </span><span class="cov0" title="0">{
-                return nil
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        incr := rng / float32(n-1)
-
-        type navg struct {
-                avg float32
-                idx int
-        }
-        avgs := make([]navg, n)
-
-        for i := range pat </span><span class="cov8" title="1">{
-                sum := float32(0)
-                ns := 0
-                for d := -width; d &lt;= width; d++ </span><span class="cov8" title="1">{
-                        di := i + d
-                        if di &lt; 0 || di &gt;= n </span><span class="cov8" title="1">{
-                                continue</span>
-                        }
-                        <span class="cov8" title="1">act := pat[di]
-                        if act &lt; pc.Thr </span><span class="cov0" title="0">{
-                                continue</span>
-                        }
-                        <span class="cov8" title="1">sum += pat[di]
-                        ns++</span>
-                }
-                <span class="cov8" title="1">avgs[i].avg = sum / float32(ns)
-                avgs[i].idx = i</span>
-        }
-
-        // sort highest to lowest
-        <span class="cov8" title="1">sort.Slice(avgs, func(i, j int) bool </span><span class="cov8" title="1">{
-                return avgs[i].avg &gt; avgs[j].avg
-        }</span>)
-
-        <span class="cov8" title="1">vals := make([]float32, nvals)
-        for i := range vals </span><span class="cov8" title="1">{
-                avg := float32(0)
-                sum := float32(0)
-                mxi := avgs[i].idx
-                for d := -width; d &lt;= width; d++ </span><span class="cov8" title="1">{
-                        di := mxi + d
-                        if di &lt; 0 || di &gt;= n </span><span class="cov0" title="0">{
-                                continue</span>
-                        }
-                        <span class="cov8" title="1">act := pat[di]
-                        if act &lt; pc.Thr </span><span class="cov0" title="0">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">trg := pc.Min + incr*float32(di)
-                        avg += trg * act
-                        sum += act</span>
-                }
-                <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
-                vals[i] = avg / sum</span>
-        }
-
-        <span class="cov8" title="1">return vals</span>
-}
-</pre>
-		
-		<pre class="file" id="file130" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-
-package popcode
-
-import (
-        "fmt"
-        "log"
-        "sort"
-
-        "cogentcore.org/core/math32"
-        "cogentcore.org/core/tensor"
-)
-
-// popcode.TwoD provides encoding and decoding of population
-// codes, used to represent two continuous (scalar) values
-// across a 2D tensor, using row-major XY encoding:
-// Y = outer, first dim, X = inner, second dim
-type TwoD struct {
-
-        // how to encode the value
-        Code PopCodes
-
-        // minimum value representable on each dim -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
-        Min math32.Vector2
-
-        // maximum value representable on each dim -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
-        Max math32.Vector2
-
-        // sigma parameters of a gaussian specifying the tuning width of the coarse-coded units, in normalized 0-1 range
-        Sigma math32.Vector2 `default:"0.2"`
-
-        // ensure that encoded and decoded value remains within specified range -- generally not useful with wrap
-        Clip bool
-
-        // x axis wraps around (e.g., for periodic values such as angle) -- encodes and decodes relative to both the min and max values
-        WrapX bool
-
-        // y axis wraps around (e.g., for periodic values such as angle) -- encodes and decodes relative to both the min and max values
-        WrapY bool
-
-        // threshold to cut off small activation contributions to overall average value (i.e., if unit's activation is below this threshold, it doesn't contribute to weighted average computation)
-        Thr float32 `default:"0.1"`
-
-        // minimum total activity of all the units representing a value: when computing weighted average value, this is used as a minimum for the sum that you divide by
-        MinSum float32 `default:"0.2"`
-}
-
-func (pc *TwoD) Defaults() <span class="cov8" title="1">{
-        pc.Code = GaussBump
-        pc.Min.Set(-0.5, -0.5)
-        pc.Max.Set(1.5, 1.5)
-        pc.Sigma.Set(0.2, 0.2)
-        pc.Clip = true
-        pc.Thr = 0.1
-        pc.MinSum = 0.2
-}</span>
-
-func (pc *TwoD) ShouldShow(field string) bool <span class="cov0" title="0">{
-        switch field </span>{
-        case "Sigma":<span class="cov0" title="0">
-                return pc.Code == GaussBump</span>
-        default:<span class="cov0" title="0">
-                return true</span>
-        }
-}
-
-// SetRange sets the min, max and sigma values to the same scalar values
-func (pc *TwoD) SetRange(min, max, sigma float32) <span class="cov0" title="0">{
-        pc.Min.Set(min, min)
-        pc.Max.Set(max, max)
-        pc.Sigma.Set(sigma, sigma)
-}</span>
-
-// Encode generates a pattern of activation on given tensor, which must already have
-// appropriate 2D shape which is used for encoding sizes (error if not).
-// If add == false (use Set const for clarity), values are set to pattern
-// else if add == true (Add), then values are added to any existing,
-// for encoding additional values in same pattern.
-func (pc *TwoD) Encode(pat tensor.Tensor, val math32.Vector2, add bool) error <span class="cov8" title="1">{
-        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
-                err := fmt.Errorf("popcode.TwoD Encode: pattern must have 2 dimensions")
-                log.Println(err)
-                return err
-        }</span>
-        <span class="cov8" title="1">if pc.Clip </span><span class="cov8" title="1">{
-                val.Clamp(pc.Min, pc.Max)
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max.Sub(pc.Min)
-        sr := pc.Sigma.Mul(rng)
-        if pc.WrapX || pc.WrapY </span><span class="cov8" title="1">{
-                err := pc.EncodeImpl(pat, val, add) // always render first
-                ev := val
-                // relative to min
-                if pc.WrapX &amp;&amp; math32.Abs(pc.Max.X-val.X) &lt; sr.X </span><span class="cov8" title="1">{ // has significant vals near max
-                        ev.X = pc.Min.X - (pc.Max.X - val.X) // wrap extra above max around to min
-                }</span>
-                <span class="cov8" title="1">if pc.WrapY &amp;&amp; math32.Abs(pc.Max.Y-val.Y) &lt; sr.Y </span><span class="cov0" title="0">{
-                        ev.Y = pc.Min.Y - (pc.Max.Y - val.Y)
-                }</span>
-                <span class="cov8" title="1">if ev != val </span><span class="cov8" title="1">{
-                        err = pc.EncodeImpl(pat, ev, Add) // always add
-                }</span>
-                // pev := ev
-                <span class="cov8" title="1">ev = val
-                if pc.WrapX &amp;&amp; math32.Abs(val.X-pc.Min.X) &lt; sr.X </span><span class="cov8" title="1">{ // has significant vals near min
-                        ev.X = pc.Max.X - (val.X - pc.Min.X) // wrap extra below min around to max
-                }</span>
-                <span class="cov8" title="1">if pc.WrapY &amp;&amp; math32.Abs(val.Y-pc.Min.Y) &lt; sr.Y </span><span class="cov0" title="0">{
-                        ev.Y = pc.Max.Y - (val.Y - pc.Min.Y)
-                }</span>
-                <span class="cov8" title="1">if ev != val </span><span class="cov8" title="1">{
-                        err = pc.EncodeImpl(pat, ev, Add) // always add
-                }</span>
-                <span class="cov8" title="1">return err</span>
-        }
-        <span class="cov8" title="1">return pc.EncodeImpl(pat, val, add)</span>
-}
-
-// EncodeImpl is the implementation of encoding -- e.g., used twice for Wrap
-func (pc *TwoD) EncodeImpl(pat tensor.Tensor, val math32.Vector2, add bool) error <span class="cov8" title="1">{
-        rng := pc.Max.Sub(pc.Min)
-
-        gnrm := math32.Vector2Scalar(1).Div(rng.Mul(pc.Sigma))
-        ny := pat.DimSize(0)
-        nx := pat.DimSize(1)
-        nf := math32.Vec2(float32(nx-1), float32(ny-1))
-        incr := rng.Div(nf)
-        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
-                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
-                        fi := math32.Vec2(float32(xi), float32(yi))
-                        trg := pc.Min.Add(incr.Mul(fi))
-                        act := float32(0)
-                        switch pc.Code </span>{
-                        case GaussBump:<span class="cov8" title="1">
-                                dist := trg.Sub(val).Mul(gnrm)
-                                act = math32.Exp(-dist.LengthSquared())</span>
-                        case Localist:<span class="cov0" title="0">
-                                dist := trg.Sub(val)
-                                dist.X = math32.Abs(dist.X)
-                                dist.Y = math32.Abs(dist.Y)
-                                if dist.X &gt; incr.X || dist.Y &gt; incr.Y </span><span class="cov0" title="0">{
-                                        act = 0
-                                }</span> else<span class="cov0" title="0"> {
-                                        nd := dist.Div(incr)
-                                        act = 1.0 - 0.5*(nd.X+nd.Y)
-                                }</span>
-                        }
-                        <span class="cov8" title="1">idx := []int{yi, xi}
-                        if add </span><span class="cov8" title="1">{
-                                val := float64(act) + pat.Float(idx)
-                                pat.SetFloat(idx, val)
-                        }</span> else<span class="cov8" title="1"> {
-                                pat.SetFloat(idx, float64(act))
-                        }</span>
-                }
-        }
-        <span class="cov8" title="1">return nil</span>
-}
-
-// Decode decodes 2D value from a pattern of activation
-// as the activation-weighted-average of the unit's preferred
-// tuning values.
-func (pc *TwoD) Decode(pat tensor.Tensor) (math32.Vector2, error) <span class="cov8" title="1">{
-        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
-                err := fmt.Errorf("popcode.TwoD Decode: pattern must have 2 dimensions")
-                log.Println(err)
-                return math32.Vector2{}, err
-        }</span>
-        <span class="cov8" title="1">if pc.WrapX || pc.WrapY </span><span class="cov8" title="1">{
-                ny := pat.DimSize(0)
-                nx := pat.DimSize(1)
-                ys := make([]float32, ny)
-                xs := make([]float32, nx)
-                ydiv := 1.0 / (float32(nx) * pc.Sigma.X)
-                xdiv := 1.0 / (float32(ny) * pc.Sigma.Y)
-                for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
-                        for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
-                                idx := []int{yi, xi}
-                                act := float32(pat.Float(idx))
-                                if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                        act = 0
-                                }</span>
-                                <span class="cov8" title="1">ys[yi] += act * ydiv
-                                xs[xi] += act * xdiv</span>
-                        }
-                }
-                <span class="cov8" title="1">var val math32.Vector2
-                switch </span>{
-                case pc.WrapX &amp;&amp; pc.WrapY:<span class="cov0" title="0">
-                        dx := Ring{}
-                        dx.Defaults()
-                        dx.Min = pc.Min.X
-                        dx.Max = pc.Max.X
-                        dx.Sigma = pc.Sigma.X
-                        dx.Thr = pc.Thr
-                        dx.MinSum = pc.MinSum
-                        dx.Code = pc.Code
-                        dy := Ring{}
-                        dy.Defaults()
-                        dy.Min = pc.Min.Y
-                        dy.Max = pc.Max.Y
-                        dy.Sigma = pc.Sigma.Y
-                        dy.Thr = pc.Thr
-                        dy.MinSum = pc.MinSum
-                        dy.Code = pc.Code
-                        val.X = dx.Decode(xs)
-                        val.Y = dy.Decode(ys)</span>
-                case pc.WrapX:<span class="cov8" title="1">
-                        dx := Ring{}
-                        dx.Defaults()
-                        dx.Min = pc.Min.X
-                        dx.Max = pc.Max.X
-                        dx.Sigma = pc.Sigma.X
-                        dx.Thr = pc.Thr
-                        dx.MinSum = pc.MinSum
-                        dx.Code = pc.Code
-                        dy := OneD{}
-                        dy.Defaults()
-                        dy.Min = pc.Min.Y
-                        dy.Max = pc.Max.Y
-                        dy.Sigma = pc.Sigma.Y
-                        dy.Thr = pc.Thr
-                        dy.MinSum = pc.MinSum
-                        dy.Code = pc.Code
-                        val.X = dx.Decode(xs)
-                        val.Y = dy.Decode(ys)</span>
-                case pc.WrapY:<span class="cov0" title="0">
-                        dx := OneD{}
-                        dx.Defaults()
-                        dx.Min = pc.Min.X
-                        dx.Max = pc.Max.X
-                        dx.Sigma = pc.Sigma.X
-                        dx.Thr = pc.Thr
-                        dx.MinSum = pc.MinSum
-                        dx.Code = pc.Code
-                        dy := Ring{}
-                        dy.Defaults()
-                        dy.Min = pc.Min.Y
-                        dy.Max = pc.Max.Y
-                        dy.Sigma = pc.Sigma.Y
-                        dy.Thr = pc.Thr
-                        dy.MinSum = pc.MinSum
-                        dy.Code = pc.Code
-                        val.X = dx.Decode(xs)
-                        val.Y = dy.Decode(ys)</span>
-                }
-                <span class="cov8" title="1">return val, nil</span>
-        } else<span class="cov8" title="1"> {
-                return pc.DecodeImpl(pat)
-        }</span>
-}
-
-// DecodeImpl does direct decoding of x, y simultaneously -- for non-wrap
-func (pc *TwoD) DecodeImpl(pat tensor.Tensor) (math32.Vector2, error) <span class="cov8" title="1">{
-        avg := math32.Vector2{}
-        rng := pc.Max.Sub(pc.Min)
-        ny := pat.DimSize(0)
-        nx := pat.DimSize(1)
-        nf := math32.Vec2(float32(nx-1), float32(ny-1))
-        incr := rng.Div(nf)
-        sum := float32(0)
-        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
-                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
-                        idx := []int{yi, xi}
-                        act := float32(pat.Float(idx))
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">fi := math32.Vec2(float32(xi), float32(yi))
-                        trg := pc.Min.Add(incr.Mul(fi))
-                        avg = avg.Add(trg.MulScalar(act))
-                        sum += act</span>
-                }
-        }
-        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
-        return avg.DivScalar(sum), nil</span>
-}
-
-// Values sets the vals slices to the target preferred tuning values
-// for each unit, for a distribution of given dimensions.
-// n's must be 2 or more in each dim.
-// vals slice will be constructed if len != n
-func (pc *TwoD) Values(valsX, valsY *[]float32, nx, ny int) <span class="cov8" title="1">{
-        rng := pc.Max.Sub(pc.Min)
-        nf := math32.Vec2(float32(nx-1), float32(ny-1))
-        incr := rng.Div(nf)
-
-        // X
-        if len(*valsX) != nx </span><span class="cov8" title="1">{
-                *valsX = make([]float32, nx)
-        }</span>
-        <span class="cov8" title="1">for i := 0; i &lt; nx; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min.X + incr.X*float32(i)
-                (*valsX)[i] = trg
-        }</span>
-
-        // Y
-        <span class="cov8" title="1">if len(*valsY) != ny </span><span class="cov8" title="1">{
-                *valsY = make([]float32, ny)
-        }</span>
-        <span class="cov8" title="1">for i := 0; i &lt; ny; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min.Y + incr.Y*float32(i)
-                (*valsY)[i] = trg
-        }</span>
-}
-
-// DecodeNPeaks decodes N values from a pattern of activation
-// using a neighborhood of specified width around local maxima,
-// which is the amount on either side of the central point to
-// accumulate (0 = localist, single points, 1 = +/- 1 points on
-// either side in a square around central point, etc)
-// Allocates a temporary slice of size pat, and sorts that: relatively expensive
-func (pc *TwoD) DecodeNPeaks(pat tensor.Tensor, nvals, width int) ([]math32.Vector2, error) <span class="cov8" title="1">{
-        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
-                err := fmt.Errorf("popcode.TwoD DecodeNPeaks: pattern must have 2 dimensions")
-                log.Println(err)
-                return nil, err
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max.Sub(pc.Min)
-        ny := pat.DimSize(0)
-        nx := pat.DimSize(1)
-        nf := math32.Vec2(float32(nx-1), float32(ny-1))
-        incr := rng.Div(nf)
-
-        type navg struct {
-                avg  float32
-                x, y int
-        }
-        avgs := make([]navg, nx*ny) // expensive
-
-        idx := 0
-        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
-                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
-                        sum := float32(0)
-                        ns := 0
-                        for dy := -width; dy &lt;= width; dy++ </span><span class="cov8" title="1">{
-                                y := yi + dy
-                                if y &lt; 0 || y &gt;= ny </span><span class="cov8" title="1">{
-                                        continue</span>
-                                }
-                                <span class="cov8" title="1">for dx := -width; dx &lt;= width; dx++ </span><span class="cov8" title="1">{
-                                        x := xi + dx
-                                        if x &lt; 0 || x &gt;= nx </span><span class="cov8" title="1">{
-                                                continue</span>
-                                        }
-                                        <span class="cov8" title="1">idx := []int{y, x}
-                                        act := float32(pat.Float(idx))
-                                        sum += act
-                                        ns++</span>
-                                }
-                        }
-                        <span class="cov8" title="1">avgs[idx].avg = sum / float32(ns)
-                        avgs[idx].x = xi
-                        avgs[idx].y = yi
-                        idx++</span>
-                }
-        }
-
-        // sort highest to lowest
-        <span class="cov8" title="1">sort.Slice(avgs, func(i, j int) bool </span><span class="cov8" title="1">{
-                return avgs[i].avg &gt; avgs[j].avg
-        }</span>)
-
-        <span class="cov8" title="1">vals := make([]math32.Vector2, nvals)
-        for i := range vals </span><span class="cov8" title="1">{
-                avg := math32.Vector2{}
-                sum := float32(0)
-                mxi := avgs[i].x
-                myi := avgs[i].y
-                for dy := -width; dy &lt;= width; dy++ </span><span class="cov8" title="1">{
-                        y := myi + dy
-                        if y &lt; 0 || y &gt;= ny </span><span class="cov0" title="0">{
-                                continue</span>
-                        }
-                        <span class="cov8" title="1">for dx := -width; dx &lt;= width; dx++ </span><span class="cov8" title="1">{
-                                x := mxi + dx
-                                if x &lt; 0 || x &gt;= nx </span><span class="cov0" title="0">{
-                                        continue</span>
-                                }
-                                <span class="cov8" title="1">idx := []int{y, x}
-                                act := float32(pat.Float(idx))
-                                if act &lt; pc.Thr </span><span class="cov0" title="0">{
-                                        act = 0
-                                }</span>
-                                <span class="cov8" title="1">fi := math32.Vec2(float32(x), float32(y))
-                                trg := pc.Min.Add(incr.Mul(fi))
-                                avg = avg.Add(trg.MulScalar(act))
-                                sum += act</span>
-                        }
-                }
-                <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
-                vals[i] = avg.DivScalar(sum)</span>
-        }
-
-        <span class="cov8" title="1">return vals, nil</span>
-}
-</pre>
-		
-		<pre class="file" id="file131" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-
-package popcode
-
-import (
-        "cogentcore.org/core/math32"
-)
-
-// Ring is a OneD popcode that encodes a circular value such as an angle
-// that wraps around at the ends.  It uses two internal vectors
-// to render the wrapped-around values into, and then adds them into
-// the final result.  Unlike regular PopCodes, the Min and Max should
-// represent the exact range of the value (e.g., 0 to 360 for angle)
-// with no extra on the ends, as that extra will wrap around to
-// the other side in this case.
-type Ring struct {
-        OneD
-
-        // low-end encoding vector
-        LowVec []float32 `view:"-"`
-
-        // high-end encoding vector
-        HighVec []float32 `view:"-"`
-}
-
-// AllocVecs allocates internal LowVec, HighVec storage,
-// allowing for variable lengths to be encoded using same object,
-// growing capacity to max, but using exact amount each time
-func (pc *Ring) AllocVecs(n int) <span class="cov8" title="1">{
-        if cap(pc.LowVec) &lt; n </span><span class="cov8" title="1">{
-                pc.LowVec = make([]float32, n)
-                pc.HighVec = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">pc.LowVec = pc.LowVec[:n]
-        pc.HighVec = pc.HighVec[:n]</span>
-}
-
-// Encode generates a pattern of activation of given size to encode given value.
-// n must be 2 or more.
-// pat slice will be constructed if len != n
-func (pc *Ring) Encode(pat *[]float32, val float32, n int) <span class="cov8" title="1">{
-        pc.Clip = false // doesn't work with clip!
-        if len(*pat) != n </span><span class="cov8" title="1">{
-                *pat = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">pc.AllocVecs(n)
-        rng := pc.Max - pc.Min
-        sr := pc.Sigma * rng
-        if math32.Abs(pc.Max-val) &lt; sr </span><span class="cov8" title="1">{ // close to top
-                pc.EncodeImpl(&amp;pc.LowVec, pc.Min+(val-pc.Max), n) // 0 + (340 - 360) = -20
-                pc.EncodeImpl(&amp;pc.HighVec, val, n)
-        }</span> else<span class="cov8" title="1"> if math32.Abs(val-pc.Min) &lt; sr </span><span class="cov8" title="1">{ // close to bottom
-                pc.EncodeImpl(&amp;pc.LowVec, val, n)                  // 0 + (340 - 360) = -20
-                pc.EncodeImpl(&amp;pc.HighVec, pc.Max+(val-pc.Min), n) // 360 + (20-0) = 380
-        }</span> else<span class="cov8" title="1"> {
-                pc.EncodeImpl(pat, val, n)
-                return
-        }</span>
-        <span class="cov8" title="1">for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                (*pat)[i] = pc.LowVec[i] + pc.HighVec[i]
-        }</span>
-}
-
-// EncodeImpl generates a pattern of activation of given size to encode given value.
-// n must be 2 or more.
-// pat slice will be constructed if len != n
-func (pc *Ring) EncodeImpl(pat *[]float32, val float32, n int) <span class="cov8" title="1">{
-        if len(*pat) != n </span><span class="cov0" title="0">{
-                *pat = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">if pc.Clip </span><span class="cov0" title="0">{
-                val = math32.Clamp(val, pc.Min, pc.Max)
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        gnrm := 1 / (rng * pc.Sigma)
-        incr := rng / float32(n-1)
-        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min + incr*float32(i)
-                act := float32(0)
-                switch pc.Code </span>{
-                case GaussBump:<span class="cov8" title="1">
-                        dist := gnrm * (trg - val)
-                        act = math32.Exp(-(dist * dist))</span>
-                case Localist:<span class="cov0" title="0">
-                        dist := math32.Abs(trg - val)
-                        if dist &gt; incr </span><span class="cov0" title="0">{
-                                act = 0
-                        }</span> else<span class="cov0" title="0"> {
-                                act = 1.0 - (dist / incr)
-                        }</span>
-                }
-                <span class="cov8" title="1">(*pat)[i] = act</span>
-        }
-}
-
-// Decode decodes value from a pattern of activation
-// as the activation-weighted-average of the unit's preferred
-// tuning values.
-// pat pattern must be len &gt;= 2
-func (pc *Ring) Decode(pat []float32) float32 <span class="cov8" title="1">{
-        n := len(pat)
-        sn := int(pc.Sigma * float32(n)) // amount on each end to blank
-        hsn := (n - 1) - sn
-        hn := n / 2
-
-        // and record activity in each end region
-        var lsum, hsum, lend, hend float32
-        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                v := pat[i]
-                if i &lt; sn </span><span class="cov8" title="1">{
-                        lend += v
-                }</span> else<span class="cov8" title="1"> if i &gt;= hsn </span><span class="cov8" title="1">{
-                        hend += v
-                }</span>
-                <span class="cov8" title="1">if i &lt; hn </span><span class="cov8" title="1">{
-                        lsum += v
-                }</span> else<span class="cov8" title="1"> {
-                        hsum += v
-                }</span>
-        }
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        half := rng / 2
-        incr := rng / float32(n-1)
-        avg := float32(0)
-        sum := float32(0)
-        thr := float32(sn) * pc.Thr   // threshold activity to count as having something in tail
-        if lend &lt; thr &amp;&amp; hend &lt; thr </span><span class="cov8" title="1">{ // neither has significant activity, use straight decode
-                for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                        act := pat[i]
-                        trg := pc.Min + incr*float32(i)
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">avg += trg * act
-                        sum += act</span>
-                }
-        } else<span class="cov8" title="1"> if lsum &gt; hsum </span><span class="cov8" title="1">{ // lower is more active -- wrap high end below low end
-                for i := 0; i &lt; hn; i++ </span><span class="cov8" title="1">{ // decode lower half as usual
-                        act := pat[i]
-                        trg := pc.Min + incr*float32(i)
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">avg += trg * act
-                        sum += act</span>
-                }
-                <span class="cov8" title="1">min := pc.Min - half
-                for i := hn; i &lt; n; i++ </span><span class="cov8" title="1">{ // decode upper half as starting below lower
-                        act := pat[i]
-                        trg := min + incr*float32(i-hn)
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">avg += trg * act
-                        sum += act</span>
-                }
-        } else<span class="cov8" title="1"> {
-                for i := hn; i &lt; n; i++ </span><span class="cov8" title="1">{ // decode upper half as usual
-                        act := pat[i]
-                        trg := pc.Min + incr*float32(i)
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">avg += trg * act
-                        sum += act</span>
-                }
-                <span class="cov8" title="1">min := pc.Max
-                for i := 0; i &lt; hn; i++ </span><span class="cov8" title="1">{ // decode lower half as starting above upper
-                        act := pat[i]
-                        trg := min + incr*float32(i)
-                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
-                                act = 0
-                        }</span>
-                        <span class="cov8" title="1">avg += trg * act
-                        sum += act</span>
-                }
-        }
-        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
-        avg /= sum
-        return avg</span>
-}
-
-// Values sets the vals slice to the target preferred tuning values
-// for each unit, for a distribution of given size n.
-// n must be 2 or more.
-// vals slice will be constructed if len != n
-func (pc *Ring) Values(vals *[]float32, n int) <span class="cov8" title="1">{
-        if len(*vals) != n </span><span class="cov8" title="1">{
-                *vals = make([]float32, n)
-        }</span>
-        <span class="cov8" title="1">rng := pc.Max - pc.Min
-        incr := rng / float32(n-1)
-        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
-                trg := pc.Min + incr*float32(i)
-                (*vals)[i] = trg
-        }</span>
-}
-</pre>
-		
-		<pre class="file" id="file132" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-
-package prjn
+package paths
 
 import (
         "cogentcore.org/core/math32"
@@ -21927,7 +21083,7 @@ type Circle struct {
         // if true, connectivity wraps around edges
         Wrap bool
 
-        // if true, this prjn should set gaussian topographic weights, according to following parameters
+        // if true, this path should set gaussian topographic weights, according to following parameters
         TopoWts bool
 
         // gaussian sigma (width) as a proportion of the radius of the circle
@@ -21936,7 +21092,7 @@ type Circle struct {
         // maximum weight value for GaussWts function -- multiplies values
         MaxWt float32
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 }
 
@@ -21960,8 +21116,8 @@ func (cr *Circle) Name() string <span class="cov0" title="0">{
 
 func (cr *Circle) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tensor.Int32, cons *tensor.Bits) <span class="cov0" title="0">{
         sendn, recvn, cons = NewTensors(send, recv)
-        sNy, sNx, _, _ := tensor.Prjn2DShape(send, false)
-        rNy, rNx, _, _ := tensor.Prjn2DShape(recv, false)
+        sNy, sNx, _, _ := tensor.Projection2DShape(send, false)
+        rNy, rNx, _, _ := tensor.Projection2DShape(recv, false)
 
         rnv := recvn.Values
         snv := sendn.Values
@@ -21990,8 +21146,8 @@ func (cr *Circle) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *te
                                         }</span>
                                         <span class="cov0" title="0">d := int(math32.Round(sp.DistanceTo(sctr)))
                                         if d &lt;= cr.Radius </span><span class="cov0" title="0">{
-                                                ri := tensor.Prjn2DIndex(recv, false, ry, rx)
-                                                si := tensor.Prjn2DIndex(send, false, sy, sx)
+                                                ri := tensor.Projection2DIndex(recv, false, ry, rx)
+                                                si := tensor.Projection2DIndex(send, false, sy, sx)
                                                 off := ri*sNtot + si
                                                 if !cr.SelfCon &amp;&amp; same &amp;&amp; ri == si </span><span class="cov0" title="0">{
                                                         continue</span>
@@ -22009,10 +21165,10 @@ func (cr *Circle) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *te
 
 // GaussWts returns gaussian weight value for given unit indexes in
 // given send and recv layers according to Gaussian Sigma and MaxWt.
-// Can be used for a Prjn.SetScalesFunc or SetWtsFunc
+// Can be used for a Path.SetScalesFunc or SetWtsFunc
 func (cr *Circle) GaussWts(si, ri int, send, recv *tensor.Shape) float32 <span class="cov0" title="0">{
-        sNy, sNx, _, _ := tensor.Prjn2DShape(send, false)
-        rNy, rNx, _, _ := tensor.Prjn2DShape(recv, false)
+        sNy, sNx, _, _ := tensor.Projection2DShape(send, false)
+        rNy, rNx, _, _ := tensor.Projection2DShape(recv, false)
 
         ry := ri / rNx // todo: this is not right for 4d!
         rx := ri % rNx
@@ -22042,18 +21198,18 @@ func (cr *Circle) GaussWts(si, ri int, send, recv *tensor.Shape) float32 <span c
 }
 </pre>
 		
-		<pre class="file" id="file133" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file130" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import "cogentcore.org/core/tensor"
 
 // Full implements full all-to-all pattern of connectivity between two layers
 type Full struct {
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 }
 
@@ -22090,11 +21246,11 @@ func (fp *Full) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tens
 }
 </pre>
 		
-		<pre class="file" id="file134" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file131" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import "cogentcore.org/core/tensor"
 
@@ -22144,11 +21300,11 @@ func (ot *OneToOne) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *
 }
 </pre>
 		
-		<pre class="file" id="file135" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file132" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 //go:generate core generate -add-types
 
@@ -22219,11 +21375,11 @@ func ConsStringPerRecv(send, recv *tensor.Shape, cons *tensor.Bits) []byte <span
 }</span>
 </pre>
 		
-		<pre class="file" id="file136" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file133" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import "cogentcore.org/core/tensor"
 
@@ -22425,11 +21581,11 @@ func (ot *PoolOneToOne) ConnectOneToOne(send, recv *tensor.Shape, same bool) (se
 }
 </pre>
 		
-		<pre class="file" id="file137" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file134" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "cogentcore.org/core/math32"
@@ -22462,7 +21618,7 @@ type PoolRect struct {
         // if true, connectivity wraps around all edges if it would otherwise go off the edge -- if false, then edges are clipped
         Wrap bool
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 
         // starting pool position in receiving layer -- if &gt; 0 then pools below this starting point remain unconnected
@@ -22579,11 +21735,11 @@ func (cr *PoolRect) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *
 }
 </pre>
 		
-		<pre class="file" id="file138" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file135" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import "cogentcore.org/core/tensor"
 
@@ -22597,7 +21753,7 @@ import "cogentcore.org/core/tensor"
 // If neither is 4D, then it is equivalent to OneToOne.
 type PoolSameUnit struct {
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 }
 
@@ -22727,11 +21883,11 @@ func (ot *PoolSameUnit) ConnectOneToOne(send, recv *tensor.Shape, same bool) (se
 }
 </pre>
 		
-		<pre class="file" id="file139" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file136" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "fmt"
@@ -22756,7 +21912,7 @@ import (
 // must specifically apply these to the receptive fields.
 type PoolTile struct {
 
-        // reciprocal topographic connectivity -- logic runs with recv &lt;-&gt; send -- produces symmetric back-projection or topo prjn when sending layer is larger than recv
+        // reciprocal topographic connectivity -- logic runs with recv &lt;-&gt; send -- produces symmetric back-pathway or topo path when sending layer is larger than recv
         Recip bool
 
         // size of receptive field tile, in terms of pools on the sending layer
@@ -23427,11 +22583,11 @@ func (pt *PoolTile) TopoWtsSigmoid4D(send, recv *tensor.Shape, wts *tensor.Float
 }
 </pre>
 		
-		<pre class="file" id="file140" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file137" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "fmt"
@@ -23458,7 +22614,7 @@ import (
 // must specifically apply these to the receptive fields.
 type PoolTileSub struct {
 
-        // reciprocal topographic connectivity -- logic runs with recv &lt;-&gt; send -- produces symmetric back-projection or topo prjn when sending layer is larger than recv
+        // reciprocal topographic connectivity -- logic runs with recv &lt;-&gt; send -- produces symmetric back-pathway or topo path when sending layer is larger than recv
         Recip bool
 
         // size of receptive field tile, in terms of pools on the sending layer
@@ -24083,11 +23239,11 @@ func (pt *PoolTileSub) TopoWtsSigmoid4D(send, recv *tensor.Shape, wts *tensor.Fl
 }
 </pre>
 		
-		<pre class="file" id="file141" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file138" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "math"
@@ -24294,11 +23450,11 @@ func (ur *PoolUnifRnd) ConnectRnd(send, recv *tensor.Shape, same bool) (sendn, r
 }
 </pre>
 		
-		<pre class="file" id="file142" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file139" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "cogentcore.org/core/math32"
@@ -24310,7 +23466,7 @@ import (
 // Rect implements a rectangular pattern of connectivity between two layers
 // where the lower-left corner moves in proportion to receiver position with offset
 // and multiplier factors (with wrap-around optionally).
-// 4D layers are automatically flattened to 2D for this projection.
+// 4D layers are automatically flattened to 2D for this pathway.
 type Rect struct {
 
         // size of rectangle in sending layer that each receiving unit receives from
@@ -24331,7 +23487,7 @@ type Rect struct {
         // if true, connectivity wraps around all edges if it would otherwise go off the edge -- if false, then edges are clipped
         Wrap bool
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 
         // make the reciprocal of the specified connections -- i.e., symmetric for swapping recv and send
@@ -24373,8 +23529,8 @@ func (cr *Rect) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tens
                 return cr.ConnectRecip(send, recv, same)
         }</span>
         <span class="cov8" title="1">sendn, recvn, cons = NewTensors(send, recv)
-        sNy, sNx, _, _ := tensor.Prjn2DShape(send, false)
-        rNy, rNx, _, _ := tensor.Prjn2DShape(recv, false)
+        sNy, sNx, _, _ := tensor.Projection2DShape(send, false)
+        rNy, rNx, _, _ := tensor.Projection2DShape(recv, false)
 
         rnv := recvn.Values
         snv := sendn.Values
@@ -24405,7 +23561,7 @@ func (cr *Rect) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tens
 
         <span class="cov8" title="1">for ry := cr.RecvStart.Y; ry &lt; rNyEff+cr.RecvStart.Y; ry++ </span><span class="cov8" title="1">{
                 for rx := cr.RecvStart.X; rx &lt; rNxEff+cr.RecvStart.X; rx++ </span><span class="cov8" title="1">{
-                        ri := tensor.Prjn2DIndex(recv, false, ry, rx)
+                        ri := tensor.Projection2DIndex(recv, false, ry, rx)
                         sst := cr.Start
                         if cr.RoundScale </span><span class="cov0" title="0">{
                                 sst.X += int(math32.Round(float32(rx-cr.RecvStart.X) * sc.X))
@@ -24424,7 +23580,7 @@ func (cr *Rect) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tens
                                         if clipx </span><span class="cov0" title="0">{
                                                 continue</span>
                                         }
-                                        <span class="cov8" title="1">si := tensor.Prjn2DIndex(send, false, sy, sx)
+                                        <span class="cov8" title="1">si := tensor.Projection2DIndex(send, false, sy, sx)
                                         off := ri*sNtot + si
                                         if !cr.SelfCon &amp;&amp; same &amp;&amp; ri == si </span><span class="cov0" title="0">{
                                                 continue</span>
@@ -24441,8 +23597,8 @@ func (cr *Rect) Connect(send, recv *tensor.Shape, same bool) (sendn, recvn *tens
 
 func (cr *Rect) ConnectRecip(send, recv *tensor.Shape, same bool) (sendn, recvn *tensor.Int32, cons *tensor.Bits) <span class="cov0" title="0">{
         sendn, recvn, cons = NewTensors(send, recv)
-        sNy, sNx, _, _ := tensor.Prjn2DShape(recv, false) // swapped!
-        rNy, rNx, _, _ := tensor.Prjn2DShape(send, false)
+        sNy, sNx, _, _ := tensor.Projection2DShape(recv, false) // swapped!
+        rNy, rNx, _, _ := tensor.Projection2DShape(send, false)
 
         rnv := recvn.Values
         snv := sendn.Values
@@ -24473,7 +23629,7 @@ func (cr *Rect) ConnectRecip(send, recv *tensor.Shape, same bool) (sendn, recvn 
 
         <span class="cov0" title="0">for ry := cr.RecvStart.Y; ry &lt; rNyEff+cr.RecvStart.Y; ry++ </span><span class="cov0" title="0">{
                 for rx := cr.RecvStart.X; rx &lt; rNxEff+cr.RecvStart.X; rx++ </span><span class="cov0" title="0">{
-                        ri := tensor.Prjn2DIndex(send, false, ry, rx)
+                        ri := tensor.Projection2DIndex(send, false, ry, rx)
                         sst := cr.Start
                         if cr.RoundScale </span><span class="cov0" title="0">{
                                 sst.X += int(math32.Round(float32(rx-cr.RecvStart.X) * sc.X))
@@ -24492,7 +23648,7 @@ func (cr *Rect) ConnectRecip(send, recv *tensor.Shape, same bool) (sendn, recvn 
                                         if clipx </span><span class="cov0" title="0">{
                                                 continue</span>
                                         }
-                                        <span class="cov0" title="0">si := tensor.Prjn2DIndex(recv, false, sy, sx)
+                                        <span class="cov0" title="0">si := tensor.Projection2DIndex(recv, false, sy, sx)
                                         off := si*sNtot + ri
                                         if !cr.SelfCon &amp;&amp; same &amp;&amp; ri == si </span><span class="cov0" title="0">{
                                                 continue</span>
@@ -24508,11 +23664,11 @@ func (cr *Rect) ConnectRecip(send, recv *tensor.Shape, same bool) (sendn, recvn 
 }
 </pre>
 		
-		<pre class="file" id="file143" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file140" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package prjn
+package paths
 
 import (
         "math"
@@ -24527,17 +23683,17 @@ import (
 // using a permuted (shuffled) list for without-replacement randomness,
 // and maintains its own local random number source and seed
 // which are initialized if Rand == nil -- usually best to keep this
-// specific to each instance of a projection so it is fully reproducible
+// specific to each instance of a pathway so it is fully reproducible
 // and doesn't interfere with other random number streams.
 type UnifRnd struct {
 
         // probability of connection (0-1)
         PCon float32 `min:"0" max:"1"`
 
-        // if true, and connecting layer to itself (self projection), then make a self-connection from unit to itself
+        // if true, and connecting layer to itself (self pathway), then make a self-connection from unit to itself
         SelfCon bool
 
-        // reciprocal connectivity: if true, switch the sending and receiving layers to create a symmetric top-down projection -- ESSENTIAL to use same RndSeed between two prjns to ensure symmetry
+        // reciprocal connectivity: if true, switch the sending and receiving layers to create a symmetric top-down pathway -- ESSENTIAL to use same RndSeed between two paths to ensure symmetry
         Recip bool
 
         // random number source -- is created with its own separate source if nil
@@ -24733,6 +23889,846 @@ func (ur *UnifRnd) ConnectFull(send, recv *tensor.Shape, same bool) (sendn, recv
                 snv[i] = int32(nrecv)
         }</span>
         <span class="cov0" title="0">return</span>
+}
+</pre>
+		
+		<pre class="file" id="file141" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package popcode
+
+//go:generate core generate -add-types
+
+import (
+        "sort"
+
+        "cogentcore.org/core/math32"
+)
+
+type PopCodes int
+
+const (
+        // GaussBump = gaussian bump, with value = weighted average of tuned unit values
+        GaussBump PopCodes = iota
+
+        // Localist = each unit represents a distinct value; intermediate values represented by graded activity of neighbors; overall activity is weighted-average across all units
+        Localist
+)
+
+// popcode.OneD provides encoding and decoding of population
+// codes, used to represent a single continuous (scalar) value
+// across a population of units / neurons (1 dimensional)
+type OneD struct {
+
+        // how to encode the value
+        Code PopCodes
+
+        // minimum value representable -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
+        Min float32
+
+        // maximum value representable -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
+        Max float32
+
+        // sigma parameter of a gaussian specifying the tuning width of the coarse-coded units, in normalized 0-1 range
+        Sigma float32 `default:"0.2"`
+
+        // ensure that encoded and decoded value remains within specified range
+        Clip bool
+
+        // for decoding, threshold to cut off small activation contributions to overall average value (i.e., if unit's activation is below this threshold, it doesn't contribute to weighted average computation)
+        Thr float32 `default:"0.1"`
+
+        // minimum total activity of all the units representing a value: when computing weighted average value, this is used as a minimum for the sum that you divide by
+        MinSum float32 `default:"0.2"`
+}
+
+func (pc *OneD) Defaults() <span class="cov8" title="1">{
+        pc.Code = GaussBump
+        pc.Min = -0.5
+        pc.Max = 1.5
+        pc.Sigma = 0.2
+        pc.Clip = true
+        pc.Thr = 0.1
+        pc.MinSum = 0.2
+}</span>
+
+func (pc *OneD) ShouldShow(field string) bool <span class="cov0" title="0">{
+        switch field </span>{
+        case "Sigma":<span class="cov0" title="0">
+                return pc.Code == GaussBump</span>
+        default:<span class="cov0" title="0">
+                return true</span>
+        }
+}
+
+// SetRange sets the min, max and sigma values
+func (pc *OneD) SetRange(min, max, sigma float32) <span class="cov0" title="0">{
+        pc.Min = min
+        pc.Max = max
+        pc.Sigma = sigma
+}</span>
+
+const (
+        // Add is used for popcode Encode methods, add arg -- indicates to add values
+        // to any existing values in the target vector / tensor:
+        // used for encoding additional values (see DecodeN for decoding).
+        Add = true
+
+        // Set is used for popcode Encode methods, add arg -- indicates to set values
+        // in any existing values in the target vector / tensor:
+        // used for encoding first / only values.
+        Set = false
+)
+
+// Encode generates a pattern of activation of given size to encode given value.
+// n must be 2 or more. pat slice will be constructed if len != n.
+// If add == false (use Set const for clarity), values are set to pattern
+// else if add == true (Add), then values are added to any existing,
+// for encoding additional values in same pattern.
+func (pc *OneD) Encode(pat *[]float32, val float32, n int, add bool) <span class="cov8" title="1">{
+        if len(*pat) != n </span><span class="cov8" title="1">{
+                *pat = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">if pc.Clip </span><span class="cov8" title="1">{
+                val = math32.Clamp(val, pc.Min, pc.Max)
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        gnrm := 1 / (rng * pc.Sigma)
+        incr := rng / float32(n-1)
+        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min + incr*float32(i)
+                act := float32(0)
+                switch pc.Code </span>{
+                case GaussBump:<span class="cov8" title="1">
+                        dist := gnrm * (trg - val)
+                        act = math32.Exp(-(dist * dist))</span>
+                case Localist:<span class="cov0" title="0">
+                        dist := math32.Abs(trg - val)
+                        if dist &gt; incr </span><span class="cov0" title="0">{
+                                act = 0
+                        }</span> else<span class="cov0" title="0"> {
+                                act = 1.0 - (dist / incr)
+                        }</span>
+                }
+                <span class="cov8" title="1">if add </span><span class="cov8" title="1">{
+                        (*pat)[i] += act
+                }</span> else<span class="cov8" title="1"> {
+                        (*pat)[i] = act
+                }</span>
+        }
+}
+
+// Decode decodes value from a pattern of activation
+// as the activation-weighted-average of the unit's preferred
+// tuning values.
+// must have 2 or more values in pattern pat.
+func (pc *OneD) Decode(pat []float32) float32 <span class="cov8" title="1">{
+        n := len(pat)
+        if n &lt; 2 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        incr := rng / float32(n-1)
+        avg := float32(0)
+        sum := float32(0)
+        for i, act := range pat </span><span class="cov8" title="1">{
+                if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                        act = 0
+                }</span>
+                <span class="cov8" title="1">trg := pc.Min + incr*float32(i)
+                avg += trg * act
+                sum += act</span>
+        }
+        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
+        avg /= sum
+        return avg</span>
+}
+
+// Values sets the vals slice to the target preferred tuning values
+// for each unit, for a distribution of given size n.
+// n must be 2 or more.
+// vals slice will be constructed if len != n
+func (pc *OneD) Values(vals *[]float32, n int) <span class="cov8" title="1">{
+        if len(*vals) != n </span><span class="cov8" title="1">{
+                *vals = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        incr := rng / float32(n-1)
+        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min + incr*float32(i)
+                (*vals)[i] = trg
+        }</span>
+}
+
+// DecodeNPeaks decodes N values from a pattern of activation
+// using a neighborhood of specified width around local maxima,
+// which is the amount on either side of the central point to
+// accumulate (0 = localist, single points, 1 = +/- 1 point on
+// either side, etc).
+// Allocates a temporary slice of size pat, and sorts that: relatively expensive
+func (pc *OneD) DecodeNPeaks(pat []float32, nvals, width int) []float32 <span class="cov8" title="1">{
+        n := len(pat)
+        if n &lt; 2 </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        incr := rng / float32(n-1)
+
+        type navg struct {
+                avg float32
+                idx int
+        }
+        avgs := make([]navg, n)
+
+        for i := range pat </span><span class="cov8" title="1">{
+                sum := float32(0)
+                ns := 0
+                for d := -width; d &lt;= width; d++ </span><span class="cov8" title="1">{
+                        di := i + d
+                        if di &lt; 0 || di &gt;= n </span><span class="cov8" title="1">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">act := pat[di]
+                        if act &lt; pc.Thr </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">sum += pat[di]
+                        ns++</span>
+                }
+                <span class="cov8" title="1">avgs[i].avg = sum / float32(ns)
+                avgs[i].idx = i</span>
+        }
+
+        // sort highest to lowest
+        <span class="cov8" title="1">sort.Slice(avgs, func(i, j int) bool </span><span class="cov8" title="1">{
+                return avgs[i].avg &gt; avgs[j].avg
+        }</span>)
+
+        <span class="cov8" title="1">vals := make([]float32, nvals)
+        for i := range vals </span><span class="cov8" title="1">{
+                avg := float32(0)
+                sum := float32(0)
+                mxi := avgs[i].idx
+                for d := -width; d &lt;= width; d++ </span><span class="cov8" title="1">{
+                        di := mxi + d
+                        if di &lt; 0 || di &gt;= n </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">act := pat[di]
+                        if act &lt; pc.Thr </span><span class="cov0" title="0">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">trg := pc.Min + incr*float32(di)
+                        avg += trg * act
+                        sum += act</span>
+                }
+                <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
+                vals[i] = avg / sum</span>
+        }
+
+        <span class="cov8" title="1">return vals</span>
+}
+</pre>
+		
+		<pre class="file" id="file142" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package popcode
+
+import (
+        "fmt"
+        "log"
+        "sort"
+
+        "cogentcore.org/core/math32"
+        "cogentcore.org/core/tensor"
+)
+
+// popcode.TwoD provides encoding and decoding of population
+// codes, used to represent two continuous (scalar) values
+// across a 2D tensor, using row-major XY encoding:
+// Y = outer, first dim, X = inner, second dim
+type TwoD struct {
+
+        // how to encode the value
+        Code PopCodes
+
+        // minimum value representable on each dim -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
+        Min math32.Vector2
+
+        // maximum value representable on each dim -- for GaussBump, typically include extra to allow mean with activity on either side to represent the lowest value you want to encode
+        Max math32.Vector2
+
+        // sigma parameters of a gaussian specifying the tuning width of the coarse-coded units, in normalized 0-1 range
+        Sigma math32.Vector2 `default:"0.2"`
+
+        // ensure that encoded and decoded value remains within specified range -- generally not useful with wrap
+        Clip bool
+
+        // x axis wraps around (e.g., for periodic values such as angle) -- encodes and decodes relative to both the min and max values
+        WrapX bool
+
+        // y axis wraps around (e.g., for periodic values such as angle) -- encodes and decodes relative to both the min and max values
+        WrapY bool
+
+        // threshold to cut off small activation contributions to overall average value (i.e., if unit's activation is below this threshold, it doesn't contribute to weighted average computation)
+        Thr float32 `default:"0.1"`
+
+        // minimum total activity of all the units representing a value: when computing weighted average value, this is used as a minimum for the sum that you divide by
+        MinSum float32 `default:"0.2"`
+}
+
+func (pc *TwoD) Defaults() <span class="cov8" title="1">{
+        pc.Code = GaussBump
+        pc.Min.Set(-0.5, -0.5)
+        pc.Max.Set(1.5, 1.5)
+        pc.Sigma.Set(0.2, 0.2)
+        pc.Clip = true
+        pc.Thr = 0.1
+        pc.MinSum = 0.2
+}</span>
+
+func (pc *TwoD) ShouldShow(field string) bool <span class="cov0" title="0">{
+        switch field </span>{
+        case "Sigma":<span class="cov0" title="0">
+                return pc.Code == GaussBump</span>
+        default:<span class="cov0" title="0">
+                return true</span>
+        }
+}
+
+// SetRange sets the min, max and sigma values to the same scalar values
+func (pc *TwoD) SetRange(min, max, sigma float32) <span class="cov0" title="0">{
+        pc.Min.Set(min, min)
+        pc.Max.Set(max, max)
+        pc.Sigma.Set(sigma, sigma)
+}</span>
+
+// Encode generates a pattern of activation on given tensor, which must already have
+// appropriate 2D shape which is used for encoding sizes (error if not).
+// If add == false (use Set const for clarity), values are set to pattern
+// else if add == true (Add), then values are added to any existing,
+// for encoding additional values in same pattern.
+func (pc *TwoD) Encode(pat tensor.Tensor, val math32.Vector2, add bool) error <span class="cov8" title="1">{
+        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
+                err := fmt.Errorf("popcode.TwoD Encode: pattern must have 2 dimensions")
+                log.Println(err)
+                return err
+        }</span>
+        <span class="cov8" title="1">if pc.Clip </span><span class="cov8" title="1">{
+                val.Clamp(pc.Min, pc.Max)
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max.Sub(pc.Min)
+        sr := pc.Sigma.Mul(rng)
+        if pc.WrapX || pc.WrapY </span><span class="cov8" title="1">{
+                err := pc.EncodeImpl(pat, val, add) // always render first
+                ev := val
+                // relative to min
+                if pc.WrapX &amp;&amp; math32.Abs(pc.Max.X-val.X) &lt; sr.X </span><span class="cov8" title="1">{ // has significant vals near max
+                        ev.X = pc.Min.X - (pc.Max.X - val.X) // wrap extra above max around to min
+                }</span>
+                <span class="cov8" title="1">if pc.WrapY &amp;&amp; math32.Abs(pc.Max.Y-val.Y) &lt; sr.Y </span><span class="cov0" title="0">{
+                        ev.Y = pc.Min.Y - (pc.Max.Y - val.Y)
+                }</span>
+                <span class="cov8" title="1">if ev != val </span><span class="cov8" title="1">{
+                        err = pc.EncodeImpl(pat, ev, Add) // always add
+                }</span>
+                // pev := ev
+                <span class="cov8" title="1">ev = val
+                if pc.WrapX &amp;&amp; math32.Abs(val.X-pc.Min.X) &lt; sr.X </span><span class="cov8" title="1">{ // has significant vals near min
+                        ev.X = pc.Max.X - (val.X - pc.Min.X) // wrap extra below min around to max
+                }</span>
+                <span class="cov8" title="1">if pc.WrapY &amp;&amp; math32.Abs(val.Y-pc.Min.Y) &lt; sr.Y </span><span class="cov0" title="0">{
+                        ev.Y = pc.Max.Y - (val.Y - pc.Min.Y)
+                }</span>
+                <span class="cov8" title="1">if ev != val </span><span class="cov8" title="1">{
+                        err = pc.EncodeImpl(pat, ev, Add) // always add
+                }</span>
+                <span class="cov8" title="1">return err</span>
+        }
+        <span class="cov8" title="1">return pc.EncodeImpl(pat, val, add)</span>
+}
+
+// EncodeImpl is the implementation of encoding -- e.g., used twice for Wrap
+func (pc *TwoD) EncodeImpl(pat tensor.Tensor, val math32.Vector2, add bool) error <span class="cov8" title="1">{
+        rng := pc.Max.Sub(pc.Min)
+
+        gnrm := math32.Vector2Scalar(1).Div(rng.Mul(pc.Sigma))
+        ny := pat.DimSize(0)
+        nx := pat.DimSize(1)
+        nf := math32.Vec2(float32(nx-1), float32(ny-1))
+        incr := rng.Div(nf)
+        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
+                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
+                        fi := math32.Vec2(float32(xi), float32(yi))
+                        trg := pc.Min.Add(incr.Mul(fi))
+                        act := float32(0)
+                        switch pc.Code </span>{
+                        case GaussBump:<span class="cov8" title="1">
+                                dist := trg.Sub(val).Mul(gnrm)
+                                act = math32.Exp(-dist.LengthSquared())</span>
+                        case Localist:<span class="cov0" title="0">
+                                dist := trg.Sub(val)
+                                dist.X = math32.Abs(dist.X)
+                                dist.Y = math32.Abs(dist.Y)
+                                if dist.X &gt; incr.X || dist.Y &gt; incr.Y </span><span class="cov0" title="0">{
+                                        act = 0
+                                }</span> else<span class="cov0" title="0"> {
+                                        nd := dist.Div(incr)
+                                        act = 1.0 - 0.5*(nd.X+nd.Y)
+                                }</span>
+                        }
+                        <span class="cov8" title="1">idx := []int{yi, xi}
+                        if add </span><span class="cov8" title="1">{
+                                val := float64(act) + pat.Float(idx)
+                                pat.SetFloat(idx, val)
+                        }</span> else<span class="cov8" title="1"> {
+                                pat.SetFloat(idx, float64(act))
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return nil</span>
+}
+
+// Decode decodes 2D value from a pattern of activation
+// as the activation-weighted-average of the unit's preferred
+// tuning values.
+func (pc *TwoD) Decode(pat tensor.Tensor) (math32.Vector2, error) <span class="cov8" title="1">{
+        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
+                err := fmt.Errorf("popcode.TwoD Decode: pattern must have 2 dimensions")
+                log.Println(err)
+                return math32.Vector2{}, err
+        }</span>
+        <span class="cov8" title="1">if pc.WrapX || pc.WrapY </span><span class="cov8" title="1">{
+                ny := pat.DimSize(0)
+                nx := pat.DimSize(1)
+                ys := make([]float32, ny)
+                xs := make([]float32, nx)
+                ydiv := 1.0 / (float32(nx) * pc.Sigma.X)
+                xdiv := 1.0 / (float32(ny) * pc.Sigma.Y)
+                for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
+                        for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
+                                idx := []int{yi, xi}
+                                act := float32(pat.Float(idx))
+                                if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                        act = 0
+                                }</span>
+                                <span class="cov8" title="1">ys[yi] += act * ydiv
+                                xs[xi] += act * xdiv</span>
+                        }
+                }
+                <span class="cov8" title="1">var val math32.Vector2
+                switch </span>{
+                case pc.WrapX &amp;&amp; pc.WrapY:<span class="cov0" title="0">
+                        dx := Ring{}
+                        dx.Defaults()
+                        dx.Min = pc.Min.X
+                        dx.Max = pc.Max.X
+                        dx.Sigma = pc.Sigma.X
+                        dx.Thr = pc.Thr
+                        dx.MinSum = pc.MinSum
+                        dx.Code = pc.Code
+                        dy := Ring{}
+                        dy.Defaults()
+                        dy.Min = pc.Min.Y
+                        dy.Max = pc.Max.Y
+                        dy.Sigma = pc.Sigma.Y
+                        dy.Thr = pc.Thr
+                        dy.MinSum = pc.MinSum
+                        dy.Code = pc.Code
+                        val.X = dx.Decode(xs)
+                        val.Y = dy.Decode(ys)</span>
+                case pc.WrapX:<span class="cov8" title="1">
+                        dx := Ring{}
+                        dx.Defaults()
+                        dx.Min = pc.Min.X
+                        dx.Max = pc.Max.X
+                        dx.Sigma = pc.Sigma.X
+                        dx.Thr = pc.Thr
+                        dx.MinSum = pc.MinSum
+                        dx.Code = pc.Code
+                        dy := OneD{}
+                        dy.Defaults()
+                        dy.Min = pc.Min.Y
+                        dy.Max = pc.Max.Y
+                        dy.Sigma = pc.Sigma.Y
+                        dy.Thr = pc.Thr
+                        dy.MinSum = pc.MinSum
+                        dy.Code = pc.Code
+                        val.X = dx.Decode(xs)
+                        val.Y = dy.Decode(ys)</span>
+                case pc.WrapY:<span class="cov0" title="0">
+                        dx := OneD{}
+                        dx.Defaults()
+                        dx.Min = pc.Min.X
+                        dx.Max = pc.Max.X
+                        dx.Sigma = pc.Sigma.X
+                        dx.Thr = pc.Thr
+                        dx.MinSum = pc.MinSum
+                        dx.Code = pc.Code
+                        dy := Ring{}
+                        dy.Defaults()
+                        dy.Min = pc.Min.Y
+                        dy.Max = pc.Max.Y
+                        dy.Sigma = pc.Sigma.Y
+                        dy.Thr = pc.Thr
+                        dy.MinSum = pc.MinSum
+                        dy.Code = pc.Code
+                        val.X = dx.Decode(xs)
+                        val.Y = dy.Decode(ys)</span>
+                }
+                <span class="cov8" title="1">return val, nil</span>
+        } else<span class="cov8" title="1"> {
+                return pc.DecodeImpl(pat)
+        }</span>
+}
+
+// DecodeImpl does direct decoding of x, y simultaneously -- for non-wrap
+func (pc *TwoD) DecodeImpl(pat tensor.Tensor) (math32.Vector2, error) <span class="cov8" title="1">{
+        avg := math32.Vector2{}
+        rng := pc.Max.Sub(pc.Min)
+        ny := pat.DimSize(0)
+        nx := pat.DimSize(1)
+        nf := math32.Vec2(float32(nx-1), float32(ny-1))
+        incr := rng.Div(nf)
+        sum := float32(0)
+        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
+                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
+                        idx := []int{yi, xi}
+                        act := float32(pat.Float(idx))
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">fi := math32.Vec2(float32(xi), float32(yi))
+                        trg := pc.Min.Add(incr.Mul(fi))
+                        avg = avg.Add(trg.MulScalar(act))
+                        sum += act</span>
+                }
+        }
+        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
+        return avg.DivScalar(sum), nil</span>
+}
+
+// Values sets the vals slices to the target preferred tuning values
+// for each unit, for a distribution of given dimensions.
+// n's must be 2 or more in each dim.
+// vals slice will be constructed if len != n
+func (pc *TwoD) Values(valsX, valsY *[]float32, nx, ny int) <span class="cov8" title="1">{
+        rng := pc.Max.Sub(pc.Min)
+        nf := math32.Vec2(float32(nx-1), float32(ny-1))
+        incr := rng.Div(nf)
+
+        // X
+        if len(*valsX) != nx </span><span class="cov8" title="1">{
+                *valsX = make([]float32, nx)
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; nx; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min.X + incr.X*float32(i)
+                (*valsX)[i] = trg
+        }</span>
+
+        // Y
+        <span class="cov8" title="1">if len(*valsY) != ny </span><span class="cov8" title="1">{
+                *valsY = make([]float32, ny)
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; ny; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min.Y + incr.Y*float32(i)
+                (*valsY)[i] = trg
+        }</span>
+}
+
+// DecodeNPeaks decodes N values from a pattern of activation
+// using a neighborhood of specified width around local maxima,
+// which is the amount on either side of the central point to
+// accumulate (0 = localist, single points, 1 = +/- 1 points on
+// either side in a square around central point, etc)
+// Allocates a temporary slice of size pat, and sorts that: relatively expensive
+func (pc *TwoD) DecodeNPeaks(pat tensor.Tensor, nvals, width int) ([]math32.Vector2, error) <span class="cov8" title="1">{
+        if pat.NumDims() != 2 </span><span class="cov0" title="0">{
+                err := fmt.Errorf("popcode.TwoD DecodeNPeaks: pattern must have 2 dimensions")
+                log.Println(err)
+                return nil, err
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max.Sub(pc.Min)
+        ny := pat.DimSize(0)
+        nx := pat.DimSize(1)
+        nf := math32.Vec2(float32(nx-1), float32(ny-1))
+        incr := rng.Div(nf)
+
+        type navg struct {
+                avg  float32
+                x, y int
+        }
+        avgs := make([]navg, nx*ny) // expensive
+
+        idx := 0
+        for yi := 0; yi &lt; ny; yi++ </span><span class="cov8" title="1">{
+                for xi := 0; xi &lt; nx; xi++ </span><span class="cov8" title="1">{
+                        sum := float32(0)
+                        ns := 0
+                        for dy := -width; dy &lt;= width; dy++ </span><span class="cov8" title="1">{
+                                y := yi + dy
+                                if y &lt; 0 || y &gt;= ny </span><span class="cov8" title="1">{
+                                        continue</span>
+                                }
+                                <span class="cov8" title="1">for dx := -width; dx &lt;= width; dx++ </span><span class="cov8" title="1">{
+                                        x := xi + dx
+                                        if x &lt; 0 || x &gt;= nx </span><span class="cov8" title="1">{
+                                                continue</span>
+                                        }
+                                        <span class="cov8" title="1">idx := []int{y, x}
+                                        act := float32(pat.Float(idx))
+                                        sum += act
+                                        ns++</span>
+                                }
+                        }
+                        <span class="cov8" title="1">avgs[idx].avg = sum / float32(ns)
+                        avgs[idx].x = xi
+                        avgs[idx].y = yi
+                        idx++</span>
+                }
+        }
+
+        // sort highest to lowest
+        <span class="cov8" title="1">sort.Slice(avgs, func(i, j int) bool </span><span class="cov8" title="1">{
+                return avgs[i].avg &gt; avgs[j].avg
+        }</span>)
+
+        <span class="cov8" title="1">vals := make([]math32.Vector2, nvals)
+        for i := range vals </span><span class="cov8" title="1">{
+                avg := math32.Vector2{}
+                sum := float32(0)
+                mxi := avgs[i].x
+                myi := avgs[i].y
+                for dy := -width; dy &lt;= width; dy++ </span><span class="cov8" title="1">{
+                        y := myi + dy
+                        if y &lt; 0 || y &gt;= ny </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">for dx := -width; dx &lt;= width; dx++ </span><span class="cov8" title="1">{
+                                x := mxi + dx
+                                if x &lt; 0 || x &gt;= nx </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov8" title="1">idx := []int{y, x}
+                                act := float32(pat.Float(idx))
+                                if act &lt; pc.Thr </span><span class="cov0" title="0">{
+                                        act = 0
+                                }</span>
+                                <span class="cov8" title="1">fi := math32.Vec2(float32(x), float32(y))
+                                trg := pc.Min.Add(incr.Mul(fi))
+                                avg = avg.Add(trg.MulScalar(act))
+                                sum += act</span>
+                        }
+                }
+                <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
+                vals[i] = avg.DivScalar(sum)</span>
+        }
+
+        <span class="cov8" title="1">return vals, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file143" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style
+// license that can be found in the LICENSE file.
+
+package popcode
+
+import (
+        "cogentcore.org/core/math32"
+)
+
+// Ring is a OneD popcode that encodes a circular value such as an angle
+// that wraps around at the ends.  It uses two internal vectors
+// to render the wrapped-around values into, and then adds them into
+// the final result.  Unlike regular PopCodes, the Min and Max should
+// represent the exact range of the value (e.g., 0 to 360 for angle)
+// with no extra on the ends, as that extra will wrap around to
+// the other side in this case.
+type Ring struct {
+        OneD
+
+        // low-end encoding vector
+        LowVec []float32 `view:"-"`
+
+        // high-end encoding vector
+        HighVec []float32 `view:"-"`
+}
+
+// AllocVecs allocates internal LowVec, HighVec storage,
+// allowing for variable lengths to be encoded using same object,
+// growing capacity to max, but using exact amount each time
+func (pc *Ring) AllocVecs(n int) <span class="cov8" title="1">{
+        if cap(pc.LowVec) &lt; n </span><span class="cov8" title="1">{
+                pc.LowVec = make([]float32, n)
+                pc.HighVec = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">pc.LowVec = pc.LowVec[:n]
+        pc.HighVec = pc.HighVec[:n]</span>
+}
+
+// Encode generates a pattern of activation of given size to encode given value.
+// n must be 2 or more.
+// pat slice will be constructed if len != n
+func (pc *Ring) Encode(pat *[]float32, val float32, n int) <span class="cov8" title="1">{
+        pc.Clip = false // doesn't work with clip!
+        if len(*pat) != n </span><span class="cov8" title="1">{
+                *pat = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">pc.AllocVecs(n)
+        rng := pc.Max - pc.Min
+        sr := pc.Sigma * rng
+        if math32.Abs(pc.Max-val) &lt; sr </span><span class="cov8" title="1">{ // close to top
+                pc.EncodeImpl(&amp;pc.LowVec, pc.Min+(val-pc.Max), n) // 0 + (340 - 360) = -20
+                pc.EncodeImpl(&amp;pc.HighVec, val, n)
+        }</span> else<span class="cov8" title="1"> if math32.Abs(val-pc.Min) &lt; sr </span><span class="cov8" title="1">{ // close to bottom
+                pc.EncodeImpl(&amp;pc.LowVec, val, n)                  // 0 + (340 - 360) = -20
+                pc.EncodeImpl(&amp;pc.HighVec, pc.Max+(val-pc.Min), n) // 360 + (20-0) = 380
+        }</span> else<span class="cov8" title="1"> {
+                pc.EncodeImpl(pat, val, n)
+                return
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                (*pat)[i] = pc.LowVec[i] + pc.HighVec[i]
+        }</span>
+}
+
+// EncodeImpl generates a pattern of activation of given size to encode given value.
+// n must be 2 or more.
+// pat slice will be constructed if len != n
+func (pc *Ring) EncodeImpl(pat *[]float32, val float32, n int) <span class="cov8" title="1">{
+        if len(*pat) != n </span><span class="cov0" title="0">{
+                *pat = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">if pc.Clip </span><span class="cov0" title="0">{
+                val = math32.Clamp(val, pc.Min, pc.Max)
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        gnrm := 1 / (rng * pc.Sigma)
+        incr := rng / float32(n-1)
+        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min + incr*float32(i)
+                act := float32(0)
+                switch pc.Code </span>{
+                case GaussBump:<span class="cov8" title="1">
+                        dist := gnrm * (trg - val)
+                        act = math32.Exp(-(dist * dist))</span>
+                case Localist:<span class="cov0" title="0">
+                        dist := math32.Abs(trg - val)
+                        if dist &gt; incr </span><span class="cov0" title="0">{
+                                act = 0
+                        }</span> else<span class="cov0" title="0"> {
+                                act = 1.0 - (dist / incr)
+                        }</span>
+                }
+                <span class="cov8" title="1">(*pat)[i] = act</span>
+        }
+}
+
+// Decode decodes value from a pattern of activation
+// as the activation-weighted-average of the unit's preferred
+// tuning values.
+// pat pattern must be len &gt;= 2
+func (pc *Ring) Decode(pat []float32) float32 <span class="cov8" title="1">{
+        n := len(pat)
+        sn := int(pc.Sigma * float32(n)) // amount on each end to blank
+        hsn := (n - 1) - sn
+        hn := n / 2
+
+        // and record activity in each end region
+        var lsum, hsum, lend, hend float32
+        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                v := pat[i]
+                if i &lt; sn </span><span class="cov8" title="1">{
+                        lend += v
+                }</span> else<span class="cov8" title="1"> if i &gt;= hsn </span><span class="cov8" title="1">{
+                        hend += v
+                }</span>
+                <span class="cov8" title="1">if i &lt; hn </span><span class="cov8" title="1">{
+                        lsum += v
+                }</span> else<span class="cov8" title="1"> {
+                        hsum += v
+                }</span>
+        }
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        half := rng / 2
+        incr := rng / float32(n-1)
+        avg := float32(0)
+        sum := float32(0)
+        thr := float32(sn) * pc.Thr   // threshold activity to count as having something in tail
+        if lend &lt; thr &amp;&amp; hend &lt; thr </span><span class="cov8" title="1">{ // neither has significant activity, use straight decode
+                for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                        act := pat[i]
+                        trg := pc.Min + incr*float32(i)
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">avg += trg * act
+                        sum += act</span>
+                }
+        } else<span class="cov8" title="1"> if lsum &gt; hsum </span><span class="cov8" title="1">{ // lower is more active -- wrap high end below low end
+                for i := 0; i &lt; hn; i++ </span><span class="cov8" title="1">{ // decode lower half as usual
+                        act := pat[i]
+                        trg := pc.Min + incr*float32(i)
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">avg += trg * act
+                        sum += act</span>
+                }
+                <span class="cov8" title="1">min := pc.Min - half
+                for i := hn; i &lt; n; i++ </span><span class="cov8" title="1">{ // decode upper half as starting below lower
+                        act := pat[i]
+                        trg := min + incr*float32(i-hn)
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">avg += trg * act
+                        sum += act</span>
+                }
+        } else<span class="cov8" title="1"> {
+                for i := hn; i &lt; n; i++ </span><span class="cov8" title="1">{ // decode upper half as usual
+                        act := pat[i]
+                        trg := pc.Min + incr*float32(i)
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">avg += trg * act
+                        sum += act</span>
+                }
+                <span class="cov8" title="1">min := pc.Max
+                for i := 0; i &lt; hn; i++ </span><span class="cov8" title="1">{ // decode lower half as starting above upper
+                        act := pat[i]
+                        trg := min + incr*float32(i)
+                        if act &lt; pc.Thr </span><span class="cov8" title="1">{
+                                act = 0
+                        }</span>
+                        <span class="cov8" title="1">avg += trg * act
+                        sum += act</span>
+                }
+        }
+        <span class="cov8" title="1">sum = math32.Max(sum, pc.MinSum)
+        avg /= sum
+        return avg</span>
+}
+
+// Values sets the vals slice to the target preferred tuning values
+// for each unit, for a distribution of given size n.
+// n must be 2 or more.
+// vals slice will be constructed if len != n
+func (pc *Ring) Values(vals *[]float32, n int) <span class="cov8" title="1">{
+        if len(*vals) != n </span><span class="cov8" title="1">{
+                *vals = make([]float32, n)
+        }</span>
+        <span class="cov8" title="1">rng := pc.Max - pc.Min
+        incr := rng / float32(n-1)
+        for i := 0; i &lt; n; i++ </span><span class="cov8" title="1">{
+                trg := pc.Min + incr*float32(i)
+                (*vals)[i] = trg
+        }</span>
 }
 </pre>
 		
@@ -25172,93 +25168,6 @@ func (ri *Index) Reset() <span class="cov0" title="0">{
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-// Package timer provides a simple wall-clock duration timer based on standard
-// time.  Accumulates total and average over multiple Start / Stop intervals.
-package timer
-
-//go:generate core generate -add-types
-
-import "time"
-
-// Time manages the timer accumulated time and count
-type Time struct {
-
-        // the most recent starting time
-        St time.Time
-
-        // the total accumulated time
-        Total time.Duration
-
-        // the number of start/stops
-        N int
-}
-
-// Reset resets the overall accumulated Total and N counters and start time to zero
-func (t *Time) Reset() <span class="cov0" title="0">{
-        t.St = time.Time{}
-        t.Total = 0
-        t.N = 0
-}</span>
-
-// Start starts the timer
-func (t *Time) Start() <span class="cov0" title="0">{
-        t.St = time.Now()
-}</span>
-
-// ResetStart reset then start the timer
-func (t *Time) ResetStart() <span class="cov0" title="0">{
-        t.Reset()
-        t.Start()
-}</span>
-
-// Stop stops the timer and accumulates the latest start - stop interval, and also returns it
-func (t *Time) Stop() time.Duration <span class="cov0" title="0">{
-        if t.St.IsZero() </span><span class="cov0" title="0">{
-                t.Total = 0
-                t.N = 0
-                return 0
-        }</span>
-        <span class="cov0" title="0">iv := time.Now().Sub(t.St)
-        t.Total += iv
-        t.N++
-        return iv</span>
-}
-
-// Avg returns the average start / stop interval (assumes each was measuring the same thing).
-func (t *Time) Avg() time.Duration <span class="cov0" title="0">{
-        if t.N == 0 </span><span class="cov0" title="0">{
-                return 0
-        }</span>
-        <span class="cov0" title="0">return t.Total / time.Duration(t.N)</span>
-}
-
-// AvgSecs returns the average start / stop interval (assumes each was measuring the same thing)
-// as a float64 of seconds
-func (t *Time) AvgSecs() float64 <span class="cov0" title="0">{
-        if t.N == 0 </span><span class="cov0" title="0">{
-                return 0
-        }</span>
-        <span class="cov0" title="0">return float64(t.Total) / (float64(t.N) * float64(time.Second))</span>
-}
-
-// AvgMSecs returns the average start / stop interval as a float64 of milliseconds
-func (t *Time) AvgMSecs() float64 <span class="cov0" title="0">{
-        if t.N == 0 </span><span class="cov0" title="0">{
-                return 0
-        }</span>
-        <span class="cov0" title="0">return float64(t.Total) / (float64(t.N) * float64(time.Millisecond))</span>
-}
-
-// TotalSecs returns the total start / stop intervals as a float64 of seconds.
-func (t *Time) TotalSecs() float64 <span class="cov0" title="0">{
-        return float64(t.Total) / float64(time.Second)
-}</span>
-</pre>
-		
-		<pre class="file" id="file149" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style
-// license that can be found in the LICENSE file.
-
 package weights
 
 import (
@@ -25276,7 +25185,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
         nw := &amp;Network{}
         var (
                 lw       *Layer
-                pw       *Prjn
+                pw       *Path
                 rw       *Recv
                 ri       int
                 pi       int
@@ -25331,10 +25240,10 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                                 errlist = append(errlist, err)
                         }</span>
                         <span class="cov8" title="1">fm := strings.TrimPrefix(css[1], "From:")
-                        if len(lw.Prjns) &lt; pi+1 </span><span class="cov8" title="1">{
-                                lw.Prjns = append(lw.Prjns, Prjn{From: fm})
+                        if len(lw.Paths) &lt; pi+1 </span><span class="cov8" title="1">{
+                                lw.Paths = append(lw.Paths, Path{From: fm})
                         }</span>
-                        <span class="cov8" title="1">pw = &amp;lw.Prjns[pi]
+                        <span class="cov8" title="1">pw = &amp;lw.Paths[pi]
                         continue</span>
                 case strings.HasPrefix(bs, "&lt;Cn "):<span class="cov8" title="1">
                         us := strings.TrimSuffix(strings.TrimPrefix(bs, "&lt;Cn "), "&gt;")
@@ -25430,7 +25339,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
 }
 </pre>
 		
-		<pre class="file" id="file150" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file149" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
@@ -25474,9 +25383,9 @@ func LayReadJSON(r io.Reader) (*Layer, error) <span class="cov0" title="0">{
         <span class="cov0" title="0">return lw, nil</span>
 }
 
-// PrjnReadJSON reads weights for prjn in a JSON format into Prjn structure
-func PrjnReadJSON(r io.Reader) (*Prjn, error) <span class="cov0" title="0">{
-        pw := &amp;Prjn{}
+// PathReadJSON reads weights for path in a JSON format into Path structure
+func PathReadJSON(r io.Reader) (*Path, error) <span class="cov0" title="0">{
+        pw := &amp;Path{}
         dec := json.NewDecoder(r)
         err := dec.Decode(pw) // this is way to do it on reader instead of bytes
         if err == io.EOF </span><span class="cov0" title="0">{
@@ -25489,7 +25398,7 @@ func PrjnReadJSON(r io.Reader) (*Prjn, error) <span class="cov0" title="0">{
 }
 </pre>
 		
-		<pre class="file" id="file151" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
+		<pre class="file" id="file150" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
@@ -25516,7 +25425,7 @@ type Layer struct {
         Layer    string
         MetaData map[string]string    // for optional layer-level params, metadata such as ActMAvg, ActPAvg
         Units    map[string][]float32 // for unit-level adapting parameters
-        Prjns    []Prjn               // receiving projections
+        Paths    []Path               // receiving pathways
 }
 
 func (ly *Layer) SetMetaData(key, val string) <span class="cov8" title="1">{
@@ -25526,15 +25435,15 @@ func (ly *Layer) SetMetaData(key, val string) <span class="cov8" title="1">{
         <span class="cov8" title="1">ly.MetaData[key] = val</span>
 }
 
-// Prjn is temp structure for holding decoded weights, one for each projection
-type Prjn struct {
+// Path is temp structure for holding decoded weights, one for each pathway
+type Path struct {
         From       string
-        MetaData   map[string]string    // used for optional prjn-level params, metadata such as GScale
-        MetaValues map[string][]float32 // optional values at the projection level
+        MetaData   map[string]string    // used for optional path-level params, metadata such as GScale
+        MetaValues map[string][]float32 // optional values at the pathway level
         Rs         []Recv
 }
 
-func (pj *Prjn) SetMetaData(key, val string) <span class="cov8" title="1">{
+func (pj *Path) SetMetaData(key, val string) <span class="cov8" title="1">{
         if pj.MetaData == nil </span><span class="cov8" title="1">{
                 pj.MetaData = make(map[string]string)
         }</span>
