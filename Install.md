@@ -12,10 +12,10 @@ Note: you must use Go version **1.18** or newer!
 
 Emergent depends on [GoGi](https://github.com/goki/gi), so first follow the [installation instructions](https://github.com/goki/gi/wiki/Install) for it, including building the standard `widgets` example to make sure everything is working.  **This is essential** especially because there are non-Go elements that need to be installed to support the 3D GUI, and we don't want to maintain multiple copies of that information!
 
-It is a good idea to also install our version of the `goimports` (see https://goki.dev/docs/general/structfieldcomments/ for info) and `stringer` utilities:
+It is a good idea to also install `goimports` (if not already) and `stringer` utilities:
 
 ```sh
-go install github.com/goki/go-tools/cmd/goimports@latest
+go install golang.org/x/tools/cmd/goimports@latest
 go install github.com/goki/stringer@latest
 ```
 
