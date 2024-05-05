@@ -11761,8 +11761,8 @@ package netview
 
 import (
         "fmt"
+        "image"
 
-        "cogentcore.org/core/core"
         "cogentcore.org/core/events"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/views"
@@ -11785,19 +11785,10 @@ func (sw *Scene) OnInit() <span class="cov0" title="0">{
 
 func (sw *Scene) HandleEvents() <span class="cov0" title="0">{
         sw.On(events.MouseDown, func(e events.Event) </span><span class="cov0" title="0">{
-                pos := sw.Geom.ContentBBox.Min
-                e.SetLocalOff(e.LocalOff().Add(pos))
                 sw.MouseDownEvent(e)
                 sw.NeedsRender()
         }</span>)
-        <span class="cov0" title="0">sw.On(events.LongHoverStart, func(e events.Event) </span><span class="cov0" title="0">{
-                pos := sw.Geom.ContentBBox.Min
-                e.SetLocalOff(e.LocalOff().Add(pos))
-                sw.LongHoverEvent(e)
-        }</span>)
         <span class="cov0" title="0">sw.On(events.Scroll, func(e events.Event) </span><span class="cov0" title="0">{
-                pos := sw.Geom.ContentBBox.Min
-                e.SetLocalOff(e.LocalOff().Add(pos))
                 sw.SceneXYZ().MouseScrollEvent(e.(*events.MouseScroll))
                 sw.NeedsRender()
         }</span>)
@@ -11822,7 +11813,7 @@ func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
                 }
         }
 
-        <span class="cov0" title="0">lay, _, _, unIndex := sw.LayerUnitAtPoint(e)
+        <span class="cov0" title="0">lay, _, _, unIndex := sw.LayerUnitAtPoint(e.Pos())
         if lay == nil </span><span class="cov0" title="0">{
                 return
         }</span>
@@ -11833,42 +11824,45 @@ func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
         e.SetHandled()</span>
 }
 
-func (sw *Scene) LongHoverEvent(e events.Event) <span class="cov0" title="0">{
-        lay, lx, ly, _ := sw.LayerUnitAtPoint(e)
+func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span class="cov0" title="0">{
+        if pos == image.Pt(-1, -1) </span><span class="cov0" title="0">{
+                return "_", image.Point{}
+        }</span>
+
+        <span class="cov0" title="0">lay, lx, ly, _ := sw.LayerUnitAtPoint(pos)
         if lay == nil </span><span class="cov0" title="0">{
-                return
+                return "", pos
         }</span>
         <span class="cov0" title="0">nv := sw.NetView
 
-        sval := ""
+        tt := ""
         if lay.Is2D() </span><span class="cov0" title="0">{
                 idx := []int{ly, lx}
                 val, _, _, hasval := nv.UnitValue(lay, idx)
                 if !hasval </span><span class="cov0" title="0">{
-                        sval = fmt.Sprintf("[%d,%d]=n/a\n", lx, ly)
+                        tt = fmt.Sprintf("[%d,%d]=n/a\n", lx, ly)
                 }</span> else<span class="cov0" title="0"> {
-                        sval = fmt.Sprintf("[%d,%d]=%g\n", lx, ly, val)
+                        tt = fmt.Sprintf("[%d,%d]=%g\n", lx, ly, val)
                 }</span>
         } else<span class="cov0" title="0"> if lay.Is4D() </span><span class="cov0" title="0">{
                 idx, ok := lay.Index4DFrom2D(lx, ly)
                 if !ok </span><span class="cov0" title="0">{
-                        return
+                        return "", pos
                 }</span>
                 <span class="cov0" title="0">val, _, _, hasval := nv.UnitValue(lay, idx)
                 if !hasval </span><span class="cov0" title="0">{
-                        sval = fmt.Sprintf("[%d,%d][%d,%d]=n/a\n", idx[1], idx[0], idx[3], idx[2])
+                        tt = fmt.Sprintf("[%d,%d][%d,%d]=n/a\n", idx[1], idx[0], idx[3], idx[2])
                 }</span> else<span class="cov0" title="0"> {
-                        sval = fmt.Sprintf("[%d,%d][%d,%d]=%g\n", idx[1], idx[0], idx[3], idx[2], val)
+                        tt = fmt.Sprintf("[%d,%d][%d,%d]=%g\n", idx[1], idx[0], idx[3], idx[2], val)
                 }</span>
         } else<span class="cov0" title="0"> {
-                return // not supported
+                return "", pos // not supported
         }</span>
-        <span class="cov0" title="0">core.NewTooltipTextAt(sw, sval, e.WindowPos(), lay.Size().ToPoint()).Run()
-        e.SetHandled()</span>
+        <span class="cov0" title="0">return tt, pos</span>
 }
 
-func (sw *Scene) LayerUnitAtPoint(e events.Event) (lay emer.Layer, lx, ly, unIndex int) <span class="cov0" title="0">{
-        pos := e.Pos()
+func (sw *Scene) LayerUnitAtPoint(pos image.Point) (lay emer.Layer, lx, ly, unIndex int) <span class="cov0" title="0">{
+        pos = pos.Sub(sw.Geom.ContentBBox.Min)
         sc := sw.SceneXYZ()
         laysGp := sc.ChildByName("Layers", 0)
         if laysGp == nil </span><span class="cov0" title="0">{
