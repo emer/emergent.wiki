@@ -95,7 +95,7 @@
 				
 				<option value="file19">github.com/emer/emergent/v2/econfig/args.go (74.1%)</option>
 				
-				<option value="file20">github.com/emer/emergent/v2/econfig/config.go (71.4%)</option>
+				<option value="file20">github.com/emer/emergent/v2/econfig/config.go (72.4%)</option>
 				
 				<option value="file21">github.com/emer/emergent/v2/econfig/defaults.go (100.0%)</option>
 				
@@ -2694,6 +2694,8 @@ var (
 //
 // Also processes -help or -h and prints usage and quits immediately.
 func Config(cfg any, defaultFile ...string) ([]string, error) <span class="cov8" title="1">{
+        ConfigFile = ""
+
         var errs []error
         err := SetFromDefaults(cfg)
         if err != nil </span><span class="cov0" title="0">{
