@@ -11802,7 +11802,8 @@ func (sw *Scene) HandleEvents() <span class="cov0" title="0">{
 }
 
 func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
-        ns := xyz.NodesUnderPoint(sw.SceneXYZ(), e.Pos())
+        pos := e.Pos().Sub(sw.Geom.ContentBBox.Min)
+        ns := xyz.NodesUnderPoint(sw.SceneXYZ(), pos)
         for _, n := range ns </span><span class="cov0" title="0">{
                 ln, ok := n.(*LayName)
                 if ok </span><span class="cov0" title="0">{
