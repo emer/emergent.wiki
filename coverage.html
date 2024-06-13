@@ -3728,7 +3728,7 @@ func (gui *GUI) NewPlotTab(key etime.ScopeKey, tabLabel string) *plotview.PlotVi
 
 // AddTableView adds a table view of given log,
 // typically particularly useful for Debug logs.
-func (gui *GUI) AddTableView(lg *elog.Logs, mode etime.Modes, time etime.Times) <span class="cov0" title="0">{
+func (gui *GUI) AddTableView(lg *elog.Logs, mode etime.Modes, time etime.Times) *tensorview.TableView <span class="cov0" title="0">{
         if gui.TableViews == nil </span><span class="cov0" title="0">{
                 gui.TableViews = make(map[etime.ScopeKey]*tensorview.TableView)
         }</span>
@@ -3737,13 +3737,15 @@ func (gui *GUI) AddTableView(lg *elog.Logs, mode etime.Modes, time etime.Times) 
         lt, ok := lg.Tables[key]
         if !ok </span><span class="cov0" title="0">{
                 log.Printf("ERROR: in egui.AddTableView, log: %s not found\n", key)
-                return
+                return nil
         }</span>
 
         <span class="cov0" title="0">tt := gui.Tabs.NewTab(mode.String() + " " + time.String() + " ")
         tv := tensorview.NewTableView(tt)
         gui.TableViews[key] = tv
-        tv.SetTable(lt.Table)</span>
+        tv.SetReadOnly(true)
+        tv.SetTable(lt.Table)
+        return tv</span>
 }
 
 // TableView returns TableView for mode, time scope
@@ -4882,7 +4884,7 @@ func (lg *Logs) AddCounterItems(ctrs ...etime.Times) <span class="cov0" title="0
 
 // AddStdAggs adds standard aggregation items for times up to the penultimate
 // time step provided, for given stat item that was created for the final timescale.
-func (lg *Logs) AddStdAggs(itm *Item, mode etime.Modes, times []etime.Times) <span class="cov0" title="0">{
+func (lg *Logs) AddStdAggs(itm *Item, mode etime.Modes, times ...etime.Times) <span class="cov0" title="0">{
         ntimes := len(times)
         for i := ntimes - 2; i &gt;= 0; i-- </span><span class="cov0" title="0">{
                 tm := times[i]
@@ -4918,7 +4920,7 @@ func (lg *Logs) AddStatAggItem(statName string, times ...etime.Times) *Item <spa
                         etime.Scope(etime.AllModes, times[ntimes-1]): func(ctx *Context) </span><span class="cov0" title="0">{
                                 ctx.SetFloat64(ctx.Stats.Float(statName))
                         }</span>}})
-        <span class="cov0" title="0">lg.AddStdAggs(itm, etime.AllModes, times)
+        <span class="cov0" title="0">lg.AddStdAggs(itm, etime.AllModes, times...)
         return itm</span>
 }
 
@@ -14302,7 +14304,7 @@ func (nv *NetView) ConfigToolbar(tb *core.Toolbar) <span class="cov0" title="0">
         cmap := nv.ColorMapVal.AsWidget()
         cmap.AsWidget().SetTooltip("Color map for translating values into colors -- click to select alternative.").
                 Style(func(s *styles.Style) </span><span class="cov0" title="0">{
-                        s.Min.X.Em(20)
+                        s.Min.X.Em(10)
                         s.Min.Y.Em(1.2)
                         s.Grow.Set(0, 1)
                 }</span>)
