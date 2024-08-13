@@ -5431,13 +5431,13 @@ type Layer interface {
         // not found.
         UnitVarIndex(varNm string) (int, error)
 
-        // UnitVal1D returns value of given variable index on given unit,
+        // UnitValue1D returns value of given variable index on given unit,
         // using 1-dimensional index, and a data parallel index di,
         // for networks capable of processing multiple input patterns
         // in parallel. Returns NaN on invalid index.
         // This is the core unit var access method used by other methods,
         // so it is the only one that needs to be updated for derived layer types.
-        UnitVal1D(varIndex int, idx, di int) float32
+        UnitValue1D(varIndex int, idx, di int) float32
 
         // VarRange returns the min / max values for given variable
         VarRange(varNm string) (min, max float32, err error)
@@ -5498,17 +5498,7 @@ type Layer interface {
 
         // WriteWeightsJSON writes the weights from this layer from the
         // receiver-side perspective in a JSON text format.
-        // We build in the indentation logic to make it much faster and
-        // more efficient.
         WriteWeightsJSON(w io.Writer, depth int)
-
-        // ReadWeightsJSON reads the weights from this layer from the
-        // receiver-side perspective in a JSON text format.
-        // This is for a set of weights that were saved
-        // *for one layer only* and is not used for the
-        // network-level ReadWeightsJSON, which reads into a separate
-        // structure -- see SetWeights method.
-        ReadWeightsJSON(r io.Reader) error
 
         // SetWeights sets the weights for this layer from weights.Layer
         // decoded values
@@ -5587,6 +5577,11 @@ type LayerBase struct {
 
         // provides a history of parameters applied to the layer
         ParamsHistory params.HistoryImpl `table:"-"`
+
+        // optional metadata that is saved in network weights files,
+        // e.g., can indicate number of epochs that were trained,
+        // or any other information about this network that would be useful to save.
+        MetaData map[string]string
 }
 
 // InitLayer initializes the layer, setting the EmerLayer interface
@@ -5746,7 +5741,7 @@ func (ly *LayerBase) UnitValues(vals *[]float32, varNm string, di int) error <sp
                 <span class="cov0" title="0">return err</span>
         }
         <span class="cov0" title="0">for lni := range nn </span><span class="cov0" title="0">{
-                (*vals)[lni] = ly.EmerLayer.UnitVal1D(vidx, lni, di)
+                (*vals)[lni] = ly.EmerLayer.UnitValue1D(vidx, lni, di)
         }</span>
         <span class="cov0" title="0">return nil</span>
 }
@@ -5775,7 +5770,7 @@ func (ly *LayerBase) UnitValuesTensor(tsr tensor.Tensor, varNm string, di int) e
                 <span class="cov0" title="0">return err</span>
         }
         <span class="cov0" title="0">for lni := 0; lni &lt; nn; lni++ </span><span class="cov0" title="0">{
-                v := ly.EmerLayer.UnitVal1D(vidx, lni, di)
+                v := ly.EmerLayer.UnitValue1D(vidx, lni, di)
                 if math32.IsNaN(v) </span><span class="cov0" title="0">{
                         tsr.SetFloat1D(lni, math.NaN())
                 }</span> else<span class="cov0" title="0"> {
@@ -5821,7 +5816,7 @@ func (ly *LayerBase) UnitValuesSampleTensor(tsr tensor.Tensor, varNm string, di 
                 <span class="cov0" title="0">return err</span>
         }
         <span class="cov0" title="0">for i, ui := range ly.SampleIndexes </span><span class="cov0" title="0">{
-                v := ly.EmerLayer.UnitVal1D(vidx, ui, di)
+                v := ly.EmerLayer.UnitValue1D(vidx, ui, di)
                 if math32.IsNaN(v) </span><span class="cov0" title="0">{
                         tsr.SetFloat1D(i, math.NaN())
                 }</span> else<span class="cov0" title="0"> {
@@ -5842,7 +5837,7 @@ func (ly *LayerBase) UnitValue(varNm string, idx []int, di int) float32 <span cl
                 return math32.NaN()
         }</span>
         <span class="cov0" title="0">fidx := ly.Shape.Offset(idx)
-        return ly.EmerLayer.UnitVal1D(vidx, fidx, di)</span>
+        return ly.EmerLayer.UnitValue1D(vidx, fidx, di)</span>
 }
 
 // CenterPoolIndexes returns the indexes for n x n center pools of given 4D layer.
@@ -6918,16 +6913,7 @@ type Path interface {
 
         // WriteWeightsJSON writes the weights from this pathway
         // from the receiver-side perspective in a JSON text format.
-        // We build in the indentation logic to make it much faster and
-        // more efficient.
         WriteWeightsJSON(w io.Writer, depth int)
-
-        // ReadWeightsJSON reads the weights from this pathway
-        // from the receiver-side perspective in a JSON text format.
-        // This is for a set of weights that were saved *for one path only*
-        // and is not used for the network-level ReadWeightsJSON,
-        // which reads into a separate structure -- see SetWeights method.
-        ReadWeightsJSON(r io.Reader) error
 
         // SetWeights sets the weights for this pathway from weights.Path
         // decoded values
@@ -7062,16 +7048,18 @@ package emer
 import (
         "bufio"
         "compress/gzip"
-        "errors"
         "fmt"
         "io"
         "log"
         "os"
         "path/filepath"
+        "sort"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/indent"
         "cogentcore.org/core/core"
         "github.com/emer/emergent/v2/weights"
+        "golang.org/x/exp/maps"
 )
 
 // SaveWeightsJSON saves network weights (and any other state that adapts with learning)
@@ -7121,9 +7109,8 @@ func (nt *NetworkBase) OpenWeightsJSON(filename core.Filename) error <span class
 
 // todo: proper error handling here!
 
-// WriteWeightsJSON writes the weights from this layer from the receiver-side perspective
-// in a JSON text format.  We build in the indentation logic to make it much faster and
-// more efficient.
+// WriteWeightsJSON writes the weights from this network
+// from the receiver-side perspective in a JSON text format.
 func (nt *NetworkBase) WriteWeightsJSON(w io.Writer) error <span class="cov0" title="0">{
         en := nt.EmerNetwork
         nlay := en.NumLayers()
@@ -7206,6 +7193,122 @@ func (nt *NetworkBase) SetWeights(nw *weights.Network) error <span class="cov0" 
                 <span class="cov0" title="0">ly.SetWeights(lw)</span>
         }
         <span class="cov0" title="0">return errors.Join(errs...)</span>
+}
+
+// WriteWeightsJSONBase writes the weights from this layer
+// in a JSON text format.  Any values in the layer MetaData
+// will be written first, and unit-level variables in unitVars
+// are saved as well.  Then, all the receiving path data is saved.
+func (ly *LayerBase) WriteWeightsJSONBase(w io.Writer, depth int, unitVars ...string) <span class="cov0" title="0">{
+        el := ly.EmerLayer
+        w.Write(indent.TabBytes(depth))
+        w.Write([]byte("{\n"))
+        depth++
+        w.Write(indent.TabBytes(depth))
+        w.Write([]byte(fmt.Sprintf("\"Layer\": %q,\n", ly.Name)))
+        if len(ly.MetaData) &gt; 0 </span><span class="cov0" title="0">{
+                w.Write(indent.TabBytes(depth))
+                w.Write([]byte(fmt.Sprintf("\"MetaData\": {\n")))
+                depth++
+                kys := maps.Keys(ly.MetaData)
+                sort.StringSlice(kys).Sort()
+                for i, k := range kys </span><span class="cov0" title="0">{
+                        w.Write(indent.TabBytes(depth))
+                        comma := ","
+                        if i == len(kys)-1 </span><span class="cov0" title="0">{ // note: last one has no comma
+                                comma = ""
+                        }</span>
+                        <span class="cov0" title="0">w.Write([]byte(fmt.Sprintf("%q: %q%s\n", k, ly.MetaData[k], comma)))</span>
+                }
+                <span class="cov0" title="0">depth--
+                w.Write(indent.TabBytes(depth))
+                w.Write([]byte("},\n"))</span>
+        }
+        <span class="cov0" title="0">if len(unitVars) &gt; 0 </span><span class="cov0" title="0">{
+                w.Write(indent.TabBytes(depth))
+                w.Write([]byte(fmt.Sprintf("\"Units\": {\n")))
+                depth++
+                for i, vname := range unitVars </span><span class="cov0" title="0">{
+                        vidx, err := el.UnitVarIndex(vname)
+                        if errors.Log(err) != nil </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">w.Write(indent.TabBytes(depth))
+                        w.Write([]byte(fmt.Sprintf("%q: [ ", vname)))
+                        nu := ly.NumUnits()
+                        for ni := range nu </span><span class="cov0" title="0">{
+                                val := el.UnitValue1D(vidx, ni, 0)
+                                w.Write([]byte(fmt.Sprintf("%g", val)))
+                                if ni &lt; nu-1 </span><span class="cov0" title="0">{
+                                        w.Write([]byte(", "))
+                                }</span>
+                        }
+                        <span class="cov0" title="0">comma := ","
+                        if i == len(unitVars)-1 </span><span class="cov0" title="0">{ // note: last one has no comma
+                                comma = ""
+                        }</span>
+                        <span class="cov0" title="0">w.Write([]byte(fmt.Sprintf(" ]%s\n", comma)))</span>
+                }
+                <span class="cov0" title="0">depth--
+                w.Write(indent.TabBytes(depth))
+                w.Write([]byte("},\n"))</span>
+        }
+        <span class="cov0" title="0">w.Write(indent.TabBytes(depth))
+        onps := make([]Path, 0, el.NumRecvPaths())
+        for pi := range el.NumRecvPaths() </span><span class="cov0" title="0">{
+                pt := el.RecvPath(pi)
+                if !pt.AsEmer().Off </span><span class="cov0" title="0">{
+                        onps = append(onps, pt)
+                }</span>
+        }
+        <span class="cov0" title="0">np := len(onps)
+        if np == 0 </span><span class="cov0" title="0">{
+                w.Write([]byte(fmt.Sprintf("\"Paths\": null\n")))
+        }</span> else<span class="cov0" title="0"> {
+                w.Write([]byte(fmt.Sprintf("\"Paths\": [\n")))
+                depth++
+                for pi := range el.NumRecvPaths() </span><span class="cov0" title="0">{
+                        pt := el.RecvPath(pi)
+                        pt.WriteWeightsJSON(w, depth) // this leaves path unterminated
+                        if pi == np-1 </span><span class="cov0" title="0">{
+                                w.Write([]byte("\n"))
+                        }</span> else<span class="cov0" title="0"> {
+                                w.Write([]byte(",\n"))
+                        }</span>
+                }
+                <span class="cov0" title="0">depth--
+                w.Write(indent.TabBytes(depth))
+                w.Write([]byte(" ]\n"))</span>
+        }
+        <span class="cov0" title="0">depth--
+        w.Write(indent.TabBytes(depth))
+        w.Write([]byte("}"))</span> // note: leave unterminated as outer loop needs to add , or just \n depending
+}
+
+// ReadWeightsJSON reads the weights from this layer from the
+// receiver-side perspective in a JSON text format.
+// This is for a set of weights that were saved *for one layer only*
+// and is not used for the network-level ReadWeightsJSON,
+// which reads into a separate structure -- see SetWeights method.
+func (ly *LayerBase) ReadWeightsJSON(r io.Reader) error <span class="cov0" title="0">{
+        lw, err := weights.LayReadJSON(r)
+        if err != nil </span><span class="cov0" title="0">{
+                return err // note: already logged
+        }</span>
+        <span class="cov0" title="0">return ly.EmerLayer.SetWeights(lw)</span>
+}
+
+// ReadWeightsJSON reads the weights from this pathway from the
+// receiver-side perspective in a JSON text format.
+// This is for a set of weights that were saved *for one path only*
+// and is not used for the network-level ReadWeightsJSON,
+// which reads into a separate structure -- see SetWeights method.
+func (pt *PathBase) ReadWeightsJSON(r io.Reader) error <span class="cov0" title="0">{
+        pw, err := weights.PathReadJSON(r)
+        if err != nil </span><span class="cov0" title="0">{
+                return err // note: already logged
+        }</span>
+        <span class="cov0" title="0">return pt.EmerPath.SetWeights(pw)</span>
 }
 </pre>
 		
