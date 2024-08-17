@@ -3437,6 +3437,7 @@ import (
         "cogentcore.org/core/icons"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/styles/abilities"
+        "cogentcore.org/core/system"
         "cogentcore.org/core/tree"
         "github.com/emer/emergent/v2/etime"
         "github.com/emer/emergent/v2/looper"
@@ -3467,10 +3468,15 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                                 if !gui.IsRunning </span><span class="cov0" title="0">{
                                         gui.IsRunning = true
                                         tb.Restyle()
-                                        go func() </span><span class="cov0" title="0">{
+                                        f := func() </span><span class="cov0" title="0">{
                                                 loops.Run(mode)
                                                 gui.Stopped()
-                                        }</span>()
+                                        }</span>
+                                        <span class="cov0" title="0">if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
+                                                f()
+                                        }</span> else<span class="cov0" title="0"> {
+                                                go f()
+                                        }</span>
                                 }
                         })
                 })
@@ -3495,16 +3501,22 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                                 if !gui.IsRunning </span><span class="cov0" title="0">{
                                         gui.IsRunning = true
                                         tb.Restyle()
-                                        go func() </span><span class="cov0" title="0">{
+                                        f := func() </span><span class="cov0" title="0">{
                                                 stack := loops.Stacks[mode]
                                                 loops.Step(mode, stepN[stack.StepLevel.String()], stack.StepLevel)
                                                 gui.Stopped()
-                                        }</span>()
+                                        }</span>
+                                        <span class="cov0" title="0">if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
+                                                f()
+                                        }</span> else<span class="cov0" title="0"> {
+                                                go f()
+                                        }</span>
                                 }
                         })
                 })
 
                 <span class="cov0" title="0">var chs *core.Chooser
+                var sp *core.Spinner
                 tree.AddAt(p, mode.String()+"-level", func(w *core.Chooser) </span><span class="cov0" title="0">{
                         chs = w
                         stepStrs := []string{}
@@ -3513,20 +3525,21 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                         }</span>
                         <span class="cov0" title="0">w.SetStrings(stepStrs...)
                         stack := loops.Stacks[mode]
-                        w.SetCurrentValue(stack.StepLevel.String())</span>
+                        w.SetCurrentValue(stack.StepLevel.String())
+                        w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                                stack := loops.Stacks[mode]
+                                stack.StepLevel = stringToEnumTime[chs.CurrentItem.Value.(string)]
+                                sp.Value = float32(stepN[stack.StepLevel.String()])
+                                sp.Update()
+                        }</span>)
                 })
 
                 <span class="cov0" title="0">tree.AddAt(p, mode.String()+"-n", func(w *core.Spinner) </span><span class="cov0" title="0">{
+                        sp = w
                         w.SetStep(1).SetMin(1).SetValue(1)
-                        w.SetTooltip("number of iterations per step").
-                                OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                        stepN[chs.CurrentItem.Value.(string)] = int(w.Value)
-                                }</span>)
-
-                        <span class="cov0" title="0">w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                stack := loops.Stacks[mode]
-                                stack.StepLevel = stringToEnumTime[chs.CurrentItem.Value.(string)]
-                                w.Value = float32(stepN[stack.StepLevel.String()])
+                        w.SetTooltip("number of iterations per step")
+                        w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                                stepN[chs.CurrentItem.Value.(string)] = int(w.Value)
                         }</span>)
                 })
         }
@@ -13106,6 +13119,7 @@ import (
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/styles/abilities"
+        "cogentcore.org/core/system"
         "cogentcore.org/core/texteditor"
         "cogentcore.org/core/tree"
         "cogentcore.org/core/types"
@@ -13304,7 +13318,11 @@ func (nv *NetView) GoUpdateView() <span class="cov0" title="0">{
         nv.UpdateImpl()
         se.SetNeedsRender()
         sw.NeedsRender()
-        sw.Scene.AsyncUnlock()</span>
+        sw.Scene.AsyncUnlock()
+        if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
+                fmt.Println("nv rendering", nv.CurCtrs)
+                sw.WidgetBase.Scene.RenderUpdateWindow()
+        }</span>
 }
 
 // UpdateView updates the display based on last recorded state of network.
