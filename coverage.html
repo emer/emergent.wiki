@@ -3437,7 +3437,6 @@ import (
         "cogentcore.org/core/icons"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/styles/abilities"
-        "cogentcore.org/core/system"
         "cogentcore.org/core/tree"
         "github.com/emer/emergent/v2/etime"
         "github.com/emer/emergent/v2/looper"
@@ -3468,15 +3467,10 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                                 if !gui.IsRunning </span><span class="cov0" title="0">{
                                         gui.IsRunning = true
                                         tb.Restyle()
-                                        f := func() </span><span class="cov0" title="0">{
+                                        go func() </span><span class="cov0" title="0">{
                                                 loops.Run(mode)
                                                 gui.Stopped()
-                                        }</span>
-                                        <span class="cov0" title="0">if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
-                                                f()
-                                        }</span> else<span class="cov0" title="0"> {
-                                                go f()
-                                        }</span>
+                                        }</span>()
                                 }
                         })
                 })
@@ -3501,16 +3495,11 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                                 if !gui.IsRunning </span><span class="cov0" title="0">{
                                         gui.IsRunning = true
                                         tb.Restyle()
-                                        f := func() </span><span class="cov0" title="0">{
+                                        go func() </span><span class="cov0" title="0">{
                                                 stack := loops.Stacks[mode]
                                                 loops.Step(mode, stepN[stack.StepLevel.String()], stack.StepLevel)
                                                 gui.Stopped()
-                                        }</span>
-                                        <span class="cov0" title="0">if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
-                                                f()
-                                        }</span> else<span class="cov0" title="0"> {
-                                                go f()
-                                        }</span>
+                                        }</span>()
                                 }
                         })
                 })
@@ -3610,10 +3599,13 @@ package egui
 import (
         "fmt"
         "log"
+        "time"
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/colors/gradient"
+        "cogentcore.org/core/core"
         "cogentcore.org/core/plot/plotcore"
+        "cogentcore.org/core/system"
         "cogentcore.org/core/tensor/tensorcore"
         "github.com/emer/emergent/v2/elog"
         "github.com/emer/emergent/v2/etime"
@@ -3701,11 +3693,14 @@ func (gui *GUI) SetPlot(scope etime.ScopeKey, plt *plotcore.PlotEditor) <span cl
 }
 
 // UpdatePlot updates plot for given mode, time scope
-func (gui *GUI) UpdatePlot(mode etime.Modes, time etime.Times) *plotcore.PlotEditor <span class="cov0" title="0">{
-        plot := gui.Plot(mode, time)
+func (gui *GUI) UpdatePlot(mode etime.Modes, tm etime.Times) *plotcore.PlotEditor <span class="cov0" title="0">{
+        plot := gui.Plot(mode, tm)
         if plot != nil </span><span class="cov0" title="0">{
                 plot.GoUpdatePlot()
-        }</span>
+                if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
+                        time.Sleep(time.Millisecond) // critical to prevent hanging!
+                }</span>
+        }
         <span class="cov0" title="0">return plot</span>
 }
 
@@ -13108,6 +13103,7 @@ import (
         "reflect"
         "strings"
         "sync"
+        "time"
 
         "cogentcore.org/core/colors"
         "cogentcore.org/core/colors/colormap"
@@ -13119,6 +13115,7 @@ import (
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/styles/abilities"
+        "cogentcore.org/core/system"
         "cogentcore.org/core/texteditor"
         "cogentcore.org/core/tree"
         "cogentcore.org/core/types"
@@ -13317,7 +13314,10 @@ func (nv *NetView) GoUpdateView() <span class="cov0" title="0">{
         nv.UpdateImpl()
         se.SetNeedsRender()
         sw.NeedsRender()
-        sw.Scene.AsyncUnlock()</span>
+        sw.Scene.AsyncUnlock()
+        if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
+                time.Sleep(time.Millisecond) // critical to prevent hanging!
+        }</span>
 }
 
 // UpdateView updates the display based on last recorded state of network.
