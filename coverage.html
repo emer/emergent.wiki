@@ -3320,7 +3320,7 @@ func (gui *GUI) UpdateWindow() <span class="cov0" title="0">{
                 tb.Restyle()
         }</span>
         <span class="cov0" title="0">gui.Body.Scene.NeedsRender()</span>
-        // todo: could update other stuff but not really neccesary
+        // todo: could update other stuff but not really necessary
 }
 
 // GoUpdateWindow triggers an update on window body,
@@ -3334,7 +3334,7 @@ func (gui *GUI) GoUpdateWindow() <span class="cov0" title="0">{
                 tb.Restyle()
         }</span>
         <span class="cov0" title="0">gui.Body.Scene.NeedsRender()</span>
-        // todo: could update other stuff but not really neccesary
+        // todo: could update other stuff but not really necessary
 }
 
 // Stopped is called when a run method stops running,
@@ -13119,7 +13119,6 @@ import (
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/styles/abilities"
-        "cogentcore.org/core/system"
         "cogentcore.org/core/texteditor"
         "cogentcore.org/core/tree"
         "cogentcore.org/core/types"
@@ -13318,11 +13317,7 @@ func (nv *NetView) GoUpdateView() <span class="cov0" title="0">{
         nv.UpdateImpl()
         se.SetNeedsRender()
         sw.NeedsRender()
-        sw.Scene.AsyncUnlock()
-        if core.TheApp.Platform() == system.Web </span><span class="cov0" title="0">{
-                fmt.Println("nv rendering", nv.CurCtrs)
-                sw.WidgetBase.Scene.RenderUpdateWindow()
-        }</span>
+        sw.Scene.AsyncUnlock()</span>
 }
 
 // UpdateView updates the display based on last recorded state of network.
