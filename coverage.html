@@ -179,7 +179,7 @@
 				
 				<option value="file61">github.com/emer/emergent/v2/esg/rule.go (40.7%)</option>
 				
-				<option value="file62">github.com/emer/emergent/v2/esg/rules.go (52.0%)</option>
+				<option value="file62">github.com/emer/emergent/v2/esg/rules.go (51.0%)</option>
 				
 				<option value="file63">github.com/emer/emergent/v2/estats/actrf.go (0.0%)</option>
 				
@@ -209,7 +209,7 @@
 				
 				<option value="file76">github.com/emer/emergent/v2/looper/loop.go (0.0%)</option>
 				
-				<option value="file77">github.com/emer/emergent/v2/looper/manager.go (44.7%)</option>
+				<option value="file77">github.com/emer/emergent/v2/looper/manager.go (45.2%)</option>
 				
 				<option value="file78">github.com/emer/emergent/v2/looper/stack.go (40.5%)</option>
 				
@@ -241,11 +241,11 @@
 				
 				<option value="file92">github.com/emer/emergent/v2/params/history.go (6.7%)</option>
 				
-				<option value="file93">github.com/emer/emergent/v2/params/hypers.go (24.1%)</option>
+				<option value="file93">github.com/emer/emergent/v2/params/hypers.go (26.9%)</option>
 				
 				<option value="file94">github.com/emer/emergent/v2/params/io.go (0.0%)</option>
 				
-				<option value="file95">github.com/emer/emergent/v2/params/params.go (78.9%)</option>
+				<option value="file95">github.com/emer/emergent/v2/params/params.go (82.2%)</option>
 				
 				<option value="file96">github.com/emer/emergent/v2/params/styler.go (0.0%)</option>
 				
@@ -253,7 +253,7 @@
 				
 				<option value="file98">github.com/emer/emergent/v2/patgen/configpats.go (44.3%)</option>
 				
-				<option value="file99">github.com/emer/emergent/v2/patgen/configvocab.go (85.7%)</option>
+				<option value="file99">github.com/emer/emergent/v2/patgen/configvocab.go (87.3%)</option>
 				
 				<option value="file100">github.com/emer/emergent/v2/patgen/flip.go (69.6%)</option>
 				
@@ -495,8 +495,8 @@ package actrf
 
 import (
         "fmt"
-        "log"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/tensor"
 )
 
@@ -511,25 +511,15 @@ type RFs struct {
         RFs []*RF
 }
 
-// RFByName returns RF of given name, nil if not found
-func (af *RFs) RFByName(name string) *RF <span class="cov0" title="0">{
-        if af.NameMap == nil </span><span class="cov0" title="0">{
-                return nil
-        }</span>
-        <span class="cov0" title="0">idx, ok := af.NameMap[name]
-        if ok </span><span class="cov0" title="0">{
-                return af.RFs[idx]
-        }</span>
-        <span class="cov0" title="0">return nil</span>
-}
-
-// RFByNameTry returns RF of given name, nil and error msg if not found
-func (af *RFs) RFByNameTry(name string) (*RF, error) <span class="cov0" title="0">{
-        rf := af.RFByName(name)
-        if rf == nil </span><span class="cov0" title="0">{
-                return nil, fmt.Errorf("Name: %s not found in list of named RFs", name)
-        }</span>
-        <span class="cov0" title="0">return rf, nil</span>
+// RFByName returns RF of given name, nil and error msg if not found.
+func (af *RFs) RFByName(name string) (*RF, error) <span class="cov0" title="0">{
+        if af.NameMap != nil </span><span class="cov0" title="0">{
+                idx, ok := af.NameMap[name]
+                if ok </span><span class="cov0" title="0">{
+                        return af.RFs[idx], nil
+                }</span>
+        }
+        <span class="cov0" title="0">return nil, fmt.Errorf("Name: %s not found in list of named RFs", name)</span>
 }
 
 // AddRF adds a new RF, calling Init on it using given act, src tensors
@@ -547,9 +537,8 @@ func (af *RFs) AddRF(name string, act, src tensor.Tensor) *RF <span class="cov0"
 
 // Add adds a new act sample to the accumulated data for given named rf
 func (af *RFs) Add(name string, act, src tensor.Tensor, thr float32) error <span class="cov0" title="0">{
-        rf, err := af.RFByNameTry(name)
-        if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
+        rf, err := af.RFByName(name)
+        if errors.Log(err) != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
         <span class="cov0" title="0">rf.Add(act, src, thr)
@@ -2670,7 +2659,7 @@ var (
 
 // Config is the overall config setting function, processing config files
 // and command-line arguments, in the following order:
-//   - Apply any `def:` field tag default values.
+//   - Apply any `default:` field tag default values.
 //   - Look for `--config`, `--cfg`, or `-c` arg, specifying a config file on the command line.
 //   - Fall back on default config file name passed to `Config` function, if arg not found.
 //   - Read any `Include[s]` files in config file in deepest-first (natural) order,
@@ -2738,7 +2727,7 @@ package econfig
 
 import "cogentcore.org/core/base/reflectx"
 
-// SetFromDefaults sets Config values from field tag `def:` values.
+// SetFromDefaults sets Config values from field tag `default:` values.
 // Parsing errors are automatically logged.
 func SetFromDefaults(cfg any) error <span class="cov8" title="1">{
         return reflectx.SetFromDefaultTags(cfg)
@@ -3245,7 +3234,7 @@ func (gui *GUI) ViewActRFs(atf *actrf.RFs) <span class="cov0" title="0">{
                 nm := rf.Name
                 tg := gui.Grid(nm)
                 if tg.Tensor == nil </span><span class="cov0" title="0">{
-                        rf := atf.RFByName(nm)
+                        rf, _ := atf.RFByName(nm)
                         tg.SetTensor(&amp;rf.NormRF)
                 }</span> else<span class="cov0" title="0"> {
                         tg.NeedsRender()
@@ -6163,7 +6152,7 @@ func (pr *NetParams) SetAllSheet(sheetName string) error <span class="cov0" titl
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
-        <span class="cov0" title="0">psheet, err := pr.Params.SheetByNameTry(sheetName)
+        <span class="cov0" title="0">psheet, err := pr.Params.SheetByName(sheetName)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -7454,14 +7443,13 @@ func (cs *Counters) ByScope(tm etime.Times) *Counter <span class="cov0" title="0
         return cs.Counters[tm]
 }</span>
 
-// ByTimeTry returns counter by timescale key -- returns nil, error if not found
-func (cs *Counters) ByTimeTry(tm etime.Times) (*Counter, error) <span class="cov0" title="0">{
+// ByTime returns counter by timescale key. returns nil, error if not found.
+func (cs *Counters) ByTime(tm etime.Times) (*Counter, error) <span class="cov0" title="0">{
         ct, ok := cs.Counters[tm]
         if ok </span><span class="cov0" title="0">{
                 return ct, nil
         }</span>
-        <span class="cov0" title="0">err := fmt.Errorf("env.Counters: scope not found: %s", tm.String())
-        return nil, err</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("env.Counters: scope not found: %s", tm.String())</span>
 }
 
 // Init does Init on all the counters
@@ -8269,7 +8257,7 @@ func (cd *Cond) Validate(rl *Rule, it *Item, rls *Rules) []error <span class="co
                         return []error{fmt.Errorf("Rule: %v Item: %v Rule Condition has empty Rule", rl.Name, it.String())}
                 }</span>
                 <span class="cov8" title="1">if cd.Rule[0] != '\'' </span><span class="cov8" title="1">{
-                        _, err := rls.RuleTry(cd.Rule)
+                        _, err := rls.Rule(cd.Rule)
                         if err != nil </span><span class="cov0" title="0">{
                                 return []error{err}
                         }</span>
@@ -8550,7 +8538,7 @@ func (el *Elem) String() string <span class="cov0" title="0">{
 func (el *Elem) Gen(rl *Rule, rls *Rules) <span class="cov8" title="1">{
         switch el.El </span>{
         case RuleEl:<span class="cov8" title="1">
-                rl := rls.Rule(el.Value)
+                rl, _ := rls.Rule(el.Value)
                 rl.Gen(rls)</span>
         case TokenEl:<span class="cov8" title="1">
                 if rls.Trace </span><span class="cov0" title="0">{
@@ -8564,7 +8552,7 @@ func (el *Elem) Gen(rl *Rule, rls *Rules) <span class="cov8" title="1">{
 func (el *Elem) Validate(it *Item, rl *Rule, rls *Rules) []error <span class="cov8" title="1">{
         switch el.El </span>{
         case RuleEl:<span class="cov8" title="1">
-                _, err := rls.RuleTry(el.Value)
+                _, err := rls.Rule(el.Value)
                 if err != nil </span><span class="cov0" title="0">{
                         return []error{err}
                 }</span>
@@ -9269,18 +9257,13 @@ func (rls *Rules) Init() <span class="cov0" title="0">{
         }</span>
 }
 
-// Rule returns rule of given name (nil if not found)
-func (rls *Rules) Rule(name string) *Rule <span class="cov8" title="1">{
-        return rls.Map[name]
-}</span>
-
-// RuleTry returns rule of given name, and error if not found
-func (rls *Rules) RuleTry(name string) (*Rule, error) <span class="cov8" title="1">{
+// Rule returns rule of given name, and error if not found
+func (rls *Rules) Rule(name string) (*Rule, error) <span class="cov8" title="1">{
         rl, ok := rls.Map[name]
-        if !ok </span><span class="cov0" title="0">{
-                return nil, fmt.Errorf("Rule: %v not found in Rules: %v", name, rls.Name)
+        if ok </span><span class="cov8" title="1">{
+                return rl, nil
         }</span>
-        <span class="cov8" title="1">return rl, nil</span>
+        <span class="cov0" title="0">return nil, fmt.Errorf("Rule: %v not found in Rules: %v", name, rls.Name)</span>
 }
 
 // HasFired returns true if rule of given name has fired
@@ -10969,8 +10952,12 @@ type Manager struct {
 
 // GetLoop returns the Loop associated with an evaluation mode and timescale.
 func (man *Manager) GetLoop(modes etime.Modes, times etime.Times) *Loop <span class="cov8" title="1">{
-        return man.Stacks[modes].Loops[times]
-}</span>
+        st := man.Stacks[modes]
+        if st == nil </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">return st.Loops[times]</span>
+}
 
 // NewManager returns a new initialized manager
 func NewManager() *Manager <span class="cov8" title="1">{
@@ -13257,6 +13244,7 @@ func (nv *NetView) SetNet(net emer.Network) <span class="cov0" title="0">{
         nv.DataMu.Unlock()
         nv.UpdateTree() // need children
         nv.UpdateLayers()
+        nv.Current()
 }</span>
 
 // SetVar sets the variable to view and updates the display
@@ -15467,7 +15455,7 @@ func (ps *Sets) DiffsFirst() string <span class="cov0" title="0">{
 // DiffsWithin reports all the cases where the same param path is being set
 // to different values within given sheet.
 func (ps *Sets) DiffsWithin(sheetName string) string <span class="cov0" title="0">{
-        sht, err := ps.SheetByNameTry(sheetName)
+        sht, err := ps.SheetByName(sheetName)
         if err != nil </span><span class="cov0" title="0">{
                 return err.Error()
         }</span>
@@ -15754,7 +15742,8 @@ import (
         "bytes"
         "encoding/json"
         "fmt"
-        "log"
+
+        "cogentcore.org/core/base/errors"
 )
 
 // HyperValues is a string-value map for storing hyperparameter values
@@ -15789,23 +15778,15 @@ func (hv *HyperValues) CopyFrom(cp HyperValues) <span class="cov8" title="1">{
 // Params. "Min" and "Max" guid the range, and "Sigma" describes a Gaussian.
 type Hypers map[string]HyperValues //types:add
 
-// ParamByNameTry returns given parameter, by name.
-// Returns error if not found.
-func (pr *Hypers) ParamByNameTry(name string) (map[string]string, error) <span class="cov0" title="0">{
+// ParamByName returns given parameter, by name.
+// Returns and logs error if not found.
+func (pr *Hypers) ParamByName(name string) (map[string]string, error) <span class="cov0" title="0">{
         vl, ok := (*pr)[name]
         if !ok </span><span class="cov0" title="0">{
-                err := fmt.Errorf("params.Params: parameter named %v not found", name)
-                log.Println(err)
-                return map[string]string{}, err
+                return vl, errors.Log(fmt.Errorf("params.Params: parameter named %v not found", name))
         }</span>
         <span class="cov0" title="0">return vl, nil</span>
 }
-
-// ParamByName returns given parameter by name (just does the map access)
-// Returns "" if not found -- use Try version for error
-func (pr *Hypers) ParamByName(name string) map[string]string <span class="cov0" title="0">{
-        return (*pr)[name]
-}</span>
 
 // SetByName sets given parameter by name to given value.
 // (just a wrapper around map set function)
@@ -16230,7 +16211,8 @@ package params
 
 import (
         "fmt"
-        "log"
+
+        "cogentcore.org/core/base/errors"
 )
 
 // Params is a name-value map for parameter values that can be applied
@@ -16246,23 +16228,15 @@ import (
 // parameters to.
 type Params map[string]string //types:add
 
-// ParamByNameTry returns given parameter, by name.
-// Returns error if not found.
-func (pr *Params) ParamByNameTry(name string) (string, error) <span class="cov8" title="1">{
+// ParamByName returns given parameter, by name.
+// Returns and logs error if not found.
+func (pr *Params) ParamByName(name string) (string, error) <span class="cov8" title="1">{
         vl, ok := (*pr)[name]
         if !ok </span><span class="cov0" title="0">{
-                err := fmt.Errorf("params.Params: parameter named %v not found", name)
-                log.Println(err)
-                return "", err
+                return "", errors.Log(fmt.Errorf("params.Params: parameter named %v not found", name))
         }</span>
         <span class="cov8" title="1">return vl, nil</span>
 }
-
-// ParamByName returns given parameter by name (just does the map access)
-// Returns "" if not found -- use Try version for error
-func (pr *Params) ParamByName(name string) string <span class="cov0" title="0">{
-        return (*pr)[name]
-}</span>
 
 // SetByName sets given parameter by name to given value.
 // (just a wrapper around map set function)
@@ -16308,7 +16282,7 @@ func (sl *Sel) SetString(param string, val string) <span class="cov8" title="1">
 
 // ParamVal returns the value of given parameter
 func (sl *Sel) ParamValue(param string) (string, error) <span class="cov8" title="1">{
-        return sl.Params.ParamByNameTry(param)
+        return sl.Params.ParamByName(param)
 }</span>
 
 ///////////////////////////////////////////////////////////////////////
@@ -16337,32 +16311,20 @@ func (sh *Sheet) ElemLabel(idx int) string <span class="cov0" title="0">{
         return (*sh)[idx].Sel
 }</span>
 
-// SelByNameTry returns given selector within the Sheet, by Name.
-// Returns nil and error if not found.
-func (sh *Sheet) SelByNameTry(sel string) (*Sel, error) <span class="cov8" title="1">{
-        sl := sh.SelByName(sel)
-        if sl == nil </span><span class="cov8" title="1">{
-                err := fmt.Errorf("params.Sheet: Sel named %v not found", sel)
-                log.Println(err)
-                return nil, err
-        }</span>
-        <span class="cov8" title="1">return sl, nil</span>
-}
-
 // SelByName returns given selector within the Sheet, by Name.
-// Returns nil if not found -- use Try version for error
-func (sh *Sheet) SelByName(sel string) *Sel <span class="cov8" title="1">{
+// Returns and logs error if not found.
+func (sh *Sheet) SelByName(sel string) (*Sel, error) <span class="cov8" title="1">{
         for _, sl := range *sh </span><span class="cov8" title="1">{
                 if sl.Sel == sel </span><span class="cov8" title="1">{
-                        return sl
+                        return sl, nil
                 }</span>
         }
-        <span class="cov8" title="1">return nil</span>
+        <span class="cov8" title="1">return nil, errors.Log(fmt.Errorf("params.Sheet: Sel named %v not found", sel))</span>
 }
 
 // SetFloat sets the value of given parameter, in selection sel
 func (sh *Sheet) SetFloat(sel, param string, val float64) error <span class="cov8" title="1">{
-        sp, err := sh.SelByNameTry(sel)
+        sp, err := sh.SelByName(sel)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -16372,7 +16334,7 @@ func (sh *Sheet) SetFloat(sel, param string, val float64) error <span class="cov
 
 // SetString sets the value of given parameter, in selection sel
 func (sh *Sheet) SetString(sel, param string, val string) error <span class="cov8" title="1">{
-        sp, err := sh.SelByNameTry(sel)
+        sp, err := sh.SelByName(sel)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -16382,7 +16344,7 @@ func (sh *Sheet) SetString(sel, param string, val string) error <span class="cov
 
 // ParamVal returns the value of given parameter, in selection sel
 func (sh *Sheet) ParamValue(sel, param string) (string, error) <span class="cov8" title="1">{
-        sp, err := sh.SelByNameTry(sel)
+        sp, err := sh.SelByName(sel)
         if err != nil </span><span class="cov8" title="1">{
                 return "", err
         }</span>
@@ -16397,28 +16359,20 @@ func (sh *Sheet) ParamValue(sel, param string) (string, error) <span class="cov8
 // and different such configurations can be chosen by name to apply as desired.
 type Sets map[string]*Sheet //git:add
 
-// SheetByNameTry tries to find given set by name, and returns error
-// if not found (also logs the error)
-func (ps *Sets) SheetByNameTry(name string) (*Sheet, error) <span class="cov8" title="1">{
+// SheetByName tries to find given set by name.
+// Returns and logs error if not found.
+func (ps *Sets) SheetByName(name string) (*Sheet, error) <span class="cov8" title="1">{
         st, ok := (*ps)[name]
         if ok </span><span class="cov8" title="1">{
                 return st, nil
         }</span>
-        <span class="cov8" title="1">err := fmt.Errorf("params.Sets: Param Sheet named %s not found", name)
-        log.Println(err)
-        return nil, err</span>
+        <span class="cov8" title="1">return nil, errors.Log(fmt.Errorf("params.Sets: Param Sheet named %s not found", name))</span>
 }
-
-// SheetByName returns given sheet by name -- for use when confident
-// that it exists, as a nil will return if not found with no error
-func (ps *Sets) SheetByName(name string) *Sheet <span class="cov0" title="0">{
-        return (*ps)[name]
-}</span>
 
 // SetFloat sets the value of given parameter, in selection sel,
 // in sheet and set.
 func (ps *Sets) SetFloat(sheet, sel, param string, val float64) error <span class="cov8" title="1">{
-        sp, err := ps.SheetByNameTry(sheet)
+        sp, err := ps.SheetByName(sheet)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -16428,7 +16382,7 @@ func (ps *Sets) SetFloat(sheet, sel, param string, val float64) error <span clas
 // SetString sets the value of given parameter, in selection sel,
 // in sheet and set.  Returns error if anything is not found.
 func (ps *Sets) SetString(sheet, sel, param string, val string) error <span class="cov8" title="1">{
-        sp, err := ps.SheetByNameTry(sheet)
+        sp, err := ps.SheetByName(sheet)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -16438,7 +16392,7 @@ func (ps *Sets) SetString(sheet, sel, param string, val string) error <span clas
 // ParamVal returns the value of given parameter, in selection sel,
 // in sheet and set.  Returns error if anything is not found.
 func (ps *Sets) ParamValue(sheet, sel, param string) (string, error) <span class="cov8" title="1">{
-        sp, err := ps.SheetByNameTry(sheet)
+        sp, err := ps.SheetByName(sheet)
         if err != nil </span><span class="cov8" title="1">{
                 return "", err
         }</span>
@@ -16855,6 +16809,7 @@ import (
         "log"
         "math"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/tensor"
         "cogentcore.org/core/tensor/stats/stats"
 )
@@ -16863,14 +16818,12 @@ import (
 // larger patterns by mixing together.
 type Vocab map[string]*tensor.Float32
 
-// ByNameTry looks for vocabulary item of given name, and returns
-// (and logs) error message if not found
-func (vc Vocab) ByNameTry(name string) (*tensor.Float32, error) <span class="cov8" title="1">{
+// ByName looks for vocabulary item of given name, and returns
+// (and logs) error message if not found.
+func (vc Vocab) ByName(name string) (*tensor.Float32, error) <span class="cov8" title="1">{
         tsr, ok := vc[name]
         if !ok </span><span class="cov0" title="0">{
-                err := fmt.Errorf("Vocabulary item named: %s not found", name)
-                log.Println(err)
-                return nil, err
+                return nil, errors.Log(fmt.Errorf("Vocabulary item named: %s not found", name))
         }</span>
         <span class="cov8" title="1">return tsr, nil</span>
 }
@@ -16925,7 +16878,7 @@ func AddVocabPermutedBinary(mp Vocab, name string, rows, poolY, poolX int, pctAc
 
 // AddVocabClone clones an existing pool in the vocabulary to make a new one.
 func AddVocabClone(mp Vocab, name string, copyFrom string) (*tensor.Float32, error) <span class="cov8" title="1">{
-        cp, err := mp.ByNameTry(copyFrom)
+        cp, err := mp.ByName(copyFrom)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -16937,7 +16890,7 @@ func AddVocabClone(mp Vocab, name string, copyFrom string) (*tensor.Float32, err
 // AddVocabRepeat adds a repeated pool to the vocabulary,
 // copying from given row in existing vocabulary item .
 func AddVocabRepeat(mp Vocab, name string, rows int, copyFrom string, copyRow int) (*tensor.Float32, error) <span class="cov8" title="1">{
-        origItem, err := mp.ByNameTry(copyFrom)
+        origItem, err := mp.ByName(copyFrom)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
@@ -16961,7 +16914,7 @@ func AddVocabRepeat(mp Vocab, name string, rows int, copyFrom string, copyRow in
 // The current row patterns are generated by taking the previous row
 // pattern and flipping pctDrift percent of active bits (min of 1 bit).
 func AddVocabDrift(mp Vocab, name string, rows int, pctDrift float32, copyFrom string, copyRow int) (*tensor.Float32, error) <span class="cov8" title="1">{
-        cp, err := mp.ByNameTry(copyFrom)
+        cp, err := mp.ByName(copyFrom)
         if err != nil </span><span class="cov0" title="0">{
                 return nil, err
         }</span>
