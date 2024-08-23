@@ -3591,6 +3591,15 @@ func (gui *GUI) AddPlots(title string, lg *elog.Logs) <span class="cov0" title="
         }
 }
 
+// AddMiscPlotTab adds a misc (non log-generated) plot with a new
+// tab and plot of given name.
+func (gui *GUI) AddMiscPlotTab(name string) *plotcore.PlotEditor <span class="cov0" title="0">{
+        tab := gui.Tabs.NewTab(name)
+        plt := plotcore.NewSubPlot(tab)
+        gui.SetPlotByName(name, plt)
+        return plt
+}</span>
+
 func ConfigPlotFromLog(title string, plt *plotcore.PlotEditor, lg *elog.Logs, key etime.ScopeKey) <span class="cov0" title="0">{
         _, times := key.ModesAndTimes()
         time := times[0]
@@ -3640,13 +3649,23 @@ func (gui *GUI) PlotScope(scope etime.ScopeKey) *plotcore.PlotEditor <span class
         <span class="cov0" title="0">return plot</span>
 }
 
-// SetPlot stores given plot in Plots map
+// PlotByName returns a misc plot by name (instead of scope key).
+func (gui *GUI) PlotByName(name string) *plotcore.PlotEditor <span class="cov0" title="0">{
+        return gui.PlotScope(etime.ScopeKey(name))
+}</span>
+
+// SetPlot stores given plot in Plots map.
 func (gui *GUI) SetPlot(scope etime.ScopeKey, plt *plotcore.PlotEditor) <span class="cov0" title="0">{
         if gui.Plots == nil </span><span class="cov0" title="0">{
                 gui.Plots = make(map[etime.ScopeKey]*plotcore.PlotEditor)
         }</span>
         <span class="cov0" title="0">gui.Plots[scope] = plt</span>
 }
+
+// SetPlotByName stores given misc plot by name (instead of scope key) in Plots map.
+func (gui *GUI) SetPlotByName(name string, plt *plotcore.PlotEditor) <span class="cov0" title="0">{
+        gui.SetPlot(etime.ScopeKey(name), plt)
+}</span>
 
 // UpdatePlot updates plot for given mode, time scope.
 // This version should be called in the GUI event loop, e.g., for direct
@@ -5162,7 +5181,7 @@ func (lg *Logs) AddLayerTensorItems(net emer.Network, varNm string, mode etime.M
                         lg.AddItem(&amp;Item{
                                 Name:      itmNm,
                                 Type:      reflect.Float32,
-                                CellShape: cly.AsEmer().SampleShape.Sizes,
+                                CellShape: cly.AsEmer().GetSampleShape().Sizes,
                                 FixMin:    true,
                                 Range:     minmax.F32{Max: 1},
                                 Write: WriteMap{
@@ -7060,6 +7079,7 @@ import (
         "compress/gzip"
         "fmt"
         "io"
+        "io/fs"
         "log"
         "os"
         "path/filepath"
@@ -7104,6 +7124,30 @@ func (nt *NetworkBase) OpenWeightsJSON(filename core.Filename) error <span class
                 return err
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(string(filename))
+        if ext == ".gz" </span><span class="cov0" title="0">{
+                gzr, err := gzip.NewReader(fp)
+                defer gzr.Close()
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Println(err)
+                        return err
+                }</span>
+                <span class="cov0" title="0">return nt.ReadWeightsJSON(gzr)</span>
+        } else<span class="cov0" title="0"> {
+                return nt.ReadWeightsJSON(bufio.NewReader(fp))
+        }</span>
+}
+
+// OpenWeightsFS opens network weights (and any other state that adapts with learning)
+// from a JSON-formatted file, in filesystem.
+// If filename has .gz extension, then file is gzip uncompressed.
+func (nt *NetworkBase) OpenWeightsFS(fsys fs.FS, filename string) error <span class="cov0" title="0">{
+        fp, err := fsys.Open(filename)
+        defer fp.Close()
+        if err != nil </span><span class="cov0" title="0">{
+                log.Println(err)
+                return err
+        }</span>
+        <span class="cov0" title="0">ext := filepath.Ext(filename)
         if ext == ".gz" </span><span class="cov0" title="0">{
                 gzr, err := gzip.NewReader(fp)
                 defer gzr.Close()
@@ -13703,7 +13747,6 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                 txt.NetView = nv
                 txt.SetText(ly.StyleName())
                 txt.Pose.Scale = math32.Vector3Scalar(nv.Params.LayNmSize).Div(lg.Pose.Scale)
-                txt.Pose.RotateOnAxis(0, 1, 0, 180)
                 txt.Styles.Background = colors.Uniform(colors.Transparent)
                 txt.Styles.Text.Align = styles.Start
                 txt.Styles.Text.AlignV = styles.Start</span>
