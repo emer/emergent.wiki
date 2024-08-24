@@ -3939,7 +3939,6 @@ package elog
 
 import (
         "fmt"
-        "log"
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/tensor"
@@ -4085,14 +4084,13 @@ func (ctx *Context) SetAggItem(mode etime.Modes, time etime.Times, itemNm string
 // returns aggregated value(s).
 func (ctx *Context) SetAggItemScope(scope etime.ScopeKey, itemNm string, ag stats.Stats) []float64 <span class="cov0" title="0">{
         ix := ctx.Logs.IndexViewScope(scope)
-        vals := stats.StatColumn(ix, itemNm, ag)
-        if len(vals) == 0 </span><span class="cov0" title="0">{
-                fmt.Printf("elog.Context SetAggItemScope for item: %s in scope: %s -- could not aggregate item: %s from scope: %s -- check names\n", ctx.Item.Name, ctx.Scope, itemNm, scope)
+        vals, err := stats.StatColumn(ix, itemNm, ag)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Printf("elog.Context SetAggItemScope for item: %s in scope: %s: could not aggregate item: %s from scope: %s: %s\n", ctx.Item.Name, ctx.Scope, itemNm, scope, err.Error())
                 return nil
         }</span>
-        <span class="cov0" title="0">cl, err := ctx.Table.ColumnByNameTry(ctx.Item.Name)
-        if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
+        <span class="cov0" title="0">cl, err := ctx.Table.ColumnByName(ctx.Item.Name)
+        if errors.Log(err) != nil </span><span class="cov0" title="0">{
                 return vals
         }</span>
         <span class="cov0" title="0">if cl.NumDims() &gt; 1 </span><span class="cov0" title="0">{
@@ -4161,7 +4159,7 @@ func (ctx *Context) ItemColTensor(mode etime.Modes, time etime.Times, itemNm str
 // in log for given scope.
 func (ctx *Context) ItemColTensorScope(scope etime.ScopeKey, itemNm string) tensor.Tensor <span class="cov0" title="0">{
         dt := ctx.Logs.TableScope(scope)
-        return dt.ColumnByName(itemNm)
+        return errors.Log1(dt.ColumnByName(itemNm))
 }</span>
 
 ///////////////////////////////////////////////////
@@ -4213,7 +4211,7 @@ func (ctx *Context) SetLayerSampleTensor(layNm, unitVar string) *tensor.Float32 
 // Column must be tensor.Float32
 func (ctx *Context) ClosestPat(layNm, unitVar string, pats *table.Table, colnm, namecol string) (int, float32, string) <span class="cov0" title="0">{
         tsr := ctx.SetLayerTensor(layNm, unitVar)
-        col := pats.ColumnByName(colnm)
+        col := errors.Log1(pats.ColumnByName(colnm))
         // note: requires Increasing metric so using Inv
         row, cor := metric.ClosestRow32(tsr, col.(*tensor.Float32), metric.InvCorrelation32)
         cor = 1 - cor // convert back to correl
@@ -7652,6 +7650,7 @@ import (
         "log"
         "math/rand"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/randx"
         "cogentcore.org/core/tensor"
         "cogentcore.org/core/tensor/table"
@@ -7758,7 +7757,7 @@ func (ft *FixedTable) Row() int <span class="cov0" title="0">{
 }
 
 func (ft *FixedTable) SetTrialName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.NameCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.NameCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.TrialName.Set(nms.String1D(rw))
@@ -7767,7 +7766,7 @@ func (ft *FixedTable) SetTrialName() <span class="cov0" title="0">{
 }
 
 func (ft *FixedTable) SetGroupName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.GroupCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.GroupCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.GroupName.Set(nms.String1D(rw))
@@ -7811,6 +7810,7 @@ import (
         "log"
         "math"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/randx"
         "cogentcore.org/core/tensor"
         "cogentcore.org/core/tensor/table"
@@ -7872,7 +7872,7 @@ func (ft *FreqTable) Validate() error <span class="cov0" title="0">{
         <span class="cov0" title="0">if ft.Table.Table.NumColumns() == 0 </span><span class="cov0" title="0">{
                 return fmt.Errorf("env.FreqTable: %v Table has no columns -- Outputs will be invalid", ft.Name)
         }</span>
-        <span class="cov0" title="0">_, err := ft.Table.Table.ColumnByNameTry(ft.FreqCol)
+        <span class="cov0" title="0">_, err := ft.Table.Table.ColumnByName(ft.FreqCol)
         if err != nil </span><span class="cov0" title="0">{
                 return err
         }</span>
@@ -7909,7 +7909,7 @@ func (ft *FreqTable) Sample() <span class="cov0" title="0">{
         }</span> else<span class="cov0" title="0"> {
                 ft.Order = ft.Order[:0]
         }</span>
-        <span class="cov0" title="0">frqs := ft.Table.Table.ColumnByName(ft.FreqCol)
+        <span class="cov0" title="0">frqs := errors.Log1(ft.Table.Table.ColumnByName(ft.FreqCol))
 
         for ri := 0; ri &lt; np; ri++ </span><span class="cov0" title="0">{
                 ti := ft.Table.Indexes[ri]
@@ -7940,7 +7940,7 @@ func (ft *FreqTable) Row() int <span class="cov0" title="0">{
 }</span>
 
 func (ft *FreqTable) SetTrialName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.NameCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.NameCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.TrialName.Set(nms.String1D(rw))
@@ -7949,7 +7949,7 @@ func (ft *FreqTable) SetTrialName() <span class="cov0" title="0">{
 }
 
 func (ft *FreqTable) SetGroupName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.GroupCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.GroupCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.GroupName.Set(nms.String1D(rw))
@@ -7994,6 +7994,7 @@ import (
         "log"
         "math/rand"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/randx"
         "cogentcore.org/core/tensor"
         "cogentcore.org/core/tensor/table"
@@ -8098,7 +8099,7 @@ func (ft *MPIFixedTable) Row() int <span class="cov0" title="0">{
 }
 
 func (ft *MPIFixedTable) SetTrialName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.NameCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.NameCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.TrialName.Set(nms.String1D(rw))
@@ -8107,7 +8108,7 @@ func (ft *MPIFixedTable) SetTrialName() <span class="cov0" title="0">{
 }
 
 func (ft *MPIFixedTable) SetGroupName() <span class="cov0" title="0">{
-        if nms := ft.Table.Table.ColumnByName(ft.GroupCol); nms != nil </span><span class="cov0" title="0">{
+        if nms := errors.Ignore1(ft.Table.Table.ColumnByName(ft.GroupCol)); nms != nil </span><span class="cov0" title="0">{
                 rw := ft.Row()
                 if rw &gt;= 0 &amp;&amp; rw &lt; nms.Len() </span><span class="cov0" title="0">{
                         ft.GroupName.Set(nms.String1D(rw))
@@ -9564,7 +9565,7 @@ func (st *Stats) LayerVarsCorrelRep(net emer.Network, layNm, unitVarA, unitVarB 
 // di is a data parallel index di, for networks capable of processing input patterns in parallel.
 func (st *Stats) ClosestPat(net emer.Network, layNm, unitVar string, di int, pats *table.Table, colnm, namecol string) (int, float32, string) <span class="cov0" title="0">{
         tsr := st.SetLayerTensor(net, layNm, unitVar, di)
-        col := pats.ColumnByName(colnm)
+        col := errors.Log1(pats.ColumnByName(colnm))
         // note: requires Increasing metric so using Inv
         row, cor := metric.ClosestRow32(tsr, col.(*tensor.Float32), metric.InvCorrelation32)
         cor = 1 - cor // convert back to correl
@@ -11607,20 +11608,13 @@ func (sw *Scene) Init() <span class="cov0" title="0">{
 
 func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
         pos := e.Pos().Sub(sw.Geom.ContentBBox.Min)
-        ns := xyz.NodesUnderPoint(sw.SceneXYZ(), pos)
-        for _, n := range ns </span><span class="cov0" title="0">{
-                ln, ok := n.(*LayName)
-                if ok </span><span class="cov0" title="0">{
-                        lay, _ := ln.NetView.Net.AsEmer().EmerLayerByName(ln.Text)
-                        if lay != nil </span><span class="cov0" title="0">{
-                                FormDialog(sw, lay, "Layer: "+lay.StyleName())
-                        }</span>
-                        <span class="cov0" title="0">e.SetHandled()
-                        return</span>
-                }
-        }
-
-        <span class="cov0" title="0">lay, _, _, unIndex := sw.LayerUnitAtPoint(e.Pos())
+        lay := sw.LayerLabelAtPoint(pos)
+        if lay != nil </span><span class="cov0" title="0">{
+                FormDialog(sw, lay, "Layer: "+lay.StyleName())
+                e.SetHandled()
+                return
+        }</span>
+        <span class="cov0" title="0">lay, _, _, unIndex := sw.LayerUnitAtPoint(pos)
         if lay == nil </span><span class="cov0" title="0">{
                 return
         }</span>
@@ -11635,8 +11629,18 @@ func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span clas
         if pos == image.Pt(-1, -1) </span><span class="cov0" title="0">{
                 return "_", image.Point{}
         }</span>
+        <span class="cov0" title="0">lpos := pos.Sub(sw.Geom.ContentBBox.Min)
+        lay := sw.LayerLabelAtPoint(lpos)
+        if lay != nil </span><span class="cov0" title="0">{
+                le := lay.AsEmer()
+                tt := "[Click to edit]"
+                if le.Info != "" </span><span class="cov0" title="0">{
+                        tt += " " + le.Info
+                }</span>
+                <span class="cov0" title="0">return tt, pos</span>
+        }
 
-        <span class="cov0" title="0">lay, lx, ly, _ := sw.LayerUnitAtPoint(pos)
+        <span class="cov0" title="0">lay, lx, ly, _ := sw.LayerUnitAtPoint(lpos)
         if lay == nil </span><span class="cov0" title="0">{
                 return "", pos
         }</span>
@@ -11669,8 +11673,21 @@ func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span clas
         <span class="cov0" title="0">return tt, pos</span>
 }
 
+func (sw *Scene) LayerLabelAtPoint(pos image.Point) emer.Layer <span class="cov0" title="0">{
+        ns := xyz.NodesUnderPoint(sw.SceneXYZ(), pos)
+        for _, n := range ns </span><span class="cov0" title="0">{
+                ln, ok := n.(*LayName)
+                if ok </span><span class="cov0" title="0">{
+                        lay, _ := ln.NetView.Net.AsEmer().EmerLayerByName(ln.Text)
+                        if lay != nil </span><span class="cov0" title="0">{
+                                return lay
+                        }</span>
+                }
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
 func (sw *Scene) LayerUnitAtPoint(pos image.Point) (lay emer.Layer, lx, ly, unIndex int) <span class="cov0" title="0">{
-        pos = pos.Sub(sw.Geom.ContentBBox.Min)
         sc := sw.SceneXYZ()
         laysGpi := sc.ChildByName("Layers", 0)
         if laysGpi == nil </span><span class="cov0" title="0">{
@@ -13149,6 +13166,7 @@ import (
         "sync"
         "time"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/colors"
         "cogentcore.org/core/colors/colormap"
         "cogentcore.org/core/core"
@@ -13696,7 +13714,7 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
         <span class="cov0" title="0">if !tree.Update(laysGp, layConfig) </span><span class="cov0" title="0">{
                 for li := range laysGp.Children </span><span class="cov0" title="0">{
                         ly := nv.Net.EmerLayer(li)
-                        lmesh := se.MeshByName(ly.StyleName())
+                        lmesh := errors.Log1(se.MeshByName(ly.StyleName()))
                         se.SetMesh(lmesh) // does update
                 }</span>
                 <span class="cov0" title="0">return</span>
@@ -13715,7 +13733,7 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
         for li, lgi := range laysGp.Children </span><span class="cov0" title="0">{
                 ly := nv.Net.EmerLayer(li)
                 lb := ly.AsEmer()
-                lmesh := se.MeshByName(ly.StyleName())
+                lmesh, _ := se.MeshByName(ly.StyleName())
                 if lmesh == nil </span><span class="cov0" title="0">{
                         NewLayMesh(se, nv, ly)
                 }</span> else<span class="cov0" title="0"> {
@@ -16743,6 +16761,7 @@ import (
         "log"
         "reflect"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/tensor/table"
 )
 
@@ -16761,9 +16780,9 @@ func InitPats(dt *table.Table, name, desc, inputName, outputName string, listSiz
 // poolSource order: left right, bottom up
 func MixPats(dt *table.Table, mp Vocab, colName string, poolSource []string) error <span class="cov8" title="1">{
         name := dt.MetaData["name"]
-        listSize := dt.ColumnByName(colName).Shape().Sizes[0]
-        ySize := dt.ColumnByName(colName).Shape().Sizes[1]
-        xSize := dt.ColumnByName(colName).Shape().Sizes[2]
+        listSize := errors.Log1(dt.ColumnByName(colName)).Shape().Sizes[0]
+        ySize := errors.Log1(dt.ColumnByName(colName)).Shape().Sizes[1]
+        xSize := errors.Log1(dt.ColumnByName(colName)).Shape().Sizes[2]
         for row := 0; row &lt; listSize; row++ </span><span class="cov8" title="1">{
                 dt.SetString("Name", row, fmt.Sprint(name, row))
                 npool := 0
@@ -16799,8 +16818,8 @@ func MixPats(dt *table.Table, mp Vocab, colName string, poolSource []string) err
 func MixPatsN(dt *table.Table, mp Vocab, colName string, poolSource []string, targRow, vocabStart, vocabN int) error <span class="cov0" title="0">{
         name := dt.MetaData["name"]
         _ = name
-        ySize := dt.ColumnByName(colName).Shape().Sizes[1]
-        xSize := dt.ColumnByName(colName).Shape().Sizes[2]
+        ySize := errors.Log1(dt.ColumnByName(colName)).Shape().Sizes[1]
+        xSize := errors.Log1(dt.ColumnByName(colName)).Shape().Sizes[2]
         for ri := 0; ri &lt; vocabN; ri++ </span><span class="cov0" title="0">{
                 row := targRow + ri
                 vocIndex := vocabStart + ri
