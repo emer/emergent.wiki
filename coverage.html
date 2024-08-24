@@ -6395,6 +6395,14 @@ import (
         "github.com/emer/emergent/v2/relpos"
 )
 
+// VarCategory represents one category of unit, synapse variables.
+type VarCategory struct {
+        // Category name.
+        Cat string
+        // Description of the category, used as a tooltip.
+        Desc string
+}
+
 // Network defines the minimal interface for a neural network,
 // used for managing the structural elements of a network,
 // and for visualization, I/O, etc.
@@ -6456,13 +6464,21 @@ type Network interface {
         // and the value gives a space-separated list of
         // go-tag-style properties for that variable.
         // The NetView recognizes the following properties:
-        // range:"##" = +- range around 0 for default display scaling
-        // min:"##" max:"##" = min, max display range
-        // auto-scale:"+" or "-" = use automatic scaling instead of fixed range or not.
-        // zeroctr:"+" or "-" = control whether zero-centering is used
-        // desc:"txt" tooltip description of the variable
-        // Note: this is typically a global list so do not modify!
+        //        - range:"##" = +- range around 0 for default display scaling
+        //        - min:"##" max:"##" = min, max display range
+        //        - auto-scale:"+" or "-" = use automatic scaling instead of fixed range or not.
+        //        - zeroctr:"+" or "-" = control whether zero-centering is used
+        //        - desc:"txt" tooltip description of the variable
+        //        - cat:"cat" variable category, for category tabs
         UnitVarProps() map[string]string
+
+        // VarCategories is a list of unit &amp; synapse variable categories,
+        // which organizes the variables into separate tabs in the network view.
+        // Using categories results in a more compact display and makes it easier
+        // to find variables.
+        // Set the 'cat' property in the UnitVarProps, SynVarProps for each variable.
+        // If no categories returned, the default is Unit, Wt.
+        VarCategories() []VarCategory
 
         // SynVarNames returns the names of all the variables
         // on the synapses in this network.
@@ -13161,6 +13177,7 @@ import (
         "fmt"
         "image/color"
         "log"
+        "log/slog"
         "reflect"
         "strings"
         "sync"
@@ -13258,17 +13275,8 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
                         s.Direction = styles.Row
                         s.Grow.Set(1, 1)
                 }</span>)
-                <span class="cov0" title="0">tree.AddChildAt(w, "vars", func(w *core.Frame) </span><span class="cov0" title="0">{
-                        w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
-                                s.Display = styles.Grid
-                                s.Columns = nv.Params.NVarCols
-                                s.Grow.Set(0, 1)
-                                s.Overflow.Y = styles.OverflowAuto
-                                s.Background = colors.Scheme.SurfaceContainerLow
-                        }</span>)
-                        <span class="cov0" title="0">w.Maker(nv.makeVars)</span>
-                })
-                <span class="cov0" title="0">tree.AddChildAt(w, "scene", func(w *Scene) </span><span class="cov0" title="0">{
+                <span class="cov0" title="0">nv.makeVars(w)
+                tree.AddChildAt(w, "scene", func(w *Scene) </span><span class="cov0" title="0">{
                         w.NetView = nv
                         se := w.SceneXYZ()
                         nv.ViewDefaults(se)
@@ -13279,7 +13287,7 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
         <span class="cov0" title="0">tree.AddChildAt(nv, "counters", func(w *core.Text) </span><span class="cov0" title="0">{
                 w.SetText("Counters: " + strings.Repeat(" ", 200)).
                         Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
-                                s.Min.X.Ch(200)
+                                s.Grow.Set(1, 0)
                         }</span>)
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
                         if w.Text != nv.CurCtrs &amp;&amp; nv.CurCtrs != "" </span><span class="cov0" title="0">{
@@ -13489,8 +13497,8 @@ func (nv *NetView) SceneXYZ() *xyz.Scene <span class="cov0" title="0">{
         return nv.SceneWidget().SceneXYZ()
 }</span>
 
-func (nv *NetView) VarsFrame() *core.Frame <span class="cov0" title="0">{
-        return nv.NetFrame().ChildByName("vars", 0).(*core.Frame)
+func (nv *NetView) VarsFrame() *core.Tabs <span class="cov0" title="0">{
+        return nv.NetFrame().ChildByName("vars", 0).(*core.Tabs)
 }</span>
 
 // SetCounters sets the counters widget view display at bottom of netview
@@ -13604,13 +13612,13 @@ func (nv *NetView) NetVarsList(net emer.Network, layEven bool) (nvars, synvars [
         <span class="cov0" title="0">unvars := net.UnitVarNames()
         synvars = net.SynVarNames()
         ulen := len(unvars)
-        ncols := NVarCols // nv.Params.NVarCols
-        nr := ulen % ncols
-        if layEven &amp;&amp; nr != 0 </span><span class="cov0" title="0">{ // make it an even number
-                ulen += ncols - nr
-        }</span>
+        // ncols := NVarCols // nv.Params.NVarCols
+        // nr := ulen % ncols
+        // if layEven &amp;&amp; nr != 0 { // make it an even number
+        //         ulen += ncols - nr
+        // }
 
-        <span class="cov0" title="0">tlen := ulen + 2*len(synvars)
+        tlen := ulen + 2*len(synvars)
         nvars = make([]string, tlen)
         copy(nvars, unvars)
         st := ulen
@@ -13655,36 +13663,73 @@ func (nv *NetView) VarsListUpdate() <span class="cov0" title="0">{
 }
 
 // makeVars configures the variables
-func (nv *NetView) makeVars(p *tree.Plan) <span class="cov0" title="0">{
+func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
         nv.VarsListUpdate()
         if nv.Net == nil </span><span class="cov0" title="0">{
                 return
         }</span>
         <span class="cov0" title="0">unprops := nv.Net.UnitVarProps()
         pathprops := nv.Net.SynVarProps()
-        for _, vn := range nv.Vars </span><span class="cov0" title="0">{
-                tree.AddAt(p, vn, func(w *core.Button) </span><span class="cov0" title="0">{
-                        w.SetText(vn).SetType(core.ButtonAction)
+        cats := nv.Net.VarCategories()
+        if len(cats) == 0 </span><span class="cov0" title="0">{
+                cats = []emer.VarCategory{
+                        {"Unit", "unit variables"},
+                        {"Wt", "connection weight variables"},
+                }
+        }</span>
+        <span class="cov0" title="0">tree.AddChildAt(netframe, "vars", func(w *core.Tabs) </span><span class="cov0" title="0">{
+                w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                        s.Grow.Set(0, 1)
+                        s.Overflow.Y = styles.OverflowAuto
+                }</span>)
+                <span class="cov0" title="0">tabs := make(map[string]*core.Frame)
+                for _, ct := range cats </span><span class="cov0" title="0">{
+                        tf := w.NewTab(ct.Cat)
+                        // todo: no way to set tooltip!?
+                        tabs[ct.Cat] = tf
+                        tf.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                                s.Display = styles.Grid
+                                s.Columns = nv.Params.NVarCols
+                                s.Grow.Set(1, 1)
+                                s.Overflow.Y = styles.OverflowAuto
+                                s.Background = colors.Scheme.SurfaceContainerLow
+                        }</span>)
+                }
+                <span class="cov0" title="0">for _, vn := range nv.Vars </span><span class="cov0" title="0">{
+                        cat := ""
                         pstr := ""
+                        desc := ""
                         if strings.HasPrefix(vn, "r.") || strings.HasPrefix(vn, "s.") </span><span class="cov0" title="0">{
                                 pstr = pathprops[vn[2:]]
+                                cat = "Wt" // default
                         }</span> else<span class="cov0" title="0"> {
                                 pstr = unprops[vn]
+                                cat = "Unit"
                         }</span>
                         <span class="cov0" title="0">if pstr != "" </span><span class="cov0" title="0">{
                                 rstr := reflect.StructTag(pstr)
-                                if desc, ok := rstr.Lookup("desc"); ok </span><span class="cov0" title="0">{
-                                        w.Tooltip = vn + ": " + desc
-                                }</span>
-                        }
-                        <span class="cov0" title="0">w.OnClick(func(e events.Event) </span><span class="cov0" title="0">{
+                                desc = rstr.Get("desc")
+                                cat = rstr.Get("cat")
+                        }</span>
+                        <span class="cov0" title="0">tf, ok := tabs[cat]
+                        if !ok </span><span class="cov0" title="0">{
+                                slog.Error("emergent.NetView UnitVarProps 'cat' name not found in VarCategories list", "cat", cat, "variable", vn)
+                                cat = cats[0].Cat
+                                tf = tabs[cat]
+                        }</span>
+                        <span class="cov0" title="0">w := core.NewButton(tf).SetText(vn)
+                        if desc != "" </span><span class="cov0" title="0">{
+                                w.Tooltip = vn + ": " + desc
+                        }</span>
+                        <span class="cov0" title="0">w.SetText(vn).SetType(core.ButtonAction)
+                        w.OnClick(func(e events.Event) </span><span class="cov0" title="0">{
                                 nv.SetVar(vn)
                         }</span>)
                         <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
                                 w.SetSelected(w.Text == nv.Var)
                         }</span>)
-                })
-        }
+                }
+        })
 }
 
 // UpdateLayers updates the layer display with any structural or
