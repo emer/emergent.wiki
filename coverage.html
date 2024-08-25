@@ -3222,7 +3222,7 @@ func (gui *GUI) SaveActRFGrid(tg *tensorcore.TensorGrid, name string) <span clas
 func (gui *GUI) AddActRFGridTabs(arfs *actrf.RFs) <span class="cov0" title="0">{
         for _, rf := range arfs.RFs </span><span class="cov0" title="0">{
                 nm := rf.Name
-                tf := gui.Tabs.NewTab(nm)
+                tf, _ := gui.Tabs.NewTab(nm)
                 tg := tensorcore.NewTensorGrid(tf)
                 gui.SaveActRFGrid(tg, nm)
         }</span>
@@ -3361,7 +3361,7 @@ func (gui *GUI) MakeBody(sim any, appname, title, about string) <span class="cov
 
 // AddNetView adds NetView in tab with given name
 func (gui *GUI) AddNetView(tabName string) *netview.NetView <span class="cov0" title="0">{
-        nvt := gui.Tabs.NewTab(tabName)
+        nvt, _ := gui.Tabs.NewTab(tabName)
         nv := netview.NewNetView(nvt)
         nv.Var = "Act"
         return nv
@@ -3594,7 +3594,7 @@ func (gui *GUI) AddPlots(title string, lg *elog.Logs) <span class="cov0" title="
 // AddMiscPlotTab adds a misc (non log-generated) plot with a new
 // tab and plot of given name.
 func (gui *GUI) AddMiscPlotTab(name string) *plotcore.PlotEditor <span class="cov0" title="0">{
-        tab := gui.Tabs.NewTab(name)
+        tab, _ := gui.Tabs.NewTab(name)
         plt := plotcore.NewSubPlot(tab)
         gui.SetPlotByName(name, plt)
         return plt
@@ -3751,7 +3751,8 @@ func (gui *GUI) GoUpdateCyclePlot(mode etime.Modes, cycle int) *plotcore.PlotEdi
 // and using given tab label.  For ad-hoc plots, you can
 // construct a ScopeKey from any two strings using etime.ScopeStr.
 func (gui *GUI) NewPlotTab(key etime.ScopeKey, tabLabel string) *plotcore.PlotEditor <span class="cov0" title="0">{
-        plt := plotcore.NewSubPlot(gui.Tabs.NewTab(tabLabel))
+        tab, _ := gui.Tabs.NewTab(tabLabel)
+        plt := plotcore.NewSubPlot(tab)
         gui.Plots[key] = plt
         return plt
 }</span>
@@ -3770,7 +3771,7 @@ func (gui *GUI) AddTableView(lg *elog.Logs, mode etime.Modes, time etime.Times) 
                 return nil
         }</span>
 
-        <span class="cov0" title="0">tt := gui.Tabs.NewTab(mode.String() + " " + time.String() + " ")
+        <span class="cov0" title="0">tt, _ := gui.Tabs.NewTab(mode.String() + " " + time.String() + " ")
         tv := tensorcore.NewTable(tt)
         gui.TableViews[key] = tv
         tv.SetReadOnly(true)
@@ -6085,7 +6086,7 @@ type NetParams struct {
         NetHypers params.Flex `display:"-"`
 
         // print out messages for each parameter that is set
-        SetMsg bool
+        SetMsg bool `display:"-"`
 }
 
 // Config configures the ExtraSheets, Tag, and Network fields
@@ -13678,8 +13679,8 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                 }</span>)
                 <span class="cov0" title="0">tabs := make(map[string]*core.Frame)
                 for _, ct := range cats </span><span class="cov0" title="0">{
-                        tf := w.NewTab(ct.Cat)
-                        // todo: no way to set tooltip!?
+                        tf, tb := w.NewTab(ct.Cat)
+                        tb.Tooltip = ct.Desc
                         tabs[ct.Cat] = tf
                         tf.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                                 s.Display = styles.Grid
@@ -13704,7 +13705,10 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                                 rstr := reflect.StructTag(pstr)
                                 desc = rstr.Get("desc")
                                 cat = rstr.Get("cat")
-                        }</span>
+                                if rstr.Get("display") == "-" </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                        }
                         <span class="cov0" title="0">tf, ok := tabs[cat]
                         if !ok </span><span class="cov0" title="0">{
                                 slog.Error("emergent.NetView UnitVarProps 'cat' name not found in VarCategories list", "cat", cat, "variable", vn)
