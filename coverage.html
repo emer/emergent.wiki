@@ -5453,6 +5453,10 @@ type Layer interface {
         // by the algorithm (and usually set by an enum).
         TypeName() string
 
+        // TypeNumber is the numerical value for the type or category
+        // of layer, defined by the algorithm (and usually set by an enum).
+        TypeNumber() int
+
         // UnitVarIndex returns the index of given variable within
         // the Neuron, according to *this layer's* UnitVarNames() list
         // (using a map to lookup index), or -1 and error message if
@@ -5553,9 +5557,9 @@ type LayerBase struct {
         // with multple classes.
         Class string
 
-        // Info contains descriptive information about the layer.
+        // Doc contains documentation about the layer.
         // This is displayed in a tooltip in the network view.
-        Info string
+        Doc string
 
         // Off turns off the layer, removing from all computations.
         // This provides a convenient way to dynamically test for
@@ -6400,8 +6404,8 @@ import (
 type VarCategory struct {
         // Category name.
         Cat string
-        // Description of the category, used as a tooltip.
-        Desc string
+        // Documentation of the category, used as a tooltip.
+        Doc string
 }
 
 // Network defines the minimal interface for a neural network,
@@ -6898,6 +6902,10 @@ type Path interface {
         // by the algorithm (and usually set by an enum).
         TypeName() string
 
+        // TypeNumber is the numerical value for the type or category
+        // of path, defined by the algorithm (and usually set by an enum).
+        TypeNumber() int
+
         // SendLayer returns the sending layer for this pathway,
         // as an emer.Layer interface.  The actual Path implmenetation
         // can use a Send field with the actual Layer struct type.
@@ -6986,9 +6994,9 @@ type PathBase struct {
         // with multple classes.
         Class string
 
-        // Info contains descriptive information about the pathway.
+        // Doc contains documentation about the pathway.
         // This is displayed in a tooltip in the network view.
-        Info string
+        Doc string
 
         // can record notes about this pathway here.
         Notes string
@@ -11625,7 +11633,13 @@ func (sw *Scene) Init() <span class="cov0" title="0">{
 
 func (sw *Scene) MouseDownEvent(e events.Event) <span class="cov0" title="0">{
         pos := e.Pos().Sub(sw.Geom.ContentBBox.Min)
-        lay := sw.LayerLabelAtPoint(pos)
+        pt := sw.PathAtPoint(pos)
+        if pt != nil </span><span class="cov0" title="0">{
+                FormDialog(sw, pt, "Path: "+pt.StyleName())
+                e.SetHandled()
+                return
+        }</span>
+        <span class="cov0" title="0">lay := sw.LayerLabelAtPoint(pos)
         if lay != nil </span><span class="cov0" title="0">{
                 FormDialog(sw, lay, "Layer: "+lay.StyleName())
                 e.SetHandled()
@@ -11646,13 +11660,25 @@ func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span clas
         if pos == image.Pt(-1, -1) </span><span class="cov0" title="0">{
                 return "_", image.Point{}
         }</span>
-        <span class="cov0" title="0">lpos := pos.Sub(sw.Geom.ContentBBox.Min)
-        lay := sw.LayerLabelAtPoint(lpos)
+        <span class="cov0" title="0">nv := sw.NetView
+        lpos := pos.Sub(sw.Geom.ContentBBox.Min)
+
+        pt := sw.PathAtPoint(lpos)
+        if pt != nil </span><span class="cov0" title="0">{
+                pe := pt.AsEmer()
+                tt := "[Click to edit] " + pe.Name + " " + pt.TypeName()
+                if pe.Doc != "" </span><span class="cov0" title="0">{
+                        tt += ": " + pe.Doc
+                }</span>
+                <span class="cov0" title="0">return tt, pos</span>
+        }
+
+        <span class="cov0" title="0">lay := sw.LayerLabelAtPoint(lpos)
         if lay != nil </span><span class="cov0" title="0">{
                 le := lay.AsEmer()
                 tt := "[Click to edit]"
-                if le.Info != "" </span><span class="cov0" title="0">{
-                        tt += " " + le.Info
+                if le.Doc != "" </span><span class="cov0" title="0">{
+                        tt += " " + le.Doc
                 }</span>
                 <span class="cov0" title="0">return tt, pos</span>
         }
@@ -11662,7 +11688,6 @@ func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span clas
                 return "", pos
         }</span>
         <span class="cov0" title="0">lb := lay.AsEmer()
-        nv := sw.NetView
 
         tt := ""
         if lb.Is2D() </span><span class="cov0" title="0">{
@@ -11698,6 +11723,21 @@ func (sw *Scene) LayerLabelAtPoint(pos image.Point) emer.Layer <span class="cov0
                         lay, _ := ln.NetView.Net.AsEmer().EmerLayerByName(ln.Text)
                         if lay != nil </span><span class="cov0" title="0">{
                                 return lay
+                        }</span>
+                }
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (sw *Scene) PathAtPoint(pos image.Point) emer.Path <span class="cov0" title="0">{
+        ns := xyz.NodesUnderPoint(sw.SceneXYZ(), pos)
+        for _, n := range ns </span><span class="cov0" title="0">{
+                ln, ok := n.(*xyz.Solid)
+                if ok &amp;&amp; ln.Parent != nil </span><span class="cov0" title="0">{
+                        gpnm := ln.Parent.AsTree().Name
+                        pt, _ := sw.NetView.Net.AsEmer().EmerPathByName(gpnm)
+                        if pt != nil </span><span class="cov0" title="0">{
+                                return pt
                         }</span>
                 }
         }
@@ -13179,6 +13219,7 @@ import (
         "image/color"
         "log"
         "log/slog"
+        "math"
         "reflect"
         "strings"
         "sync"
@@ -13255,6 +13296,8 @@ type NetView struct {
 
         // mutex on data access
         DataMu sync.RWMutex `display:"-" copier:"-" json:"-" xml:"-"`
+
+        hasPaths bool // to detect if paths changes
 }
 
 func (nv *NetView) Init() <span class="cov0" title="0">{
@@ -13283,6 +13326,8 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
                         nv.ViewDefaults(se)
                         laysGp := xyz.NewGroup(se)
                         laysGp.Name = "Layers"
+                        pathsGp := xyz.NewGroup(se)
+                        pathsGp.Name = "Paths"
                 }</span>)
         })
         <span class="cov0" title="0">tree.AddChildAt(nv, "counters", func(w *core.Text) </span><span class="cov0" title="0">{
@@ -13680,7 +13725,7 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                 <span class="cov0" title="0">tabs := make(map[string]*core.Frame)
                 for _, ct := range cats </span><span class="cov0" title="0">{
                         tf, tb := w.NewTab(ct.Cat)
-                        tb.Tooltip = ct.Desc
+                        tb.Tooltip = ct.Doc
                         tabs[ct.Cat] = tf
                         tf.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                                 s.Display = styles.Grid
@@ -13693,7 +13738,7 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                 <span class="cov0" title="0">for _, vn := range nv.Vars </span><span class="cov0" title="0">{
                         cat := ""
                         pstr := ""
-                        desc := ""
+                        doc := ""
                         if strings.HasPrefix(vn, "r.") || strings.HasPrefix(vn, "s.") </span><span class="cov0" title="0">{
                                 pstr = pathprops[vn[2:]]
                                 cat = "Wt" // default
@@ -13703,7 +13748,7 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                         }</span>
                         <span class="cov0" title="0">if pstr != "" </span><span class="cov0" title="0">{
                                 rstr := reflect.StructTag(pstr)
-                                desc = rstr.Get("desc")
+                                doc = rstr.Get("doc")
                                 cat = rstr.Get("cat")
                                 if rstr.Get("display") == "-" </span><span class="cov0" title="0">{
                                         continue</span>
@@ -13716,8 +13761,8 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                                 tf = tabs[cat]
                         }</span>
                         <span class="cov0" title="0">w := core.NewButton(tf).SetText(vn)
-                        if desc != "" </span><span class="cov0" title="0">{
-                                w.Tooltip = vn + ": " + desc
+                        if doc != "" </span><span class="cov0" title="0">{
+                                w.Tooltip = vn + ": " + doc
                         }</span>
                         <span class="cov0" title="0">w.SetText(vn).SetType(core.ButtonAction)
                         w.OnClick(func(e events.Event) </span><span class="cov0" title="0">{
@@ -13759,6 +13804,9 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                         ly := nv.Net.EmerLayer(li)
                         lmesh := errors.Log1(se.MeshByName(ly.StyleName()))
                         se.SetMesh(lmesh) // does update
+                }</span>
+                <span class="cov0" title="0">if nv.hasPaths != nv.Params.Paths </span><span class="cov0" title="0">{
+                        nv.UpdatePaths()
                 }</span>
                 <span class="cov0" title="0">return</span>
         }
@@ -13812,8 +13860,122 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                 txt.Styles.Text.Align = styles.Start
                 txt.Styles.Text.AlignV = styles.Start</span>
         }
-        <span class="cov0" title="0">sw.XYZ.SetNeedsUpdate()
+        <span class="cov0" title="0">nv.UpdatePaths()
+        sw.XYZ.SetNeedsUpdate()
         sw.NeedsRender()</span>
+}
+
+// UpdatePaths updates the path display.
+// Only called when layers have structural changes.
+func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
+        sw := nv.SceneWidget()
+        se := sw.SceneXYZ()
+
+        nb := nv.Net.AsEmer()
+        nlay := nv.Net.NumLayers()
+        pathsGp := se.ChildByName("Paths", 0).(*xyz.Group)
+        pathsGp.DeleteChildren()
+
+        if !nv.Params.Paths </span><span class="cov0" title="0">{
+                nv.hasPaths = false
+                return
+        }</span>
+        <span class="cov0" title="0">nv.hasPaths = true
+
+        nmin, nmax := nb.MinPos, nb.MaxPos
+        nsz := nmax.Sub(nmin).Sub(math32.Vec3(1, 1, 0)).Max(math32.Vec3(1, 1, 1))
+        nsc := math32.Vec3(1.0/nsz.X, 1.0/nsz.Y, 1.0/nsz.Z)
+        poff := math32.Vector3Scalar(0.5)
+        poff.Y = -0.5
+
+        lineWidth := nv.Params.PathWidth
+
+        layPosSize := func(lb *emer.LayerBase) (math32.Vector3, math32.Vector3) </span><span class="cov0" title="0">{
+                lp := lb.Pos.Pos
+                lp.Y = -lp.Y
+                lp = lp.Sub(nmin).Mul(nsc).Sub(poff)
+                lp.Y, lp.Z = lp.Z, lp.Y
+                dsz := lb.DisplaySize()
+                lsz := math32.Vector3{dsz.X * nsc.X, 0, dsz.Y * nsc.Y}
+                return lp, lsz
+        }</span>
+
+        // L, R, F, B -- center of each side, z is negative
+        <span class="cov0" title="0">sideMids := []math32.Vector3{{0, 0, -0.5}, {1, 0, -0.5}, {0.5, 0, 0}, {0.5, 0, -1}}
+        sideDims := []math32.Dims{math32.Z, math32.Z, math32.X, math32.X}
+
+        sideMtx := func(side int, prop float32) math32.Vector3 </span><span class="cov0" title="0">{
+                dim := sideDims[side]
+                smat := sideMids[side]
+                smat.SetDim(dim, prop)
+                if dim == math32.Z </span><span class="cov0" title="0">{
+                        smat.Z *= -1
+                }</span>
+                <span class="cov0" title="0">return smat</span>
+        }
+
+        <span class="cov0" title="0">yprop := func(rLayY, sLayY float32) float32 </span><span class="cov0" title="0">{
+                if rLayY &lt; sLayY </span><span class="cov0" title="0">{
+                        return 0.6667
+                }</span> else<span class="cov0" title="0"> if rLayY == sLayY </span><span class="cov0" title="0">{
+                        return 0.3333
+                }</span>
+                <span class="cov0" title="0">return 0</span>
+        }
+
+        <span class="cov0" title="0">for li := range nlay </span><span class="cov0" title="0">{
+                ly := nv.Net.EmerLayer(li)
+                lb := ly.AsEmer()
+                sLayPos, sLaySz := layPosSize(lb)
+
+                var sides [16][]emer.Path
+                nsp := ly.NumSendPaths()
+                for pi := range nsp </span><span class="cov0" title="0">{
+                        sp := ly.SendPath(pi)
+                        rb := sp.RecvLayer().AsEmer()
+                        rLayPos, rLaySz := layPosSize(rb)
+                        minDist := float32(math.MaxFloat32)
+                        minSidx := 0
+                        for sSide := range 4 </span><span class="cov0" title="0">{
+                                for rSide := range 4 </span><span class="cov0" title="0">{
+                                        prop := yprop(rLayPos.Y, sLayPos.Y) + 0.5*.3333
+                                        smat := sideMtx(sSide, prop)
+                                        rmat := sideMtx(rSide, prop)
+                                        spos := sLayPos.Add(sLaySz.Mul(smat))
+                                        rpos := rLayPos.Add(rLaySz.Mul(rmat))
+                                        dist := rpos.Sub(spos).Length()
+                                        if dist &lt; minDist </span><span class="cov0" title="0">{
+                                                minDist = dist
+                                                minSidx = sSide*4 + rSide
+                                        }</span>
+                                }
+                        }
+                        <span class="cov0" title="0">sides[minSidx] = append(sides[minSidx], sp)</span>
+                }
+                <span class="cov0" title="0">for sSide := range 4 </span><span class="cov0" title="0">{
+                        for rSide := range 4 </span><span class="cov0" title="0">{
+                                minSidx := sSide*4 + rSide
+                                pths := sides[minSidx]
+                                nsp := len(pths)
+                                if nsp == 0 </span><span class="cov0" title="0">{
+                                        continue</span>
+                                }
+                                <span class="cov0" title="0">for pi, sp := range pths </span><span class="cov0" title="0">{
+                                        rb := sp.RecvLayer().AsEmer()
+                                        sb := sp.AsEmer()
+                                        rLayPos, rLaySz := layPosSize(rb)
+                                        prop := 0.3333*(float32(pi)+.5)/float32(nsp) + yprop(rLayPos.Y, sLayPos.Y)
+                                        smat := sideMtx(sSide, prop)
+                                        rmat := sideMtx(rSide, prop)
+                                        spos := sLayPos.Add(sLaySz.Mul(smat))
+                                        rpos := rLayPos.Add(rLaySz.Mul(rmat))
+                                        // xyz.NewLine(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr)
+                                        clr := colors.Spaced(sp.TypeNumber())
+                                        xyz.NewArrow(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr, xyz.NoStartArrow, xyz.EndArrow, 4, .5, 4)
+                                }</span>
+                        }
+                }
+        }
 }
 
 // ViewDefaults are the default 3D view params
@@ -14001,7 +14163,6 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                         }</span>)
         })
         <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
-        <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
         <span class="cov0" title="0">tree.Add(p, func(w *core.Button) </span><span class="cov0" title="0">{
                 w.SetText("Weights").SetType(core.ButtonAction).SetMenu(func(m *core.Scene) </span><span class="cov0" title="0">{
                         fb := core.NewFuncButton(m).SetFunc(nv.SaveWeights)
@@ -14029,6 +14190,14 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 }</span>)
         })
         <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
+        <span class="cov0" title="0">tree.Add(p, func(w *core.Switch) </span><span class="cov0" title="0">{
+                w.SetText("Paths").SetChecked(nv.Params.Paths).
+                        SetTooltip("Toggles whether pathways between layers are shown or not").
+                        OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                                nv.Params.Paths = w.IsChecked()
+                                nv.UpdateView()
+                        }</span>)
+        })
         <span class="cov0" title="0">ditp := "data parallel index -- for models running multiple input patterns in parallel, this selects which one is viewed"
         tree.Add(p, func(w *core.Text) </span><span class="cov0" title="0">{
                 w.SetText("Di:").SetTooltip(ditp)
@@ -14515,6 +14684,12 @@ func (nv *RasterParams) Defaults() <span class="cov0" title="0">{
 // Params holds parameters controlling how the view is rendered
 type Params struct { //types:add
 
+        // whether to display the pathways between layers as arrows
+        Paths bool
+
+        // width of the path arrows, in normalized units
+        PathWidth float32 `default:"0.002"`
+
         // raster plot parameters
         Raster RasterParams `display:"inline"`
 
@@ -14553,6 +14728,8 @@ func (nv *Params) Defaults() <span class="cov0" title="0">{
         nv.Raster.Defaults()
         if nv.NVarCols == 0 </span><span class="cov0" title="0">{
                 nv.NVarCols = NVarCols
+                nv.Paths = true
+                nv.PathWidth = 0.002
         }</span>
         <span class="cov0" title="0">if nv.MaxRecs == 0 </span><span class="cov0" title="0">{
                 nv.MaxRecs = 210 // 200 cycles + 8 phase updates max + 2 extra..
