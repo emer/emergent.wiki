@@ -225,7 +225,7 @@
 				
 				<option value="file84">github.com/emer/emergent/v2/netview/netview.go (0.0%)</option>
 				
-				<option value="file85">github.com/emer/emergent/v2/netview/params.go (0.0%)</option>
+				<option value="file85">github.com/emer/emergent/v2/netview/options.go (0.0%)</option>
 				
 				<option value="file86">github.com/emer/emergent/v2/netview/render.go (0.0%)</option>
 				
@@ -11873,7 +11873,7 @@ func (lm *LayMesh) MeshSize() (nVtx, nIndex int, hasColor bool) <span class="cov
         }</span>
         <span class="cov0" title="0">shp := &amp;lm.Lay.AsEmer().Shape
         lm.Shape.CopyShape(shp)
-        if lm.View.Params.Raster.On </span><span class="cov0" title="0">{
+        if lm.View.Options.Raster.On </span><span class="cov0" title="0">{
                 if shp.NumDims() == 4 </span><span class="cov0" title="0">{
                         lm.NumVertex, lm.NumIndex = lm.RasterSize4D()
                 }</span> else<span class="cov0" title="0"> {
@@ -11918,8 +11918,8 @@ func (lm *LayMesh) Set(vtxAry, normAry, texAry, clrAry math32.ArrayF32, idxAry m
         if lm.Lay == nil || lm.Shape.NumDims() == 0 </span><span class="cov0" title="0">{
                 return // nothing
         }</span>
-        <span class="cov0" title="0">if lm.View.Params.Raster.On </span><span class="cov0" title="0">{
-                if lm.View.Params.Raster.XAxis </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if lm.View.Options.Raster.On </span><span class="cov0" title="0">{
+                if lm.View.Options.Raster.XAxis </span><span class="cov0" title="0">{
                         if lm.Shape.NumDims() == 4 </span><span class="cov0" title="0">{
                                 lm.RasterSet4DX(vtxAry, normAry, texAry, clrAry, idxAry)
                         }</span> else<span class="cov0" title="0"> {
@@ -11952,7 +11952,7 @@ func (lm *LayMesh) Set2D(vtxAry, normAry, texAry, clrAry math32.ArrayF32, idxAry
         fnz := float32(nz)
         fnx := float32(nx)
 
-        uw := lm.View.Params.UnitSize
+        uw := lm.View.Options.UnitSize
         uo := (1.0 - uw)
         segs := 1
 
@@ -12006,7 +12006,7 @@ func (lm *LayMesh) Set4D(vtxAry, normAry, texAry, clrAry math32.ArrayF32, idxAry
         fnuz := float32(nuz)
         fnux := float32(nux)
 
-        usz := lm.View.Params.UnitSize
+        usz := lm.View.Options.UnitSize
         uo := (1.0 - usz) // offset = space
 
         // for 4D, we build in spaces between groups without changing the overall size of layer
@@ -12081,7 +12081,7 @@ func (lm *LayMesh) RasterSize2D() (nVtx, nIndex int) <span class="cov0" title="0
         nuz := ss.DimSize(0)
         nux := ss.DimSize(1)
         nz := nuz*nux + nuz - 1
-        nx := lm.View.Params.Raster.Max + 1
+        nx := lm.View.Options.Raster.Max + 1
         segs := 1
 
         vtxSz, idxSz := shape.PlaneN(segs, segs)
@@ -12098,7 +12098,7 @@ func (lm *LayMesh) RasterSize4D() (nVtx, nIndex int) <span class="cov0" title="0
         nux := ss.DimSize(3)
 
         nz := nuz*nux + nuz - 1
-        nx := lm.View.Params.Raster.Max + 1
+        nx := lm.View.Options.Raster.Max + 1
 
         segs := 1
 
@@ -12113,8 +12113,8 @@ func (lm *LayMesh) RasterSet2DX(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         nuz := ss.DimSize(0)
         nux := ss.DimSize(1)
         nz := nuz*nux + nuz - 1
-        nx := lm.View.Params.Raster.Max + 1
-        htsc := 0.5 * lm.View.Params.Raster.UnitHeight
+        nx := lm.View.Options.Raster.Max + 1
+        htsc := 0.5 * lm.View.Options.Raster.UnitHeight
 
         fnoz := float32(lm.Shape.DimSize(0))
         fnox := float32(lm.Shape.DimSize(1))
@@ -12123,7 +12123,7 @@ func (lm *LayMesh) RasterSet2DX(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         fnz := float32(nz)
         fnx := float32(nx)
 
-        usz := lm.View.Params.Raster.UnitSize
+        usz := lm.View.Options.Raster.UnitSize
         uo := (1.0 - usz)
 
         xsc := fnux / fnx
@@ -12194,8 +12194,8 @@ func (lm *LayMesh) RasterSet2DZ(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         nuz := ss.DimSize(0)
         nux := ss.DimSize(1)
         nx := nuz*nux + nuz - 1
-        nz := lm.View.Params.Raster.Max + 1
-        htsc := 0.5 * lm.View.Params.Raster.UnitHeight
+        nz := lm.View.Options.Raster.Max + 1
+        htsc := 0.5 * lm.View.Options.Raster.UnitHeight
 
         fnoz := float32(lm.Shape.DimSize(0))
         fnox := float32(lm.Shape.DimSize(1))
@@ -12204,7 +12204,7 @@ func (lm *LayMesh) RasterSet2DZ(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         fnz := float32(nz)
         fnx := float32(nx)
 
-        usz := lm.View.Params.Raster.UnitSize
+        usz := lm.View.Options.Raster.UnitSize
         uo := (1.0 - usz)
 
         xsc := fnux / fnx
@@ -12277,8 +12277,8 @@ func (lm *LayMesh) RasterSet4DX(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         nux := ss.DimSize(3)
 
         nz := nuz*nux + nuz - 1
-        nx := lm.View.Params.Raster.Max + 1
-        htsc := 0.5 * lm.View.Params.Raster.UnitHeight
+        nx := lm.View.Options.Raster.Max + 1
+        htsc := 0.5 * lm.View.Options.Raster.UnitHeight
 
         fnpoz := float32(lm.Shape.DimSize(0))
         fnpox := float32(lm.Shape.DimSize(1))
@@ -12289,7 +12289,7 @@ func (lm *LayMesh) RasterSet4DX(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         fnx := float32(nx)
         fnz := float32(nz)
 
-        usz := lm.View.Params.UnitSize
+        usz := lm.View.Options.UnitSize
         uo := 2.0 * (1.0 - usz) // offset = space
 
         // for 4D, we build in spaces between groups without changing the overall size of layer
@@ -12306,7 +12306,7 @@ func (lm *LayMesh) RasterSet4DX(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         xscr := xsc * (fnux / fnx)
         zscr := zsc * (fnuz / fnz)
 
-        uszr := lm.View.Params.Raster.UnitSize
+        uszr := lm.View.Options.Raster.UnitSize
         uor := (1.0 - uszr) // offset = space
 
         xuw := xscr * uszr
@@ -12378,8 +12378,8 @@ func (lm *LayMesh) RasterSet4DZ(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         nux := ss.DimSize(3)
 
         nx := nuz*nux + nuz - 1
-        nz := lm.View.Params.Raster.Max + 1
-        htsc := 0.5 * lm.View.Params.Raster.UnitHeight
+        nz := lm.View.Options.Raster.Max + 1
+        htsc := 0.5 * lm.View.Options.Raster.UnitHeight
 
         fnpoz := float32(lm.Shape.DimSize(0))
         fnpox := float32(lm.Shape.DimSize(1))
@@ -12390,7 +12390,7 @@ func (lm *LayMesh) RasterSet4DZ(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         fnx := float32(nx)
         fnz := float32(nz)
 
-        usz := lm.View.Params.UnitSize
+        usz := lm.View.Options.UnitSize
         uo := 2.0 * (1.0 - usz) // offset = space
 
         // for 4D, we build in spaces between groups without changing the overall size of layer
@@ -12407,7 +12407,7 @@ func (lm *LayMesh) RasterSet4DZ(vtxAry, normAry, texAry, clrAry math32.ArrayF32,
         xscr := xsc * (fnux / fnx)
         zscr := zsc * (fnuz / fnz)
 
-        uszr := lm.View.Params.Raster.UnitSize
+        uszr := lm.View.Options.Raster.UnitSize
         uor := (1.0 - uszr) // offset = space
 
         xuw := xscr * uszr
@@ -13119,7 +13119,7 @@ func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotcore.PlotEditor) <span
         plt.SetTable(dt)
 
         for _, vnm := range nd.UnVars </span><span class="cov0" title="0">{
-                vp, ok := nv.VarParams[vnm]
+                vp, ok := nv.VarOptions[vnm]
                 if !ok </span><span class="cov0" title="0">{
                         continue</span>
                 }
@@ -13264,15 +13264,15 @@ type NetView struct {
         SynVarsMap map[string]int
 
         // parameters for the list of variables to view
-        VarParams map[string]*VarParams
+        VarOptions map[string]*VarOptions
 
         // current var params -- only valid during Update of display
-        CurVarParams *VarParams `json:"-" xml:"-" display:"-"`
+        CurVarOptions *VarOptions `json:"-" xml:"-" display:"-"`
 
         // parameters controlling how the view is rendered
-        Params Params
+        Options Options
 
-        // color map for mapping values to colors -- set by name in Params
+        // color map for mapping values to colors -- set by name in Options
         ColorMap *colormap.Map
 
         // color map value representing ColorMap
@@ -13293,14 +13293,17 @@ type NetView struct {
         // mutex on data access
         DataMu sync.RWMutex `display:"-" copier:"-" json:"-" xml:"-"`
 
-        hasPaths bool // to detect if paths changes
+        // these are used to detect need to update
+        layerNameSizeShown float32
+        hasPaths           bool
+        pathTypeShown      string
+        pathWidthShown     float32
 }
 
 func (nv *NetView) Init() <span class="cov0" title="0">{
         nv.Frame.Init()
-        nv.Params.NetView = nv
-        nv.Params.Defaults()
-        nv.ColorMap = colormap.AvailableMaps[string(nv.Params.ColorMap)]
+        nv.Options.Defaults()
+        nv.ColorMap = colormap.AvailableMaps[string(nv.Options.ColorMap)]
         nv.RecNo = -1
         nv.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                 s.Direction = styles.Column
@@ -13346,7 +13349,7 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
 func (nv *NetView) SetNet(net emer.Network) <span class="cov0" title="0">{
         nv.Net = net
         nv.DataMu.Lock()
-        nv.Data.Init(nv.Net, nv.Params.MaxRecs, nv.Params.NoSynData, nv.Net.MaxParallelData())
+        nv.Data.Init(nv.Net, nv.Options.MaxRecs, nv.Options.NoSynData, nv.Net.MaxParallelData())
         nv.DataMu.Unlock()
         nv.UpdateTree() // need children
         nv.UpdateLayers()
@@ -13366,8 +13369,8 @@ func (nv *NetView) SetVar(vr string) <span class="cov0" title="0">{
 // SetMaxRecs sets the maximum number of records that are maintained (default 210)
 // resets the current data in the process
 func (nv *NetView) SetMaxRecs(max int) <span class="cov0" title="0">{
-        nv.Params.MaxRecs = max
-        nv.Data.Init(nv.Net, nv.Params.MaxRecs, nv.Params.NoSynData, nv.Net.MaxParallelData())
+        nv.Options.MaxRecs = max
+        nv.Data.Init(nv.Net, nv.Options.MaxRecs, nv.Options.NoSynData, nv.Net.MaxParallelData())
 }</span>
 
 // HasLayers returns true if network has any layers -- else no display
@@ -13398,8 +13401,8 @@ func (nv *NetView) Record(counters string, rastCtr int) <span class="cov0" title
         if counters != "" </span><span class="cov0" title="0">{
                 nv.LastCtrs = counters
         }</span>
-        <span class="cov0" title="0">nv.Data.PathType = nv.Params.PathType
-        nv.Data.Record(nv.LastCtrs, rastCtr, nv.Params.Raster.Max)
+        <span class="cov0" title="0">nv.Data.PathType = nv.Options.PathType
+        nv.Data.Record(nv.LastCtrs, rastCtr, nv.Options.Raster.Max)
         nv.RecTrackLatest()</span> // if we make a new record, then user expectation is to track latest..
 }
 
@@ -13457,13 +13460,13 @@ func (nv *NetView) Current() <span class="cov0" title="0">{ //types:add
 // UpdateImpl does the guts of updating -- backend for Update or GoUpdate
 func (nv *NetView) UpdateImpl() <span class="cov0" title="0">{
         nv.DataMu.Lock()
-        vp, ok := nv.VarParams[nv.Var]
+        vp, ok := nv.VarOptions[nv.Var]
         if !ok </span><span class="cov0" title="0">{
                 nv.DataMu.Unlock()
                 log.Printf("NetView: %v variable: %v not found\n", nv.Name, nv.Var)
                 return
         }</span>
-        <span class="cov0" title="0">nv.CurVarParams = vp
+        <span class="cov0" title="0">nv.CurVarOptions = vp
 
         if !vp.Range.FixMin || !vp.Range.FixMax </span><span class="cov0" title="0">{
                 needUpdate := false
@@ -13577,9 +13580,9 @@ func (nv *NetView) RecFastBkwd() bool <span class="cov0" title="0">{
                 return false
         }</span>
         <span class="cov0" title="0">if nv.RecNo &lt; 0 </span><span class="cov0" title="0">{
-                nv.RecNo = nv.Data.Ring.Len - nv.Params.NFastSteps
+                nv.RecNo = nv.Data.Ring.Len - nv.Options.NFastSteps
         }</span> else<span class="cov0" title="0"> {
-                nv.RecNo -= nv.Params.NFastSteps
+                nv.RecNo -= nv.Options.NFastSteps
         }</span>
         <span class="cov0" title="0">if nv.RecNo &lt; 0 </span><span class="cov0" title="0">{
                 nv.RecNo = 0
@@ -13628,7 +13631,7 @@ func (nv *NetView) RecFastFwd() bool <span class="cov0" title="0">{
         <span class="cov0" title="0">if nv.RecNo &lt; 0 </span><span class="cov0" title="0">{
                 return false
         }</span>
-        <span class="cov0" title="0">nv.RecNo += nv.Params.NFastSteps
+        <span class="cov0" title="0">nv.RecNo += nv.Options.NFastSteps
         if nv.RecNo &gt;= nv.Data.Ring.Len-1 </span><span class="cov0" title="0">{
                 nv.RecNo = nv.Data.Ring.Len - 1
         }</span>
@@ -13672,7 +13675,7 @@ func (nv *NetView) VarsListUpdate() <span class="cov0" title="0">{
                 return
         }</span>
         <span class="cov0" title="0">nv.Vars = nvars
-        nv.VarParams = make(map[string]*VarParams, len(nv.Vars))
+        nv.VarOptions = make(map[string]*VarOptions, len(nv.Vars))
 
         nv.SynVars = synvars
         nv.SynVarsMap = make(map[string]int, len(synvars))
@@ -13683,7 +13686,7 @@ func (nv *NetView) VarsListUpdate() <span class="cov0" title="0">{
         <span class="cov0" title="0">unprops := nv.Net.UnitVarProps()
         pathprops := nv.Net.SynVarProps()
         for _, nm := range nv.Vars </span><span class="cov0" title="0">{
-                vp := &amp;VarParams{Var: nm}
+                vp := &amp;VarOptions{Var: nm}
                 vp.Defaults()
                 var vtag string
                 if strings.HasPrefix(nm, "r.") || strings.HasPrefix(nm, "s.") </span><span class="cov0" title="0">{
@@ -13694,7 +13697,7 @@ func (nv *NetView) VarsListUpdate() <span class="cov0" title="0">{
                 <span class="cov0" title="0">if vtag != "" </span><span class="cov0" title="0">{
                         vp.SetProps(vtag)
                 }</span>
-                <span class="cov0" title="0">nv.VarParams[nm] = vp</span>
+                <span class="cov0" title="0">nv.VarOptions[nm] = vp</span>
         }
 }
 
@@ -13725,7 +13728,7 @@ func (nv *NetView) makeVars(netframe *core.Frame) <span class="cov0" title="0">{
                         tabs[ct.Cat] = tf
                         tf.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                                 s.Display = styles.Grid
-                                s.Columns = nv.Params.NVarCols
+                                s.Columns = nv.Options.NVarCols
                                 s.Grow.Set(1, 1)
                                 s.Overflow.Y = styles.OverflowAuto
                                 s.Background = colors.Scheme.SurfaceContainerLow
@@ -13840,9 +13843,9 @@ var NilColor = color.RGBA{0x20, 0x20, 0x20, 0x40}
 // UnitValColor returns the raw value, scaled value, and color representation
 // for given unit of given layer. scaled is in range -1..1
 func (nv *NetView) UnitValColor(lay emer.Layer, idx1d int, raw float32, hasval bool) (scaled float32, clr color.RGBA) <span class="cov0" title="0">{
-        if nv.CurVarParams == nil || nv.CurVarParams.Var != nv.Var </span><span class="cov0" title="0">{
+        if nv.CurVarOptions == nil || nv.CurVarOptions.Var != nv.Var </span><span class="cov0" title="0">{
                 ok := false
-                nv.CurVarParams, ok = nv.VarParams[nv.Var]
+                nv.CurVarOptions, ok = nv.VarOptions[nv.Var]
                 if !ok </span><span class="cov0" title="0">{
                         return
                 }</span>
@@ -13855,15 +13858,15 @@ func (nv *NetView) UnitValColor(lay emer.Layer, idx1d int, raw float32, hasval b
                         clr = NilColor
                 }</span>
         } else<span class="cov0" title="0"> {
-                clp := nv.CurVarParams.Range.ClipValue(raw)
-                norm := nv.CurVarParams.Range.NormValue(clp)
+                clp := nv.CurVarOptions.Range.ClipValue(raw)
+                norm := nv.CurVarOptions.Range.NormValue(clp)
                 var op float32
-                if nv.CurVarParams.ZeroCtr </span><span class="cov0" title="0">{
+                if nv.CurVarOptions.ZeroCtr </span><span class="cov0" title="0">{
                         scaled = float32(2*norm - 1)
-                        op = (nv.Params.ZeroAlpha + (1-nv.Params.ZeroAlpha)*math32.Abs(scaled))
+                        op = (nv.Options.ZeroAlpha + (1-nv.Options.ZeroAlpha)*math32.Abs(scaled))
                 }</span> else<span class="cov0" title="0"> {
                         scaled = float32(norm)
-                        op = (nv.Params.ZeroAlpha + (1-nv.Params.ZeroAlpha)*0.8) // no meaningful alpha -- just set at 80\%
+                        op = (nv.Options.ZeroAlpha + (1-nv.Options.ZeroAlpha)*0.8) // no meaningful alpha -- just set at 80\%
                 }</span>
                 <span class="cov0" title="0">clr = colors.WithAF32(nv.ColorMap.Map(norm), op)</span>
         }
@@ -14001,8 +14004,8 @@ import (
 // NVarCols is the default number of variable columns in the NetView
 var NVarCols = 2
 
-// RasterParams holds parameters controlling the raster plot view
-type RasterParams struct { //types:add
+// RasterOptions holds parameters controlling the raster plot view
+type RasterOptions struct { //types:add
 
         // if true, show a raster plot over time, otherwise units
         On bool
@@ -14020,7 +14023,7 @@ type RasterParams struct { //types:add
         UnitHeight float32 `min:"0.1" max:"1" step:"0.1" default:"0.2"`
 }
 
-func (nv *RasterParams) Defaults() <span class="cov0" title="0">{
+func (nv *RasterOptions) Defaults() <span class="cov0" title="0">{
         if nv.Max == 0 </span><span class="cov0" title="0">{
                 nv.Max = 200
         }</span>
@@ -14032,23 +14035,25 @@ func (nv *RasterParams) Defaults() <span class="cov0" title="0">{
         }</span>
 }
 
-// Params holds parameters controlling how the view is rendered
-type Params struct { //types:add
+// Options holds parameters controlling how the view is rendered
+type Options struct { //types:add
 
         // whether to display the pathways between layers as arrows
         Paths bool
+
+        // path type name(s) to display (space separated),
+        // for path arrows, and when there are multiple pathways from the same layer.
+        // Uses case insensitive contains logic for each name.
+        PathType string
 
         // width of the path arrows, in normalized units
         PathWidth float32 `default:"0.002"`
 
         // raster plot parameters
-        Raster RasterParams `display:"inline"`
+        Raster RasterOptions `display:"inline"`
 
         // do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive
         NoSynData bool
-
-        // if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc
-        PathType string
 
         // maximum number of records to store to enable rewinding through prior states
         MaxRecs int `min:"1"`
@@ -14060,7 +14065,7 @@ type Params struct { //types:add
         UnitSize float32 `min:"0.1" max:"1" step:"0.1" default:"0.9"`
 
         // size of the layer name labels -- entire network view is unit sized
-        LayNmSize float32 `min:"0.01" max:".1" step:"0.01" default:"0.05"`
+        LayerNameSize float32 `min:"0.01" max:".1" step:"0.01" default:"0.05"`
 
         // name of color map to use
         ColorMap core.ColorMapName
@@ -14068,14 +14073,11 @@ type Params struct { //types:add
         // opacity (0-1) of zero values -- greater magnitude values become increasingly opaque on either side of this minimum
         ZeroAlpha float32 `min:"0" max:"1" step:"0.1" default:"0.5"`
 
-        // our netview, for update method
-        NetView *NetView `copier:"-" json:"-" xml:"-" display:"-"`
-
         // the number of records to jump for fast forward/backward
         NFastSteps int
 }
 
-func (nv *Params) Defaults() <span class="cov0" title="0">{
+func (nv *Options) Defaults() <span class="cov0" title="0">{
         nv.Raster.Defaults()
         if nv.NVarCols == 0 </span><span class="cov0" title="0">{
                 nv.NVarCols = NVarCols
@@ -14088,8 +14090,8 @@ func (nv *Params) Defaults() <span class="cov0" title="0">{
         <span class="cov0" title="0">if nv.UnitSize == 0 </span><span class="cov0" title="0">{
                 nv.UnitSize = .9
         }</span>
-        <span class="cov0" title="0">if nv.LayNmSize == 0 </span><span class="cov0" title="0">{
-                nv.LayNmSize = .05
+        <span class="cov0" title="0">if nv.LayerNameSize == 0 </span><span class="cov0" title="0">{
+                nv.LayerNameSize = .05
         }</span>
         <span class="cov0" title="0">if nv.ZeroAlpha == 0 </span><span class="cov0" title="0">{
                 nv.ZeroAlpha = 0.5
@@ -14102,15 +14104,8 @@ func (nv *Params) Defaults() <span class="cov0" title="0">{
         }</span>
 }
 
-// Update satisfies the core.Updater interface and will trigger display update on edits
-func (nv *Params) Update() <span class="cov0" title="0">{
-        if nv.NetView != nil </span><span class="cov0" title="0">{
-                nv.NetView.Update()
-        }</span>
-}
-
-// VarParams holds parameters for display of each variable
-type VarParams struct { //types:add
+// VarOptions holds parameters for display of each variable
+type VarOptions struct { //types:add
 
         // name of the variable
         Var string
@@ -14126,7 +14121,7 @@ type VarParams struct { //types:add
 }
 
 // Defaults sets default values if otherwise not set
-func (vp *VarParams) Defaults() <span class="cov0" title="0">{
+func (vp *VarOptions) Defaults() <span class="cov0" title="0">{
         if vp.Range.Max == 0 &amp;&amp; vp.Range.Min == 0 </span><span class="cov0" title="0">{
                 vp.ZeroCtr = true
                 vp.Range.SetMin(-1)
@@ -14136,12 +14131,12 @@ func (vp *VarParams) Defaults() <span class="cov0" title="0">{
 
 // SetProps parses Go struct-tag style properties for variable and sets values accordingly
 // for customized defaults
-func (vp *VarParams) SetProps(pstr string) <span class="cov0" title="0">{
+func (vp *VarOptions) SetProps(pstr string) <span class="cov0" title="0">{
         rstr := reflect.StructTag(pstr)
         if tv, ok := rstr.Lookup("range"); ok </span><span class="cov0" title="0">{
                 rg, err := strconv.ParseFloat(tv, 32)
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Printf("NetView.VarParams.SetProps for Var: %v 'range:' err: %v on val: %v\n", vp.Var, err, tv)
+                        log.Printf("NetView.VarOptions.SetProps for Var: %v 'range:' err: %v on val: %v\n", vp.Var, err, tv)
                 }</span> else<span class="cov0" title="0"> {
                         vp.Range.Max = float32(rg)
                         vp.Range.Min = -float32(rg)
@@ -14151,7 +14146,7 @@ func (vp *VarParams) SetProps(pstr string) <span class="cov0" title="0">{
         <span class="cov0" title="0">if tv, ok := rstr.Lookup("min"); ok </span><span class="cov0" title="0">{
                 rg, err := strconv.ParseFloat(tv, 32)
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Printf("NetView.VarParams.SetProps for Var: %v 'min:' err: %v on val: %v\n", vp.Var, err, tv)
+                        log.Printf("NetView.VarOptions.SetProps for Var: %v 'min:' err: %v on val: %v\n", vp.Var, err, tv)
                 }</span> else<span class="cov0" title="0"> {
                         vp.Range.Min = float32(rg)
                         vp.ZeroCtr = false
@@ -14160,7 +14155,7 @@ func (vp *VarParams) SetProps(pstr string) <span class="cov0" title="0">{
         <span class="cov0" title="0">if tv, ok := rstr.Lookup("max"); ok </span><span class="cov0" title="0">{
                 rg, err := strconv.ParseFloat(tv, 32)
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Printf("NetView.VarParams.SetProps for Var: %v 'max:' err: %v on val: %v\n", vp.Var, err, tv)
+                        log.Printf("NetView.VarOptions.SetProps for Var: %v 'max:' err: %v on val: %v\n", vp.Var, err, tv)
                 }</span> else<span class="cov0" title="0"> {
                         vp.Range.Max = float32(rg)
                         vp.ZeroCtr = false
@@ -14192,7 +14187,9 @@ func (vp *VarParams) SetProps(pstr string) <span class="cov0" title="0">{
 package netview
 
 import (
+        "fmt"
         "math"
+        "strings"
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/colors"
@@ -14228,19 +14225,21 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                 layConfig.Add(types.For[xyz.Group](), ly.StyleName())
         }</span>
 
-        <span class="cov0" title="0">if !tree.Update(laysGp, layConfig) </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if !tree.Update(laysGp, layConfig) &amp;&amp; nv.layerNameSizeShown == nv.Options.LayerNameSize </span><span class="cov0" title="0">{
                 for li := range laysGp.Children </span><span class="cov0" title="0">{
                         ly := nv.Net.EmerLayer(li)
                         lmesh := errors.Log1(se.MeshByName(ly.StyleName()))
                         se.SetMesh(lmesh) // does update
                 }</span>
-                <span class="cov0" title="0">if nv.hasPaths != nv.Params.Paths </span><span class="cov0" title="0">{
+                <span class="cov0" title="0">if nv.hasPaths != nv.Options.Paths || nv.pathTypeShown != nv.Options.PathType ||
+                        nv.pathWidthShown != nv.Options.PathWidth </span><span class="cov0" title="0">{
                         nv.UpdatePaths()
                 }</span>
                 <span class="cov0" title="0">return</span>
         }
+        <span class="cov0" title="0">nv.layerNameSizeShown = nv.Options.LayerNameSize
 
-        <span class="cov0" title="0">gpConfig := tree.TypePlan{}
+        gpConfig := tree.TypePlan{}
         gpConfig.Add(types.For[LayObj](), "layer")
         gpConfig.Add(types.For[LayName](), "name")
 
@@ -14284,7 +14283,7 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                 txt.Defaults()
                 txt.NetView = nv
                 txt.SetText(ly.StyleName())
-                txt.Pose.Scale = math32.Vector3Scalar(nv.Params.LayNmSize).Div(lg.Pose.Scale)
+                txt.Pose.Scale = math32.Vector3Scalar(nv.Options.LayerNameSize).Div(lg.Pose.Scale)
                 txt.Styles.Background = colors.Uniform(colors.Transparent)
                 txt.Styles.Text.Align = styles.Start
                 txt.Styles.Text.AlignV = styles.Start</span>
@@ -14305,11 +14304,13 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
         pathsGp := se.ChildByName("Paths", 0).(*xyz.Group)
         pathsGp.DeleteChildren()
 
-        if !nv.Params.Paths </span><span class="cov0" title="0">{
+        if !nv.Options.Paths </span><span class="cov0" title="0">{
                 nv.hasPaths = false
                 return
         }</span>
         <span class="cov0" title="0">nv.hasPaths = true
+        nv.pathTypeShown = nv.Options.PathType
+        nv.pathWidthShown = nv.Options.PathWidth
 
         nmin, nmax := nb.MinPos, nb.MaxPos
         nsz := nmax.Sub(nmin).Sub(math32.Vec3(1, 1, 0)).Max(math32.Vec3(1, 1, 1))
@@ -14317,7 +14318,7 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
         poff := math32.Vector3Scalar(0.5)
         poff.Y = -0.5
 
-        lineWidth := nv.Params.PathWidth
+        lineWidth := nv.Options.PathWidth
 
         layPosSize := func(lb *emer.LayerBase) (math32.Vector3, math32.Vector3) </span><span class="cov0" title="0">{
                 lp := lb.Pos.Pos
@@ -14367,7 +14368,10 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
                 npt := ly.NumSendPaths()
                 for pi := range npt </span><span class="cov0" title="0">{
                         pt := ly.SendPath(pi)
-                        rb := pt.RecvLayer().AsEmer()
+                        if !nv.pathTypeNameMatch(pt.TypeName()) </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">rb := pt.RecvLayer().AsEmer()
                         rLayPos, rLaySz := layPosSize(rb)
                         minDist := float32(math.MaxFloat32)
                         minSidx := 0
@@ -14407,19 +14411,59 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
                                         off := float32(0.4)
                                         if rb.Index &lt; lb.Index </span><span class="cov0" title="0">{
                                                 off = 0.6
+                                        }</span> else<span class="cov0" title="0"> if rb.Index == lb.Index </span><span class="cov0" title="0">{
+                                                off = 0.2
                                         }</span>
                                         <span class="cov0" title="0">prop := 0.3333 * (float32(cat) + float32(pi) + off) / float32(npt)
                                         smat := sideMtx(sSide, prop)
                                         rmat := sideMtx(rSide, prop)
                                         spos := sLayPos.Add(sLaySz.Mul(smat))
                                         rpos := rLayPos.Add(rLaySz.Mul(rmat))
-                                        // xyz.NewLine(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr)
                                         clr := colors.Spaced(pt.TypeNumber())
-                                        xyz.NewArrow(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr, xyz.NoStartArrow, xyz.EndArrow, 4, .5, 4)</span>
+                                        if rb.Index == lb.Index </span><span class="cov0" title="0">{ // self prjn
+                                                spm := nv.selfPrjn(se, sSide)
+                                                sfgp := xyz.NewGroup(pathsGp)
+                                                sfgp.SetName(sb.Name)
+                                                sfp := xyz.NewSolid(sfgp).SetMesh(spm).SetColor(clr)
+                                                sfp.SetName(sb.Name)
+                                                sfp.Pose.Pos = spos
+                                        }</span> else<span class="cov0" title="0"> {
+                                                xyz.NewArrow(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr, xyz.NoStartArrow, xyz.EndArrow, 4, .5, 4)
+                                        }</span>
                                 }
                         }
                 }
         }
+}
+
+func (nv *NetView) pathTypeNameMatch(ptyp string) bool <span class="cov0" title="0">{
+        if len(nv.Options.PathType) == 0 </span><span class="cov0" title="0">{
+                return true
+        }</span>
+        <span class="cov0" title="0">ptyp = strings.ToLower(ptyp)
+        fs := strings.Fields(nv.Options.PathType)
+        for _, pt := range fs </span><span class="cov0" title="0">{
+                pt = strings.ToLower(pt)
+                if strings.Contains(ptyp, pt) </span><span class="cov0" title="0">{
+                        return true
+                }</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+
+func (nv *NetView) selfPrjn(se *xyz.Scene, side int) xyz.Mesh <span class="cov0" title="0">{
+        selfnm := fmt.Sprintf("selfPathSide%d", side) // should always be F right?
+        sm, err := se.MeshByName(selfnm)
+        if err == nil </span><span class="cov0" title="0">{
+                return sm
+        }</span>
+        <span class="cov0" title="0">lineWidth := 1.5 * nv.Options.PathWidth
+        size := float32(0.015)
+        // switch side {
+        // case 0: // F
+        sm = xyz.NewLines(se, selfnm, []math32.Vector3{{-size, 0, 0}, {-size, 0, 1.5 * size}, {size, 0, 1.5 * size}, {size, 0, 0}}, math32.Vec2(lineWidth, lineWidth), xyz.OpenLines)
+        // }
+        return sm</span>
 }
 </pre>
 		
@@ -14450,11 +14494,16 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 w.SetFunc(nv.Current).SetIcon(icons.Update)
         }</span>)
         <span class="cov0" title="0">tree.Add(p, func(w *core.Button) </span><span class="cov0" title="0">{
-                w.SetText("Config").SetIcon(icons.Settings).
+                w.SetText("Options").SetIcon(icons.Settings).
                         SetTooltip("set parameters that control display (font size etc)").
                         OnClick(func(e events.Event) </span><span class="cov0" title="0">{
-                                FormDialog(nv, &amp;nv.Params, nv.Name+" Params")
-                        }</span>)
+                                d := core.NewBody().AddTitle(nv.Name + " Options")
+                                core.NewForm(d).SetStruct(&amp;nv.Options).
+                                        OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                                                nv.GoUpdateView()
+                                        }</span>)
+                                <span class="cov0" title="0">d.RunWindowDialog(nv)</span>
+                        })
         })
         <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
         <span class="cov0" title="0">tree.Add(p, func(w *core.Button) </span><span class="cov0" title="0">{
@@ -14485,10 +14534,10 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
         })
         <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
         <span class="cov0" title="0">tree.Add(p, func(w *core.Switch) </span><span class="cov0" title="0">{
-                w.SetText("Paths").SetChecked(nv.Params.Paths).
+                w.SetText("Paths").SetChecked(nv.Options.Paths).
                         SetTooltip("Toggles whether pathways between layers are shown or not").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                nv.Params.Paths = w.IsChecked()
+                                nv.Options.Paths = w.IsChecked()
                                 nv.UpdateView()
                         }</span>)
         })
@@ -14512,25 +14561,25 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
         <span class="cov0" title="0">tree.Add(p, func(w *core.Separator) </span>{<span class="cov0" title="0">}</span>)
 
         <span class="cov0" title="0">tree.Add(p, func(w *core.Switch) </span><span class="cov0" title="0">{
-                w.SetText("Raster").SetChecked(nv.Params.Raster.On).
+                w.SetText("Raster").SetChecked(nv.Options.Raster.On).
                         SetTooltip("Toggles raster plot mode -- displays values on one axis (Z by default) and raster counter (time) along the other (X by default)").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                nv.Params.Raster.On = w.IsChecked()
+                                nv.Options.Raster.On = w.IsChecked()
                                 // nv.ReconfigMeshes()
                                 nv.UpdateView()
                         }</span>)
         })
         <span class="cov0" title="0">tree.Add(p, func(w *core.Switch) </span><span class="cov0" title="0">{
-                w.SetText("X").SetType(core.SwitchCheckbox).SetChecked(nv.Params.Raster.XAxis).
+                w.SetText("X").SetType(core.SwitchCheckbox).SetChecked(nv.Options.Raster.XAxis).
                         SetTooltip("If checked, the raster (time) dimension is plotted along the X (horizontal) axis of the layers, otherwise it goes in the depth (Z) dimension").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                nv.Params.Raster.XAxis = w.IsChecked()
+                                nv.Options.Raster.XAxis = w.IsChecked()
                                 nv.UpdateView()
                         }</span>)
         })
-        <span class="cov0" title="0">vp, ok := nv.VarParams[nv.Var]
+        <span class="cov0" title="0">vp, ok := nv.VarOptions[nv.Var]
         if !ok </span><span class="cov0" title="0">{
-                vp = &amp;VarParams{}
+                vp = &amp;VarOptions{}
                 vp.Defaults()
         }</span>
 
@@ -14543,13 +14592,13 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 w.SetText("Min").SetType(core.SwitchCheckbox).SetChecked(vp.Range.FixMin).
                         SetTooltip("Fix the minimum end of the displayed value range to value shown in next box.  Having both min and max fixed is recommended where possible for speed and consistent interpretability of the colors.").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                vp := nv.VarParams[nv.Var]
+                                vp := nv.VarOptions[nv.Var]
                                 vp.Range.FixMin = w.IsChecked()
                                 minSpin.UpdateWidget().NeedsRender()
                                 nv.UpdateView()
                         }</span>)
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         if vp != nil </span><span class="cov0" title="0">{
                                 w.SetChecked(vp.Range.FixMin)
                         }</span>
@@ -14559,7 +14608,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 minSpin = w
                 w.SetValue(vp.Range.Min).
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                vp := nv.VarParams[nv.Var]
+                                vp := nv.VarOptions[nv.Var]
                                 vp.Range.SetMin(w.Value)
                                 vp.Range.FixMin = true
                                 minSwitch.UpdateWidget().NeedsRender()
@@ -14572,7 +14621,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                                 <span class="cov0" title="0">nv.UpdateView()</span>
                         })
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         if vp != nil </span><span class="cov0" title="0">{
                                 w.SetValue(vp.Range.Min)
                         }</span>
@@ -14581,7 +14630,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
 
         <span class="cov0" title="0">tree.AddAt(p, "cmap", func(w *core.ColorMapButton) </span><span class="cov0" title="0">{
                 nv.ColorMapButton = w
-                w.MapName = string(nv.Params.ColorMap)
+                w.MapName = string(nv.Options.ColorMap)
                 w.SetTooltip("Color map for translating values into colors -- click to select alternative.")
                 w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                         s.Min.X.Em(10)
@@ -14602,13 +14651,13 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 w.SetText("Max").SetType(core.SwitchCheckbox).SetChecked(vp.Range.FixMax).
                         SetTooltip("Fix the maximum end of the displayed value range to value shown in next box.  Having both min and max fixed is recommended where possible for speed and consistent interpretability of the colors.").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                vp := nv.VarParams[nv.Var]
+                                vp := nv.VarOptions[nv.Var]
                                 vp.Range.FixMax = w.IsChecked()
                                 maxSpin.UpdateWidget().NeedsRender()
                                 nv.UpdateView()
                         }</span>)
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         if vp != nil </span><span class="cov0" title="0">{
                                 w.SetChecked(vp.Range.FixMax)
                         }</span>
@@ -14618,7 +14667,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
         <span class="cov0" title="0">tree.AddAt(p, "maxSpin", func(w *core.Spinner) </span><span class="cov0" title="0">{
                 maxSpin = w
                 w.SetValue(vp.Range.Max).OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         vp.Range.SetMax(w.Value)
                         vp.Range.FixMax = true
                         maxSwitch.UpdateWidget().NeedsRender()
@@ -14631,7 +14680,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                         <span class="cov0" title="0">nv.UpdateView()</span>
                 })
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         if vp != nil </span><span class="cov0" title="0">{
                                 w.SetValue(vp.Range.Max)
                         }</span>
@@ -14642,12 +14691,12 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 w.SetText("ZeroCtr").SetChecked(vp.ZeroCtr).
                         SetTooltip("keep Min - Max centered around 0, and use negative heights for units -- else use full min-max range for height (no negative heights)").
                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                vp := nv.VarParams[nv.Var]
+                                vp := nv.VarOptions[nv.Var]
                                 vp.ZeroCtr = w.IsChecked()
                                 nv.UpdateView()
                         }</span>)
                 <span class="cov0" title="0">w.Updater(func() </span><span class="cov0" title="0">{
-                        vp := nv.VarParams[nv.Var]
+                        vp := nv.VarOptions[nv.Var]
                         if vp != nil </span><span class="cov0" title="0">{
                                 w.SetChecked(vp.ZeroCtr)
                         }</span>
@@ -14939,7 +14988,7 @@ func (t *LayName) SetNetView(v *NetView) *LayName <span class="cov0" title="0">{
 
 var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetData", IDName: "net-data", Doc: "NetData maintains a record of all the network data that has been displayed\nup to a given maximum number of records (updates), using efficient ring index logic\nwith no copying to store in fixed-sized buffers.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Methods: []types.Method{{Name: "OpenJSON", Doc: "OpenJSON opens colors from a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}, {Name: "SaveJSON", Doc: "SaveJSON saves colors to a JSON-formatted file.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}, Returns: []string{"error"}}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "NoSynData", Doc: "copied from Params -- do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PathLay", Doc: "name of the layer with unit for viewing pathways (connection / synapse-level values)"}, {Name: "PathUnIndex", Doc: "1D index of unit within PathLay for for viewing pathways"}, {Name: "PathType", Doc: "copied from NetView Params: if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "UnVars", Doc: "the list of unit variables saved"}, {Name: "UnVarIndexes", Doc: "index of each variable in the Vars slice"}, {Name: "SynVars", Doc: "the list of synaptic variables saved"}, {Name: "SynVarIndexes", Doc: "index of synaptic variable in the SynVars slice"}, {Name: "Ring", Doc: "the circular ring index -- Max here is max number of values to store, Len is number stored, and Index(Len-1) is the most recent one, etc"}, {Name: "MaxData", Doc: "max data parallel data per unit"}, {Name: "LayData", Doc: "the layer data -- map keyed by layer name"}, {Name: "UnMinPer", Doc: "unit var min values for each Ring.Max * variable"}, {Name: "UnMaxPer", Doc: "unit var max values for each Ring.Max * variable"}, {Name: "UnMinVar", Doc: "min values for unit variables"}, {Name: "UnMaxVar", Doc: "max values for unit variables"}, {Name: "SynMinVar", Doc: "min values for syn variables"}, {Name: "SynMaxVar", Doc: "max values for syn variables"}, {Name: "Counters", Doc: "counter strings"}, {Name: "RasterCtrs", Doc: "raster counter values"}, {Name: "RasterMap", Doc: "map of raster counter values to record numbers"}, {Name: "RastCtr", Doc: "dummy raster counter when passed a -1 -- increments and wraps around"}}})
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetView", IDName: "net-view", Doc: "NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d\n3D framework.", Methods: []types.Method{{Name: "PlotSelectedUnit", Doc: "PlotSelectedUnit opens a window with a plot of all the data for the\ncurrently selected unit.\nUseful for replaying detailed trace for units of interest.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"Table", "PlotEditor"}}, {Name: "Current", Doc: "Current records the current state of the network, including synaptic values,\nand updates the display.  Use this when switching to NetView tab after network\nhas been running while viewing another tab, because the network state\nis typically not recored then.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}, {Name: "SaveWeights", Doc: "SaveWeights saves the network weights.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "OpenWeights", Doc: "OpenWeights opens the network weights.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "ShowNonDefaultParams", Doc: "ShowNonDefaultParams shows a dialog of all the parameters that\nare not at their default values in the network.  Useful for setting params.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowAllParams", Doc: "ShowAllParams shows a dialog of all the parameters in the network.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyLayerParams", Doc: "ShowKeyLayerParams shows a dialog with a listing for all layers in the network,\nof the most important layer-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyPathParams", Doc: "ShowKeyPathParams shows a dialog with a listing for all Recv pathways in the network,\nof the most important pathway-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}}, Embeds: []types.Field{{Name: "Frame"}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "Var", Doc: "current variable that we're viewing"}, {Name: "Di", Doc: "current data parallel index di, for networks capable of processing input patterns in parallel."}, {Name: "Vars", Doc: "the list of variables to view"}, {Name: "SynVars", Doc: "list of synaptic variables"}, {Name: "SynVarsMap", Doc: "map of synaptic variable names to index"}, {Name: "VarParams", Doc: "parameters for the list of variables to view"}, {Name: "CurVarParams", Doc: "current var params -- only valid during Update of display"}, {Name: "Params", Doc: "parameters controlling how the view is rendered"}, {Name: "ColorMap", Doc: "color map for mapping values to colors -- set by name in Params"}, {Name: "ColorMapButton", Doc: "color map value representing ColorMap"}, {Name: "RecNo", Doc: "record number to display -- use -1 to always track latest, otherwise in range"}, {Name: "LastCtrs", Doc: "last non-empty counters string provided -- re-used if no new one"}, {Name: "CurCtrs", Doc: "current counters"}, {Name: "Data", Doc: "contains all the network data with history"}, {Name: "DataMu", Doc: "mutex on data access"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.NetView", IDName: "net-view", Doc: "NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d\n3D framework.", Methods: []types.Method{{Name: "PlotSelectedUnit", Doc: "PlotSelectedUnit opens a window with a plot of all the data for the\ncurrently selected unit.\nUseful for replaying detailed trace for units of interest.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"Table", "PlotEditor"}}, {Name: "Current", Doc: "Current records the current state of the network, including synaptic values,\nand updates the display.  Use this when switching to NetView tab after network\nhas been running while viewing another tab, because the network state\nis typically not recored then.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}}, {Name: "SaveWeights", Doc: "SaveWeights saves the network weights.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "OpenWeights", Doc: "OpenWeights opens the network weights.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Args: []string{"filename"}}, {Name: "ShowNonDefaultParams", Doc: "ShowNonDefaultParams shows a dialog of all the parameters that\nare not at their default values in the network.  Useful for setting params.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowAllParams", Doc: "ShowAllParams shows a dialog of all the parameters in the network.", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyLayerParams", Doc: "ShowKeyLayerParams shows a dialog with a listing for all layers in the network,\nof the most important layer-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}, {Name: "ShowKeyPathParams", Doc: "ShowKeyPathParams shows a dialog with a listing for all Recv pathways in the network,\nof the most important pathway-level params (specific to each algorithm)", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Returns: []string{"string"}}}, Embeds: []types.Field{{Name: "Frame"}}, Fields: []types.Field{{Name: "Net", Doc: "the network that we're viewing"}, {Name: "Var", Doc: "current variable that we're viewing"}, {Name: "Di", Doc: "current data parallel index di, for networks capable of processing input patterns in parallel."}, {Name: "Vars", Doc: "the list of variables to view"}, {Name: "SynVars", Doc: "list of synaptic variables"}, {Name: "SynVarsMap", Doc: "map of synaptic variable names to index"}, {Name: "VarOptions", Doc: "parameters for the list of variables to view"}, {Name: "CurVarOptions", Doc: "current var params -- only valid during Update of display"}, {Name: "Options", Doc: "parameters controlling how the view is rendered"}, {Name: "ColorMap", Doc: "color map for mapping values to colors -- set by name in Options"}, {Name: "ColorMapButton", Doc: "color map value representing ColorMap"}, {Name: "RecNo", Doc: "record number to display -- use -1 to always track latest, otherwise in range"}, {Name: "LastCtrs", Doc: "last non-empty counters string provided -- re-used if no new one"}, {Name: "CurCtrs", Doc: "current counters"}, {Name: "Data", Doc: "contains all the network data with history"}, {Name: "DataMu", Doc: "mutex on data access"}, {Name: "hasPaths", Doc: "these are used to detect need to update"}, {Name: "pathTypeShown"}, {Name: "pathWidthShown"}}})
 
 // NewNetView returns a new [NetView] with the given optional parent:
 // NetView is a Cogent Core Widget that provides a 3D network view using the Cogent Core gi3d
@@ -14962,20 +15011,20 @@ func (t *NetView) SetSynVars(v ...string) *NetView <span class="cov0" title="0">
 // map of synaptic variable names to index
 func (t *NetView) SetSynVarsMap(v map[string]int) *NetView <span class="cov0" title="0">{ t.SynVarsMap = v; return t }</span>
 
-// SetVarParams sets the [NetView.VarParams]:
+// SetVarOptions sets the [NetView.VarOptions]:
 // parameters for the list of variables to view
-func (t *NetView) SetVarParams(v map[string]*VarParams) *NetView <span class="cov0" title="0">{ t.VarParams = v; return t }</span>
+func (t *NetView) SetVarOptions(v map[string]*VarOptions) *NetView <span class="cov0" title="0">{ t.VarOptions = v; return t }</span>
 
-// SetCurVarParams sets the [NetView.CurVarParams]:
+// SetCurVarOptions sets the [NetView.CurVarOptions]:
 // current var params -- only valid during Update of display
-func (t *NetView) SetCurVarParams(v *VarParams) *NetView <span class="cov0" title="0">{ t.CurVarParams = v; return t }</span>
+func (t *NetView) SetCurVarOptions(v *VarOptions) *NetView <span class="cov0" title="0">{ t.CurVarOptions = v; return t }</span>
 
-// SetParams sets the [NetView.Params]:
+// SetOptions sets the [NetView.Options]:
 // parameters controlling how the view is rendered
-func (t *NetView) SetParams(v Params) *NetView <span class="cov0" title="0">{ t.Params = v; return t }</span>
+func (t *NetView) SetOptions(v Options) *NetView <span class="cov0" title="0">{ t.Options = v; return t }</span>
 
 // SetColorMap sets the [NetView.ColorMap]:
-// color map for mapping values to colors -- set by name in Params
+// color map for mapping values to colors -- set by name in Options
 func (t *NetView) SetColorMap(v *colormap.Map) *NetView <span class="cov0" title="0">{ t.ColorMap = v; return t }</span>
 
 // SetColorMapButton sets the [NetView.ColorMapButton]:
@@ -15002,11 +15051,13 @@ func (t *NetView) SetData(v NetData) *NetView <span class="cov0" title="0">{ t.D
 // mutex on data access
 func (t *NetView) SetDataMu(v sync.RWMutex) *NetView <span class="cov0" title="0">{ t.DataMu = v; return t }</span>
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.RasterParams", IDName: "raster-params", Doc: "RasterParams holds parameters controlling the raster plot view", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "On", Doc: "if true, show a raster plot over time, otherwise units"}, {Name: "XAxis", Doc: "if true, the raster counter (time) is plotted across the X axis -- otherwise the Z depth axis"}, {Name: "Max", Doc: "maximum count for the counter defining the raster plot"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. 1 default"}, {Name: "UnitHeight", Doc: "height multiplier for units, where 1 = full height.. 0.2 default"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.RasterOptions", IDName: "raster-options", Doc: "RasterOptions holds parameters controlling the raster plot view", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "On", Doc: "if true, show a raster plot over time, otherwise units"}, {Name: "XAxis", Doc: "if true, the raster counter (time) is plotted across the X axis -- otherwise the Z depth axis"}, {Name: "Max", Doc: "maximum count for the counter defining the raster plot"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. 1 default"}, {Name: "UnitHeight", Doc: "height multiplier for units, where 1 = full height.. 0.2 default"}}})
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.Params", IDName: "params", Doc: "Params holds parameters controlling how the view is rendered", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Raster", Doc: "raster plot parameters"}, {Name: "NoSynData", Doc: "do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "PathType", Doc: "if non-empty, this is the type pathway to show when there are multiple pathways from the same layer -- e.g., Inhib, Lateral, Forward, etc"}, {Name: "MaxRecs", Doc: "maximum number of records to store to enable rewinding through prior states"}, {Name: "NVarCols", Doc: "number of variable columns"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. .9 default"}, {Name: "LayNmSize", Doc: "size of the layer name labels -- entire network view is unit sized"}, {Name: "ColorMap", Doc: "name of color map to use"}, {Name: "ZeroAlpha", Doc: "opacity (0-1) of zero values -- greater magnitude values become increasingly opaque on either side of this minimum"}, {Name: "NetView", Doc: "our netview, for update method"}, {Name: "NFastSteps", Doc: "the number of records to jump for fast forward/backward"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.Options", IDName: "options", Doc: "Options holds parameters controlling how the view is rendered", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Paths", Doc: "whether to display the pathways between layers as arrows"}, {Name: "PathType", Doc: "path type name(s) to display (space separated),\nfor path arrows, and when there are multiple pathways from the same layer.\nUses case insensitive contains logic for each name."}, {Name: "PathWidth", Doc: "width of the path arrows, in normalized units"}, {Name: "Raster", Doc: "raster plot parameters"}, {Name: "NoSynData", Doc: "do not record synapse level data -- turn this on for very large networks where recording the entire synaptic state would be prohibitive"}, {Name: "MaxRecs", Doc: "maximum number of records to store to enable rewinding through prior states"}, {Name: "NVarCols", Doc: "number of variable columns"}, {Name: "UnitSize", Doc: "size of a single unit, where 1 = full width and no space.. .9 default"}, {Name: "LayerNameSize", Doc: "size of the layer name labels -- entire network view is unit sized"}, {Name: "ColorMap", Doc: "name of color map to use"}, {Name: "ZeroAlpha", Doc: "opacity (0-1) of zero values -- greater magnitude values become increasingly opaque on either side of this minimum"}, {Name: "NFastSteps", Doc: "the number of records to jump for fast forward/backward"}}})
 
-var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.VarParams", IDName: "var-params", Doc: "VarParams holds parameters for display of each variable", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Var", Doc: "name of the variable"}, {Name: "ZeroCtr", Doc: "keep Min - Max centered around 0, and use negative heights for units -- else use full min-max range for height (no negative heights)"}, {Name: "Range", Doc: "range to display"}, {Name: "MinMax", Doc: "if not using fixed range, this is the actual range of data"}}})
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.VarOptions", IDName: "var-options", Doc: "VarOptions holds parameters for display of each variable", Directives: []types.Directive{{Tool: "types", Directive: "add"}}, Fields: []types.Field{{Name: "Var", Doc: "name of the variable"}, {Name: "ZeroCtr", Doc: "keep Min - Max centered around 0, and use negative heights for units -- else use full min-max range for height (no negative heights)"}, {Name: "Range", Doc: "range to display"}, {Name: "MinMax", Doc: "if not using fixed range, this is the actual range of data"}}})
+
+var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.sideData", IDName: "side-data", Fields: []types.Field{{Name: "pth"}, {Name: "rSide"}}})
 
 var _ = types.AddType(&amp;types.Type{Name: "github.com/emer/emergent/v2/netview.ViewUpdate", IDName: "view-update", Doc: "ViewUpdate manages time scales for updating the NetView", Fields: []types.Field{{Name: "View", Doc: "the network view"}, {Name: "Testing", Doc: "whether in testing mode -- can be set in advance to drive appropriate updating"}, {Name: "Text", Doc: "text to display at the bottom of the view"}, {Name: "On", Doc: "toggles update of display on"}, {Name: "SkipInvis", Doc: "if true, do not record network data when the NetView is invisible -- this speeds up running when not visible, but the NetView display will not show the current state when switching back to it"}, {Name: "Train", Doc: "at what time scale to update the display during training?"}, {Name: "Test", Doc: "at what time scale to update the display during testing?"}}})
 </pre>
@@ -15116,7 +15167,7 @@ func (vu *ViewUpdate) UpdateWhenStopped() <span class="cov0" title="0">{
                 vu.View.RecordCounters(vu.Text)
                 return
         }</span>
-        <span class="cov0" title="0">if !vu.View.Params.Raster.On </span><span class="cov0" title="0">{ // always record when not in raster mode
+        <span class="cov0" title="0">if !vu.View.Options.Raster.On </span><span class="cov0" title="0">{ // always record when not in raster mode
                 vu.View.Record(vu.Text, -1) // -1 = use a dummy counter
         }</span>
         // todo: updating is not available here -- needed?
@@ -15136,7 +15187,7 @@ func (vu *ViewUpdate) UpdateTime(time etime.Times) <span class="cov0" title="0">
                 vu.GoUpdate()
         }</span> else<span class="cov0" title="0"> {
                 if viewUpdate &lt; etime.Trial &amp;&amp; time == etime.Trial </span><span class="cov0" title="0">{
-                        if vu.View.Params.Raster.On </span><span class="cov0" title="0">{ // no extra rec here
+                        if vu.View.Options.Raster.On </span><span class="cov0" title="0">{ // no extra rec here
                                 vu.View.Data.RecordLastCtrs(vu.Text)
                                 if vu.View.IsVisible() </span><span class="cov0" title="0">{
                                         vu.View.GoUpdateView()
@@ -15161,7 +15212,7 @@ func (vu *ViewUpdate) IsCycleUpdating() bool <span class="cov0" title="0">{
         <span class="cov0" title="0">if viewUpdate == etime.Cycle </span><span class="cov0" title="0">{
                 return true
         }</span>
-        <span class="cov0" title="0">if vu.View.Params.Raster.On </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if vu.View.Options.Raster.On </span><span class="cov0" title="0">{
                 return true
         }</span>
         <span class="cov0" title="0">return false</span>
@@ -15189,7 +15240,7 @@ func (vu *ViewUpdate) UpdateCycle(cyc int) <span class="cov0" title="0">{
         if viewUpdate &gt; etime.ThetaCycle </span><span class="cov0" title="0">{
                 return
         }</span>
-        <span class="cov0" title="0">if vu.View.Params.Raster.On </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if vu.View.Options.Raster.On </span><span class="cov0" title="0">{
                 vu.UpdateCycleRaster(cyc)
                 return
         }</span>
