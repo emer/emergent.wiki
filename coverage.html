@@ -10954,14 +10954,14 @@ func (lp *Loop) AddNewEvent(name string, atCtr int, fun func()) *Event <span cla
         return ev
 }</span>
 
-// EventByName returns event by name, false if not found
-func (lp *Loop) EventByName(name string) (*Event, bool) <span class="cov0" title="0">{
+// EventByName returns event by name, nil if not found
+func (lp *Loop) EventByName(name string) *Event <span class="cov0" title="0">{
         for _, ev := range lp.Events </span><span class="cov0" title="0">{
                 if ev.Name == name </span><span class="cov0" title="0">{
-                        return ev, true
+                        return ev
                 }</span>
         }
-        <span class="cov0" title="0">return nil, false</span>
+        <span class="cov0" title="0">return nil</span>
 }
 
 // SkipToMax sets the counter to its Max value for this level.
