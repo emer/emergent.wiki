@@ -2374,7 +2374,7 @@ import (
         "cogentcore.org/core/base/iox/tomlx"
         "cogentcore.org/core/base/mpi"
         "cogentcore.org/core/base/reflectx"
-        "github.com/iancoleman/strcase"
+        "cogentcore.org/core/base/strcase"
 )
 
 // SetFromArgs sets Config values from command-line args,
@@ -2554,7 +2554,7 @@ func addAllCases(nm, path string, pval reflect.Value, allArgs map[string]reflect
         allArgs[strings.ToLower(nm)] = pval
         allArgs[strcase.ToKebab(nm)] = pval
         allArgs[strcase.ToSnake(nm)] = pval
-        allArgs[strcase.ToScreamingSnake(nm)] = pval</span>
+        allArgs[strcase.ToSNAKE(nm)] = pval</span>
 }
 
 // fieldArgNamesStruct returns map of all the different ways the field names
@@ -11670,7 +11670,7 @@ func (sw *Scene) WidgetTooltip(pos image.Point) (string, image.Point) <span clas
         pt := sw.PathAtPoint(lpos)
         if pt != nil </span><span class="cov0" title="0">{
                 pe := pt.AsEmer()
-                tt := "[Click to edit] " + pe.Name + " " + pt.TypeName()
+                tt := "[Click to edit] " + pe.Name + " " + pt.StyleClass()
                 if pe.Doc != "" </span><span class="cov0" title="0">{
                         tt += ": " + pe.Doc
                 }</span>
@@ -14041,13 +14041,15 @@ type Options struct { //types:add
         // whether to display the pathways between layers as arrows
         Paths bool
 
-        // path type name(s) to display (space separated),
-        // for path arrows, and when there are multiple pathways from the same layer.
+        // path type name(s) to display (space separated), for path arrows,
+        // and when there are multiple pathways from the same layer.
+        // For arrows, uses the style class names to match, which includes type name
+        // and other factors.
         // Uses case insensitive contains logic for each name.
         PathType string
 
         // width of the path arrows, in normalized units
-        PathWidth float32 `default:"0.002"`
+        PathWidth float32 `min:"0.0001" max:".05" step:"0.001" default:"0.002"`
 
         // raster plot parameters
         Raster RasterOptions `display:"inline"`
@@ -14187,8 +14189,10 @@ func (vp *VarOptions) SetProps(pstr string) <span class="cov0" title="0">{
 package netview
 
 import (
+        "cmp"
         "fmt"
         "math"
+        "slices"
         "strings"
 
         "cogentcore.org/core/base/errors"
@@ -14320,7 +14324,42 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
 
         lineWidth := nv.Options.PathWidth
 
-        layPosSize := func(lb *emer.LayerBase) (math32.Vector3, math32.Vector3) </span><span class="cov0" title="0">{
+        // weight factors applied to distance for the different sides,
+        // to encourage / discourage choice of sides.
+        // In general the sides are preferred, and back is discouraged.
+        sideWeights := [4]float32{1.1, 1, 1, 1.1}
+
+        type pathData struct {
+                path               emer.Path
+                sSide, rSide, cat  int
+                sIdx, sN, rIdx, rN int // indexes and numbers for each side
+                sPos, rPos         math32.Vector3
+        }
+
+        pdIdx := func(side, cat int) int </span><span class="cov0" title="0">{
+                return side*3 + cat
+        }</span>
+
+        <span class="cov0" title="0">type layerData struct {
+                paths     [12][]*pathData // by side * category
+                selfPaths []*pathData
+        }
+
+        layPaths := make([]layerData, nlay)
+
+        // 0 = forward, "left" side; 1 = lateral, "middle"; 2 = back, "right"
+        sideCat := func(rLayY, sLayY float32) int </span><span class="cov0" title="0">{
+                if rLayY &lt; sLayY </span><span class="cov0" title="0">{
+                        return 2
+                }</span> else<span class="cov0" title="0"> if rLayY == sLayY </span><span class="cov0" title="0">{
+                        return 1
+                }</span>
+                <span class="cov0" title="0">return 0</span>
+        }
+
+        // returns layer position and size in normalized display coordinates (NDC)
+        // using the correct rendering coordinate system: X = X, Y &lt;-&gt; Z
+        <span class="cov0" title="0">layPosSize := func(lb *emer.LayerBase) (math32.Vector3, math32.Vector3) </span><span class="cov0" title="0">{
                 lp := lb.Pos.Pos
                 lp.Y = -lp.Y
                 lp = lp.Sub(nmin).Mul(nsc).Sub(poff)
@@ -14334,6 +14373,7 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
         <span class="cov0" title="0">sideMids := []math32.Vector3{{0.5, 0, 0}, {0, 0, -0.5}, {1, 0, -0.5}, {0.5, 0, -1}}
         sideDims := []math32.Dims{math32.X, math32.Z, math32.Z, math32.X}
 
+        // returns the matrix
         sideMtx := func(side int, prop float32) math32.Vector3 </span><span class="cov0" title="0">{
                 dim := sideDims[side]
                 smat := sideMids[side]
@@ -14344,125 +14384,243 @@ func (nv *NetView) UpdatePaths() <span class="cov0" title="0">{
                 <span class="cov0" title="0">return smat</span>
         }
 
-        // 0 = forward, "left" side; 1 = lateral, "middle"; 2 = back, "right"
-        <span class="cov0" title="0">sideCat := func(rLayY, sLayY float32) int </span><span class="cov0" title="0">{
-                if rLayY &lt; sLayY </span><span class="cov0" title="0">{
-                        return 2
-                }</span> else<span class="cov0" title="0"> if rLayY == sLayY </span><span class="cov0" title="0">{
-                        return 1
+        <span class="cov0" title="0">laySidePos := func(lb *emer.LayerBase, side, cat, idx, n int, off float32) math32.Vector3 </span><span class="cov0" title="0">{
+                prop := (float32(cat) / 3) + (float32(idx)+off)/float32(3*n)
+                pos, sz := layPosSize(lb)
+                mat := sideMtx(side, prop)
+                return pos.Add(sz.Mul(mat))
+        }</span>
+
+        // returns the sending, recv positions of the path,
+        // for point at given index along side, cat
+        <span class="cov0" title="0">setPathPos := func(pd *pathData) </span><span class="cov0" title="0">{
+                pt := pd.path
+                sb := pt.SendLayer().AsEmer()
+                rb := pt.RecvLayer().AsEmer()
+                off := float32(0.4)
+                if rb.Index &lt; sb.Index </span><span class="cov0" title="0">{
+                        off = 0.6
                 }</span>
-                <span class="cov0" title="0">return 0</span>
+                <span class="cov0" title="0">pd.sPos = laySidePos(sb, pd.sSide, pd.cat, pd.sIdx, pd.sN, off)
+                pd.rPos = laySidePos(rb, pd.rSide, pd.cat, pd.rIdx, pd.rN, off)
+                return</span>
         }
 
-        <span class="cov0" title="0">type sideData struct {
-                pth   emer.Path
-                rSide int
-        }
+        // first pass: find the side to make connections on, based on shortest weighted length
+        <span class="cov0" title="0">for si := range nlay </span><span class="cov0" title="0">{
+                sl := nv.Net.EmerLayer(si)
+                sb := sl.AsEmer()
+                slayData := &amp;layPaths[sb.Index]
+                sLayPos, _ := layPosSize(sb)
 
-        for li := range nlay </span><span class="cov0" title="0">{
-                ly := nv.Net.EmerLayer(li)
-                lb := ly.AsEmer()
-                sLayPos, sLaySz := layPosSize(lb)
-
-                var sides [12][]sideData // by sending side * category
-                npt := ly.NumSendPaths()
+                npt := sl.NumSendPaths()
                 for pi := range npt </span><span class="cov0" title="0">{
-                        pt := ly.SendPath(pi)
-                        if !nv.pathTypeNameMatch(pt.TypeName()) </span><span class="cov0" title="0">{
+                        pt := sl.SendPath(pi)
+                        if !nv.pathTypeNameMatch(pt.StyleClass()) </span><span class="cov0" title="0">{
                                 continue</span>
                         }
                         <span class="cov0" title="0">rb := pt.RecvLayer().AsEmer()
-                        rLayPos, rLaySz := layPosSize(rb)
-                        minDist := float32(math.MaxFloat32)
-                        minSidx := 0
-                        minRside := 0
+                        if sb.Index == rb.Index </span><span class="cov0" title="0">{ // self
+                                slayData.selfPaths = append(slayData.selfPaths, &amp;pathData{path: pt, cat: 1})
+                                continue</span>
+                        }
+                        <span class="cov0" title="0">minDist := float32(math.MaxFloat32)
+                        var minData *pathData
                         for sSide := range 4 </span><span class="cov0" title="0">{
+                                swt := sideWeights[sSide]
                                 for rSide := range 4 </span><span class="cov0" title="0">{
+                                        rwt := sideWeights[rSide]
+                                        rLayPos, _ := layPosSize(rb)
                                         cat := sideCat(rLayPos.Y, sLayPos.Y)
-                                        prop := (float32(cat) + 0.5) * .3333
-                                        smat := sideMtx(sSide, prop)
-                                        rmat := sideMtx(rSide, prop)
-                                        spos := sLayPos.Add(sLaySz.Mul(smat))
-                                        rpos := rLayPos.Add(rLaySz.Mul(rmat))
-                                        dist := rpos.Sub(spos).Length()
+                                        pd := &amp;pathData{path: pt, sSide: sSide, rSide: rSide, cat: cat, sN: 1, rN: 1}
+                                        setPathPos(pd)
+                                        dist := pd.rPos.Sub(pd.sPos).Length() * swt * rwt
                                         if dist &lt; minDist </span><span class="cov0" title="0">{
                                                 minDist = dist
-                                                minSidx = sSide*3 + cat
-                                                minRside = rSide
+                                                minData = pd
                                         }</span>
                                 }
                         }
-                        <span class="cov0" title="0">sides[minSidx] = append(sides[minSidx], sideData{pth: pt, rSide: minRside})</span>
+                        <span class="cov0" title="0">i := pdIdx(minData.sSide, minData.cat)
+                        slayData.paths[i] = append(slayData.paths[i], minData)
+                        rlayData := &amp;layPaths[rb.Index]
+                        i = pdIdx(minData.rSide, minData.cat)
+                        rlayData.paths[i] = append(rlayData.paths[i], minData)</span>
                 }
-                <span class="cov0" title="0">for sSide := range 4 </span><span class="cov0" title="0">{
+        }
+        <span class="cov0" title="0">for li := range nlay </span><span class="cov0" title="0">{
+                ly := nv.Net.EmerLayer(li)
+                lb := ly.AsEmer()
+                layData := &amp;layPaths[lb.Index]
+                for side := range 4 </span><span class="cov0" title="0">{
                         for cat := range 3 </span><span class="cov0" title="0">{
-                                sidx := sSide*3 + cat
-                                pths := sides[sidx]
+                                pidx := pdIdx(side, cat)
+                                pths := layData.paths[pidx]
                                 npt := len(pths)
                                 if npt == 0 </span><span class="cov0" title="0">{
                                         continue</span>
                                 }
                                 <span class="cov0" title="0">for pi, pd := range pths </span><span class="cov0" title="0">{
-                                        pt := pd.pth
-                                        rSide := pd.rSide
-                                        rb := pt.RecvLayer().AsEmer()
-                                        sb := pt.AsEmer()
-                                        rLayPos, rLaySz := layPosSize(rb)
-                                        off := float32(0.4)
-                                        if rb.Index &lt; lb.Index </span><span class="cov0" title="0">{
-                                                off = 0.6
-                                        }</span> else<span class="cov0" title="0"> if rb.Index == lb.Index </span><span class="cov0" title="0">{
-                                                off = 0.2
-                                        }</span>
-                                        <span class="cov0" title="0">prop := 0.3333 * (float32(cat) + float32(pi) + off) / float32(npt)
-                                        smat := sideMtx(sSide, prop)
-                                        rmat := sideMtx(rSide, prop)
-                                        spos := sLayPos.Add(sLaySz.Mul(smat))
-                                        rpos := rLayPos.Add(rLaySz.Mul(rmat))
-                                        clr := colors.Spaced(pt.TypeNumber())
-                                        if rb.Index == lb.Index </span><span class="cov0" title="0">{ // self prjn
-                                                spm := nv.selfPrjn(se, sSide)
-                                                sfgp := xyz.NewGroup(pathsGp)
-                                                sfgp.SetName(sb.Name)
-                                                sfp := xyz.NewSolid(sfgp).SetMesh(spm).SetColor(clr)
-                                                sfp.SetName(sb.Name)
-                                                sfp.Pose.Pos = spos
+                                        if pd.path.RecvLayer() == ly </span><span class="cov0" title="0">{
+                                                pd.rIdx = pi
+                                                pd.rN = npt
                                         }</span> else<span class="cov0" title="0"> {
-                                                xyz.NewArrow(se, pathsGp, sb.Name, spos, rpos, lineWidth, clr, xyz.NoStartArrow, xyz.EndArrow, 4, .5, 4)
+                                                pd.sIdx = pi
+                                                pd.sN = npt
                                         }</span>
                                 }
                         }
                 }
         }
+        // now we have the full set of data, sort positions
+        <span class="cov0" title="0">for range 10 </span><span class="cov0" title="0">{ // 10 seems to get as much as 100 on complex networks
+                for li := range nlay </span><span class="cov0" title="0">{
+                        ly := nv.Net.EmerLayer(li)
+                        lb := ly.AsEmer()
+                        layData := &amp;layPaths[lb.Index]
+                        for side := range 4 </span><span class="cov0" title="0">{
+                                for cat := range 3 </span><span class="cov0" title="0">{
+                                        pidx := pdIdx(side, cat)
+                                        pths := layData.paths[pidx]
+                                        npt := len(pths)
+                                        if npt == 0 </span><span class="cov0" title="0">{
+                                                continue</span>
+                                        }
+                                        <span class="cov0" title="0">for _, pd := range pths </span><span class="cov0" title="0">{
+                                                if pd.path.RecvLayer() == ly </span><span class="cov0" title="0">{
+                                                        setPathPos(pd)
+                                                }</span>
+                                        }
+                                }
+                        }
+                }
+                <span class="cov0" title="0">orderChanged := false
+                for li := range nlay </span><span class="cov0" title="0">{
+                        ly := nv.Net.EmerLayer(li)
+                        lb := ly.AsEmer()
+                        layData := &amp;layPaths[lb.Index]
+                        for side := range 4 </span><span class="cov0" title="0">{
+                                for cat := range 3 </span><span class="cov0" title="0">{
+                                        pidx := pdIdx(side, cat)
+                                        pths := layData.paths[pidx]
+                                        npt := len(pths)
+                                        if npt == 0 </span><span class="cov0" title="0">{
+                                                continue</span>
+                                        }
+                                        <span class="cov0" title="0">slices.SortStableFunc(pths, func(a, b *pathData) int </span><span class="cov0" title="0">{
+                                                if a.path.RecvLayer() == ly </span><span class="cov0" title="0">{
+                                                        return -cmp.Compare(a.sPos.Dim(sideDims[a.rSide]), b.sPos.Dim(sideDims[b.rSide]))
+                                                }</span> else<span class="cov0" title="0"> {
+                                                        return -cmp.Compare(a.rPos.Dim(sideDims[a.sSide]), b.rPos.Dim(sideDims[b.sSide]))
+                                                }</span>
+                                        })
+                                        <span class="cov0" title="0">for pi, pd := range pths </span><span class="cov0" title="0">{
+                                                if pd.path.RecvLayer() == ly </span><span class="cov0" title="0">{
+                                                        if pi != pd.rIdx </span><span class="cov0" title="0">{
+                                                                orderChanged = true
+                                                                pd.rIdx = pi
+                                                        }</span>
+                                                } else<span class="cov0" title="0"> {
+                                                        if pi != pd.sIdx </span><span class="cov0" title="0">{
+                                                                orderChanged = true
+                                                                pd.sIdx = pi
+                                                        }</span>
+                                                }
+                                        }
+                                }
+                        }
+                }
+                <span class="cov0" title="0">if !orderChanged </span><span class="cov0" title="0">{
+                        break</span>
+                }
+        }
+
+        // final render
+        <span class="cov0" title="0">for li := range nlay </span><span class="cov0" title="0">{
+                ly := nv.Net.EmerLayer(li)
+                lb := ly.AsEmer()
+                layData := &amp;layPaths[lb.Index]
+                for side := range 4 </span><span class="cov0" title="0">{
+                        for cat := range 3 </span><span class="cov0" title="0">{
+                                pidx := pdIdx(side, cat)
+                                pths := layData.paths[pidx]
+                                for _, pd := range pths </span><span class="cov0" title="0">{
+                                        if pd.path.RecvLayer() != ly </span><span class="cov0" title="0">{
+                                                continue</span>
+                                        }
+                                        <span class="cov0" title="0">pt := pd.path
+                                        pb := pt.AsEmer()
+                                        clr := colors.Spaced(pt.TypeNumber())
+                                        xyz.NewArrow(se, pathsGp, pb.Name, pd.sPos, pd.rPos, lineWidth, clr, xyz.NoStartArrow, xyz.EndArrow, 4, .5, 4)</span>
+                                }
+                        }
+                }
+                <span class="cov0" title="0">npt := len(layData.selfPaths)
+                if npt == 0 </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                // determine which side to put the self connections on.
+                // they will show up in the front by default.
+                <span class="cov0" title="0">var totLeft, totRight int
+                for side := 1; side &lt;= 2; side++ </span><span class="cov0" title="0">{ // left, right
+                        for cat := range 3 </span><span class="cov0" title="0">{
+                                pidx := pdIdx(side, cat)
+                                if side == 1 </span><span class="cov0" title="0">{
+                                        totLeft += len(layData.paths[pidx])
+                                }</span> else<span class="cov0" title="0"> {
+                                        totRight += len(layData.paths[pidx])
+                                }</span>
+                        }
+                }
+                <span class="cov0" title="0">selfSide := 1 // left
+                if totRight &lt; totLeft </span><span class="cov0" title="0">{
+                        selfSide = 2 // right
+                }</span>
+                <span class="cov0" title="0">for pi, pd := range layData.selfPaths </span><span class="cov0" title="0">{
+                        pt := pd.path
+                        pb := pt.AsEmer()
+                        pd.sSide, pd.rSide = selfSide, selfSide
+                        clr := colors.Spaced(pt.TypeNumber())
+                        spm := nv.selfPrjn(se, pd.sSide)
+                        sfgp := xyz.NewGroup(pathsGp)
+                        sfgp.SetName(pb.Name)
+                        sfp := xyz.NewSolid(sfgp).SetMesh(spm).SetColor(clr)
+                        sfp.SetName(pb.Name)
+                        sfp.Pose.Pos = laySidePos(lb, selfSide, 1, pi, npt, 0)
+                }</span>
+        }
 }
 
-func (nv *NetView) pathTypeNameMatch(ptyp string) bool <span class="cov0" title="0">{
+func (nv *NetView) pathTypeNameMatch(pcls string) bool <span class="cov0" title="0">{
         if len(nv.Options.PathType) == 0 </span><span class="cov0" title="0">{
                 return true
         }</span>
-        <span class="cov0" title="0">ptyp = strings.ToLower(ptyp)
-        fs := strings.Fields(nv.Options.PathType)
+        <span class="cov0" title="0">cls := strings.Fields(strings.ToLower(pcls))
+        fs := strings.Fields(strings.ToLower(nv.Options.PathType))
         for _, pt := range fs </span><span class="cov0" title="0">{
-                pt = strings.ToLower(pt)
-                if strings.Contains(ptyp, pt) </span><span class="cov0" title="0">{
-                        return true
-                }</span>
+                for _, cl := range cls </span><span class="cov0" title="0">{
+                        if strings.Contains(cl, pt) </span><span class="cov0" title="0">{
+                                return true
+                        }</span>
+                }
         }
         <span class="cov0" title="0">return false</span>
 }
 
+// returns the self projection mesh, either left = 1 or right = 2
 func (nv *NetView) selfPrjn(se *xyz.Scene, side int) xyz.Mesh <span class="cov0" title="0">{
-        selfnm := fmt.Sprintf("selfPathSide%d", side) // should always be F right?
+        selfnm := fmt.Sprintf("selfPathSide%d", side)
         sm, err := se.MeshByName(selfnm)
         if err == nil </span><span class="cov0" title="0">{
                 return sm
         }</span>
         <span class="cov0" title="0">lineWidth := 1.5 * nv.Options.PathWidth
         size := float32(0.015)
-        // switch side {
-        // case 0: // F
-        sm = xyz.NewLines(se, selfnm, []math32.Vector3{{-size, 0, 0}, {-size, 0, 1.5 * size}, {size, 0, 1.5 * size}, {size, 0, 0}}, math32.Vec2(lineWidth, lineWidth), xyz.OpenLines)
-        // }
+        sideFact := float32(1.5)
+        if side == 1 </span><span class="cov0" title="0">{
+                sideFact = -1.5
+        }</span>
+        <span class="cov0" title="0">sm = xyz.NewLines(se, selfnm, []math32.Vector3{{0, 0, -size}, {sideFact * size, 0, -size}, {sideFact * size, 0, size}, {0, 0, size}}, math32.Vec2(lineWidth, lineWidth), xyz.OpenLines)
         return sm</span>
 }
 </pre>
