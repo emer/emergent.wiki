@@ -9713,7 +9713,7 @@ func (st *Stats) PCAStats(ix *table.IndexView, varNm string, layers []string) <s
         svd := &amp;st.SVD
         svd.Cond = PCAStrongThr
         for _, lnm := range layers </span><span class="cov0" title="0">{
-                svd.TableCol(ix, lnm+"_"+varNm, metric.Covariance64)
+                svd.TableColumn(ix, lnm+"_"+varNm, metric.Covariance64)
                 ln := len(svd.Values)
                 var nstr float64 // nstr := float64(svd.Rank)  this didn't work..
                 for i, v := range svd.Values </span><span class="cov0" title="0">{
@@ -9772,12 +9772,12 @@ func ConfigPCAPlot(plt *plotcore.PlotEditor, dt *table.Table, nm string) <span c
         plt.SetColumnOptions(dt.ColumnName(2), plotcore.On, plotcore.FloatMin, -3, plotcore.FloatMax, 3)
 }</span>
 
-// ClustPlot does one cluster plot on given table column name
+// ClusterPlot does one cluster plot on given table column name
 // and label name
-func ClustPlot(plt *plotcore.PlotEditor, ix *table.IndexView, colNm, lblNm string) <span class="cov0" title="0">{
+func ClusterPlot(plt *plotcore.PlotEditor, ix *table.IndexView, colNm, lblNm string) <span class="cov0" title="0">{
         nm, _ := ix.Table.MetaData["name"]
         smat := &amp;simat.SimMat{}
-        smat.TableCol(ix, colNm, lblNm, false, metric.Euclidean64)
+        smat.TableColumnStd(ix, colNm, lblNm, false, metric.Euclidean)
         pt := &amp;table.Table{}
         clust.Plot(pt, clust.Glom(smat, clust.ContrastDist), smat)
         plt.Name = colNm
