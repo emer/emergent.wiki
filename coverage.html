@@ -13414,8 +13414,11 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
         }</span>)
 
         <span class="cov0" title="0">tree.AddChildAt(nv, "tbar", func(w *core.Toolbar) </span><span class="cov0" title="0">{
-                w.Maker(nv.MakeToolbar)
-        }</span>)
+                w.FinalStyler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                        s.Wrap = true
+                }</span>)
+                <span class="cov0" title="0">w.Maker(nv.MakeToolbar)</span>
+        })
         <span class="cov0" title="0">tree.AddChildAt(nv, "netframe", func(w *core.Frame) </span><span class="cov0" title="0">{
                 w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                         s.Direction = styles.Row
