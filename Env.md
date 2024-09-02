@@ -2,11 +2,11 @@
 
 ![Agent-Environment Interface](figs/agent_env_interface.png?raw=true "Agent-Environment Interface")
 
-[Env](https://godoc.org/github.com/emer/emergent/env#Env) in the [env](https://godoc.org/github.com/emer/emergent/env) package defines an `interface` for environments, which determine the nature and sequence of State inputs to a model (and Action responses from the model that affect the environment).  An environment's States evolve over time and thus the Env is concerned with defining and managing time as well as space (States).  Indeed, in the limit of extreme realism, the environment is an *actual* physical environment (e.g., for a robot), or a [[VirtEnv]] virtual environment for simulated robots.
+[Env](https://godoc.org/github.com/emer/emergent/v2/env#Env) in the [env](https://godoc.org/github.com/emer/emergent/v2/env) package defines an `interface` for environments, which determine the nature and sequence of State inputs to a model (and Action responses from the model that affect the environment).  An environment's States evolve over time and thus the Env is concerned with defining and managing time as well as space (States).  Indeed, in the limit of extreme realism, the environment is an *actual* physical environment (e.g., for a robot), or a [[VirtEnv]] virtual environment for simulated robots.
 
 See the [Envs](https://github.com/emer/envs) repository for a number of standalone environments of more complexity.
 
-The advantage of using a common interface across models is that it makes it easier to mix-and-match environments with models.  In well-defined **paradigms**, a single common interface can definitely encompass a wide variety of environments, as demonstrated by the [Open AI Gym](https://gym.openai.com/docs/), which also provides a great template our interface.  Unfortunately, they chose the term "Observation" instead of "State" for what you get from the environment, but otherwise our interface should be compatible overall, and we definitely intend to provide a wrapper interface to the Gym (which is written in Python).  Relative to the Gym, our `Env` provides a much richer framework for managing different time scales, and having the environment manage all of that for a model is a major practical advantage of using this interface.
+The advantage of using a common interface across models is that it makes it easier to mix-and-match environments with models.  In well-defined **paradigms**, a single common interface can definitely encompass a wide variety of environments, as demonstrated by the [Open AI Gym](https://gym.openai.com/docs/), which also provides a great template our interface.  Unfortunately, they chose the term "Observation" instead of "State" for what you get from the environment, but otherwise our interface should be compatible overall, and we definitely intend to provide a wrapper interface to the Gym (which is written in Python).  
 
 # Terminology
 
@@ -30,19 +30,16 @@ Nevertheless, there are specific *paradigms* of environments that contain many e
 
 Here are the basic steps that a model uses in interacting with an Env:
 
-1. Set env-specific parameters -- these are outside the scope of the interface and paradigm / implementation-specific.  e.g, for the `env.FixedTable`, you need to set the `etable.IdxView` onto a `etable.Table` that supplies the patterns, and generally set the `Max` values on relevant `Ctr` time counter fields. 
-
-2. Call `Validate()` and check for `error`s in the setup.
+1. Set env-specific parameters -- these are outside the scope of the interface and paradigm / implementation-specific.  e.g, for the `env.FixedTable`, you need to set the `table.IndexView` onto a `table.Table` that supplies the patterns. 
 
 3. Call `Init(run)` with a given run counter (managed externally by the model and not the env), which initializes a given run ("subject") through the model.  Envs could do different things for different subjects, e.g., for between-subject designs.
 
 4. During the run, repeatedly call:
     + `Step()` to advance the env one step
-    + `Counter(scale)` to get the value of relevant counter(s), and whether they have changed since last queried.  If relevant counters have changed (e.g., a new `Epoch` has started), then perform relevant end-of-Epoch logging and computations first, *before* processing the new current env state (see next section for more details).
     + `State("elem")` to get a particular element of the state, as a Tensor, which can then be applied as an input to the model.  e.g., you can read the "Input" state from a simple pattern associator or classifier paradigm env, and apply it to the "Input" layer of a neural network.  Iterate for other elements of the state as needed (e.g., "Output" for training targets).  Again, this is all paradigm and env-specific and not determined by the interface, in terms of what state elements are available when, etc.
     + `Action("act")` (optional, depends on env) to send an action input to the env from the model.  Envs can also accept actions generated by anything, so other agents or other control parameters etc could be implemented via actions.  The Env should generally record these actions and incorporate them into the next Step function, instead of changing the current state, so it can still be queried, but that is not essential and again is env-specific.
 
-There are also various "meta data" methods that describe the kinds of State and Action elements the env supports, and which Counters it uses, but in general these should essentially be known in advance if a model is able to use a given env.  Nevertheless, they are useful for documentation and can be used for error-checking.    
+The Env can also manage `Counter` states associated with the relevant time scales of the environment, but in general it is up to the Sim to manage time through the Looper system, and coordinate with the env as needed.
     
 # Current vs. Next vs. Prev States: time is tricky..
 
@@ -50,13 +47,13 @@ In general, the Env *always* represents the *current* state of the environment. 
 
 To accommodate fully dynamic, unpredictable environments, the Env thus cannot tell you in advance when something important like a Counter state will change *until after it actually changes*.  This means that when you call the Step function, and query the Counter and find that it has changed, the current state of the env has already moved on.  Thus, per the basic operation described above, you must *first* check for changed counters after calling Step, and process any relevant changes in counter states, before moving on to process the current env state, which again is now the start of something new.
 
-For this reason, the `Counter` function returns the previous counter value, along with the current, and a bool to tell you if this counter changed:  theoretically, the state could have changed but the counter values are the same, e.g., if a counter has a Max of 1 and is thus always 0.  The `Ctr` struct maintains all this for you automatically and makes it very easy to support this interface.
+For this reason, the `Counter` function returns the previous counter value, along with the current, and a bool to tell you if this counter changed:  theoretically, the state could have changed but the counter values are the same, e.g., if a counter has a Max of 1 and is thus always 0.  The `Counter` struct maintains all this for you automatically and makes it very easy to support this interface.
 
 # TimeScales
 
 To facilitate consistency and interoperability, we have defined a set of standard time scale terms that envs are encouraged to use (this list can be extended in specific end-user packages, but others won't know about those extensions.. please file an issue if you have something that should be here!).
 
-These time scales are specifically NOT designed to address biological or other kinds of time-scales of relevance to models, and are instead *only* intended to capture environmental time scales of interest.  The list is generally in short-to-long timescale order, but the last two (Scene and Episode) are alternative, more naturalistic terms that could be at shorter scales just beyond Event.
+These timescales are now in the `etime` package, which encompasses both biological and environmental time scales.
 
 * `Event` is the smallest unit of naturalistic experience that coheres unto itself (e.g., something that could be described in a sentence).  Typically this is on the time scale of a few seconds: e.g., reaching for something, catching a ball.  In an experiment it could just be the onset of a stimulus, or the generation of a response.
 
