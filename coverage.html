@@ -3314,15 +3314,17 @@ type GUI struct {
 
         // Body is the content of the sim window
         Body *core.Body `display:"-"`
+
+        //        Toolbar is the overall sim toolbar
+        Toolbar *core.Toolbar `display:"-"`
 }
 
 // UpdateWindow triggers an update on window body,
 // to be called from within the normal event processing loop.
 // See GoUpdateWindow for version to call from separate goroutine.
 func (gui *GUI) UpdateWindow() <span class="cov0" title="0">{
-        tb := gui.Body.GetTopAppBar()
-        if tb != nil </span><span class="cov0" title="0">{
-                tb.Restyle()
+        if gui.Toolbar != nil </span><span class="cov0" title="0">{
+                gui.Toolbar.Restyle()
         }</span>
         <span class="cov0" title="0">gui.Body.Scene.NeedsRender()</span>
         // todo: could update other stuff but not really necessary
@@ -3333,14 +3335,8 @@ func (gui *GUI) UpdateWindow() <span class="cov0" title="0">{
 func (gui *GUI) GoUpdateWindow() <span class="cov0" title="0">{
         gui.Body.Scene.AsyncLock()
         defer gui.Body.Scene.AsyncUnlock()
-
-        tb := gui.Body.GetTopAppBar()
-        if tb != nil </span><span class="cov0" title="0">{
-                tb.Restyle()
-        }</span>
-        <span class="cov0" title="0">gui.Body.Scene.NeedsRender()</span>
-        // todo: could update other stuff but not really necessary
-}
+        gui.UpdateWindow()
+}</span>
 
 // Stopped is called when a run method stops running,
 // from a separate goroutine (do not call from main event loop).
@@ -3367,8 +3363,11 @@ func (gui *GUI) MakeBody(sim any, appname, title, about string) <span class="cov
         gui.SimForm = core.NewForm(split).SetStruct(sim)
         gui.SimForm.Name = "sim-form"
         if tb, ok := sim.(core.ToolbarMaker); ok </span><span class="cov0" title="0">{
-                gui.Body.AddAppBar(tb.MakeToolbar)
-        }</span>
+                gui.Body.AddTopBar(func(bar *core.Frame) </span><span class="cov0" title="0">{
+                        gui.Toolbar = core.NewToolbar(bar)
+                        gui.Toolbar.Maker(tb.MakeToolbar)
+                }</span>)
+        }
         <span class="cov0" title="0">gui.Tabs = core.NewTabs(split)
         gui.Tabs.Name = "tabs"
         split.SetSplits(.2, .8)</span>
@@ -3376,19 +3375,24 @@ func (gui *GUI) MakeBody(sim any, appname, title, about string) <span class="cov
 
 // AddNetView adds NetView in tab with given name
 func (gui *GUI) AddNetView(tabName string) *netview.NetView <span class="cov0" title="0">{
-        nvt, _ := gui.Tabs.NewTab(tabName)
+        nvt, tb := gui.Tabs.NewTab(tabName)
         nv := netview.NewNetView(nvt)
         nv.Var = "Act"
-        return nv
-}</span>
+        tb.OnFinal(events.Click, func(e events.Event) </span><span class="cov0" title="0">{
+                nv.Current()
+                nv.Update()
+        }</span>)
+        <span class="cov0" title="0">return nv</span>
+}
 
 // FinalizeGUI wraps the end functionality of the GUI
 func (gui *GUI) FinalizeGUI(closePrompt bool) <span class="cov0" title="0">{
         if closePrompt </span><span class="cov0" title="0">{
                 gui.Body.AddCloseDialog(func(d *core.Body) bool </span><span class="cov0" title="0">{
-                        d.AddTitle("Close?").AddText("Are you sure you want to close?")
-                        d.AddBottomBar(func(parent core.Widget) </span><span class="cov0" title="0">{
-                                d.AddOK(parent).SetText("Close").OnClick(func(e events.Event) </span><span class="cov0" title="0">{
+                        d.SetTitle("Close?")
+                        core.NewText(d).SetType(core.TextSupporting).SetText("Are you sure you want to close?")
+                        d.AddBottomBar(func(bar *core.Frame) </span><span class="cov0" title="0">{
+                                d.AddOK(bar).SetText("Close").OnClick(func(e events.Event) </span><span class="cov0" title="0">{
                                         gui.Body.Close()
                                 }</span>)
                         })
@@ -3437,7 +3441,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
         <span class="cov0" title="0">for _, m := range modes </span><span class="cov0" title="0">{
                 mode := m
                 tree.AddAt(p, pfx+mode.String()+"-run", func(w *core.Button) </span><span class="cov0" title="0">{
-                        tb := p.Parent.(*core.Toolbar)
+                        tb := gui.Toolbar
                         w.SetText(pfx + mode.String() + " Run").SetIcon(icons.PlayArrow).
                                 SetTooltip("Run the " + pfx + mode.String() + " process")
                         w.FirstStyler(func(s *styles.Style) </span><span class="cov0" title="0">{ s.SetEnabled(!gui.IsRunning) }</span>)
@@ -3462,7 +3466,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Manager, modes []etime
                 }</span>
 
                 <span class="cov0" title="0">tree.AddAt(p, pfx+mode.String()+"-step", func(w *core.Button) </span><span class="cov0" title="0">{
-                        tb := p.Parent.(*core.Toolbar)
+                        tb := gui.Toolbar
                         w.SetText(pfx + "Step").SetIcon(icons.SkipNext).
                                 SetTooltip("Step the " + pfx + mode.String() + " process according to the following step level and N")
                         w.FirstStyler(func(s *styles.Style) </span><span class="cov0" title="0">{
@@ -11909,11 +11913,13 @@ func (sw *Scene) LayerUnitAtPoint(pos image.Point) (lay emer.Layer, lx, ly, unIn
 // for viewing / editing the given struct object, in
 // the context of the given ctx widget.
 func FormDialog(ctx core.Widget, v any, title string) <span class="cov0" title="0">{
-        d := core.NewBody().AddTitle(title)
+        d := core.NewBody(title)
         core.NewForm(d).SetStruct(v)
         if tb, ok := v.(core.ToolbarMaker); ok </span><span class="cov0" title="0">{
-                d.AddAppBar(tb.MakeToolbar)
-        }</span>
+                d.AddTopBar(func(bar *core.Frame) </span><span class="cov0" title="0">{
+                        core.NewToolbar(bar).Maker(tb.MakeToolbar)
+                }</span>)
+        }
         <span class="cov0" title="0">d.RunWindowDialog(ctx)</span>
 }
 </pre>
@@ -13208,8 +13214,10 @@ func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotcore.PlotEditor) <span
         plt.Options.Title = "NetView " + selnm
         plt.Options.XAxis = "Rec"
 
-        b.AddAppBar(plt.MakeToolbar)
-        dt := nd.SelectedUnitTable(nv.Di)
+        b.AddTopBar(func(bar *core.Frame) </span><span class="cov0" title="0">{
+                core.NewToolbar(bar).Maker(plt.MakeToolbar)
+        }</span>)
+        <span class="cov0" title="0">dt := nd.SelectedUnitTable(nv.Di)
 
         plt.SetTable(dt)
 
@@ -14751,7 +14759,7 @@ func (nv *NetView) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 w.SetText("Options").SetIcon(icons.Settings).
                         SetTooltip("set parameters that control display (font size etc)").
                         OnClick(func(e events.Event) </span><span class="cov0" title="0">{
-                                d := core.NewBody().AddTitle(nv.Name + " Options")
+                                d := core.NewBody(nv.Name + " Options")
                                 core.NewForm(d).SetStruct(&amp;nv.Options).
                                         OnChange(func(e events.Event) </span><span class="cov0" title="0">{
                                                 nv.GoUpdateView()
