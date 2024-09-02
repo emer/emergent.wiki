@@ -84,12 +84,9 @@ First, you should find and open the go.mod file that is at the top level of your
 
 ```bash
 require (
-	github.com/emer/emergent v1.1.9
-	github.com/emer/etable v1.0.13
-	github.com/emer/leabra v1.1.9
-	github.com/goki/gi v1.0.14
-	github.com/goki/ki v1.0.4
-	github.com/goki/mat32 v1.0.2
+        cogentcore.org/core v0.3.3-0.20240902213628-48df10901467
+        github.com/emer/emergent/v2 v2.0.0-dev0.1.0.0.20240902221812-7068c809e099
+        github.com/emer/leabra/v2 v2.0.0-20240902222002-3f76fcac8486
 )
 ```
 
