@@ -27,7 +27,6 @@ go list -m -versions github.com/emer...
 
 In general, the last version of each should be mutually compatible, but sometimes we are working on "bleeding edge" changes in some of the less core packages, so there *may* be some breakage there..
 
-Note that we are currently developing the v2 version you can do `git switch v1` to access the older v1 version.
 
 # Making your own models
 
