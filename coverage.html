@@ -9787,12 +9787,12 @@ func ConfigPCAPlot(plt *plotcore.PlotEditor, dt *table.Table, nm string) <span c
 
 // ClusterPlot does one cluster plot on given table column name
 // and label name
-func ClusterPlot(plt *plotcore.PlotEditor, ix *table.IndexView, colNm, lblNm string) <span class="cov0" title="0">{
+func ClusterPlot(plt *plotcore.PlotEditor, ix *table.IndexView, colNm, lblNm string, dfunc clust.DistFunc) <span class="cov0" title="0">{
         nm, _ := ix.Table.MetaData["name"]
         smat := &amp;simat.SimMat{}
         smat.TableColumnStd(ix, colNm, lblNm, false, metric.Euclidean)
         pt := &amp;table.Table{}
-        clust.Plot(pt, clust.Glom(smat, clust.ContrastDist), smat)
+        clust.Plot(pt, clust.Glom(smat, dfunc), smat)
         plt.Name = colNm
         plt.Options.Title = "Cluster Plot of: " + nm + " " + colNm
         plt.Options.XAxis = "X"
