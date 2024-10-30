@@ -164,9 +164,9 @@ is doing.
 
 
 
-## Parameters for Network, Layers, and Projections
+## Parameters for Network, Layers, and Paths
 
-***How to set the different parameters for nodes, layers, projections,
+***How to set the different parameters for nodes, layers, paths,
 and the Network***
 
 ### ParamSets
@@ -189,9 +189,9 @@ projects that shows both Default and nondefault Params for a program).
 
 Following the defaults is the description of how to define parameters.
 
-In defining parameters, you can specify the type of object such as Layer or Projection (Prjn), the specific name of an object, such as Input, Hidden, etc. or the class of an object, such as the type of Projection or the Type of Layer.  You can explicitly define a class of Layers or Projections, so that you can define the parameters just for the objects in that class, without having to name each one explicitly.  How to do that will be defined below.
+In defining parameters, you can specify the type of object such as Layer or Path, the specific name of an object, such as Input, Hidden, etc. or the class of an object, such as the type of Path or the Type of Layer.  You can explicitly define a class of Layers or Paths, so that you can define the parameters just for the objects in that class, without having to name each one explicitly.  How to do that will be defined below.
 
-Regardless of whether you use type, class or specific name in referring to a layer or projection, you use the same statement to set parameters. See examples below, or in ra25 or various sims for the textbook.
+Regardless of whether you use type, class or specific name in referring to a layer or path, you use the same statement to set parameters. See examples below, or in ra25 or various sims for the textbook.
 
 In defining the parameters, we adopt the CSS (cascading-style-sheets) standard where parameters can
 be specified in terms of the
@@ -207,41 +207,41 @@ The **Layer Names** are defined as part of creating the layers in your
 network in the ConfigNet part of the program. Names of individual layers
 are always defined when you configure the network.
 
-**Projection Names** are automatically named by the program by concatenating
+**Path Names** are automatically named by the program by concatenating
 "SendingLayerName" + To + "ReceivingLayerName" (e.g., InputToHidden).
-Names of a Projection can also be explicitly defined in the ConfigNet
+Names of a Path can also be explicitly defined in the ConfigNet
 part of the program.
 
-The *Class* of an object (either Layer or Projection) can be defined in
+The *Class* of an object (either Layer or Path) can be defined in
 the ConfigNet part of the program. Note that you do not have to define a
 *Class* unless you need to refer to that *Class* later, such as in
 defining parameters.
 
 .Back, .Forward and .Lateral are already defined *Classes* of
-projections, that are applied to a particular projection when the
+paths, that are applied to a particular path when the
 ConnectLayer command is used. They can also be used in the ParamSet to set parameters for those classes.
 
-#### An example from the bg.go project for defining Projections to be members of the same Class
+#### An example from the bg.go project for defining Paths to be members of the same Class
 
 ##### Set different projections to be members of the same class
 
 
-The following code sets the result of net.ConnectLayers to a variable pj and then uses SetClass to set different projections to the same class.
+The following code sets the result of net.ConnectLayers to a variable pj and then uses SetClass to set different paths to the same class.
 Can then set unique parameters for all projections that are in that class with a single reference, instead of having to set the parameters for each projection independently.
 
 
 ```Go
-	pj := net.ConnectLayersPrjn(inp, mtxGo, onetoone, emer.Forward, &pbwm.DaHebbPrjn{})
-	pj.SetClass("MatrixPrjn")
+	pj := net.ConnectLayersPath(inp, mtxGo, onetoone, emer.Forward, &pbwm.DaHebbPrjn{})
+	pj.SetClass("MatrixPath")
 
-	pj = net.ConnectLayersPrjn(inp, mtxNoGo, onetoone, emer.Forward, &pbwm.DaHebbPrjn{})
-	pj.SetClass("MatrixPrjn")
+	pj = net.ConnectLayersPath(inp, mtxNoGo, onetoone, emer.Forward, &pbwm.DaHebbPrjn{})
+	pj.SetClass("MatrixPath")
 
 	pj = net.ConnectLayers(inp, pfcOut, onetoone, emer.Forward)
 	pj.SetClass("PFCFixed")
 ```
 
-#### Example from attn.go project for setting layers to a class and for setting specific projections, within a bidirectional connection, to the same class.
+#### Example from attn.go project for setting layers to a class and for setting specific paths, within a bidirectional connection, to the same class.
 
 ##### Set layers to a class:
 
@@ -270,17 +270,17 @@ Layers that are members of this class.
 	sp2.SetClass("Spatial")
 ```
 
-##### Set projections to a class when BidirConnectLayers is used. 
+##### Set paths to a class when BidirConnectLayers is used. 
 
 The first variable in the assignment statement below, spob1, is assigned the value
-of the projection from sp1 to ob1 and the second variable is assigned to
-the value of the projection from ob1 to sp1. Then you can set each
-projection to a different class.*
+of the path from sp1 to ob1 and the second variable is assigned to
+the value of the path from ob1 to sp1. Then you can set each
+path to a different class.*
 
 Between pathways
 
 ```Go
-	p1to1 := prjn.NewPoolOneToOne()
+	p1to1 := path.NewPoolOneToOne()
 	spob1, obsp1 := net.BidirConnectLayers(sp1, ob1, p1to1)
 	spob2, obsp2 := net.BidirConnectLayers(sp2, ob2, p1to1)
 	spob1.SetClass("SpatToObj")
@@ -289,9 +289,9 @@ Between pathways
 	obsp2.SetClass("ObjToSpat")
 ```
 
-Projection names are automatically generated by the program by
+Path names are automatically generated by the program by
 concatenating "SendingLayerName" + To + "ReceivingLayerName" (e.g.,
-InputToHidden). Names of a Projection can also be explicitly defined in
+InputToHidden). Names of a Path can also be explicitly defined in
 the ConfigNet part of the program.
 
 
@@ -308,11 +308,11 @@ nodes within a Layer.</span>
 
 <span class="underline">These specify parameters for Projections.</span>
 
-   		Prjn.WtInit.   *Sets different parameters for the initial weights on projections.*
+   		Path.WtInit.   *Sets different parameters for the initial weights on projections.*
 
-   		Prjn.WtScale.  *Sets parameters for scaling the weights on the projections.*
+   		Path.WtScale.  *Sets parameters for scaling the weights on the projections.*
 
-   		Prjn.Learn.    *Sets the core learning parameters.*
+   		Path.Learn.    *Sets the core learning parameters.*
 
 Following lists all the default parameters for the layers and projections in that model. In the following example, have one example of a Layer
 and one of a Projection to simplify description.  
@@ -405,20 +405,20 @@ and one of a Projection to simplify description.
 
 ///////////////////////////////////////////////////
 
-**Prjn**: InputToHidden
+**Path**: InputToHidden
 
 **WtInit:** *{ Dist: Uniform Mean: 0.5 Var: 0.25 Par: 0 Sym: true}*
 
 // randomly initialized starting weights, shape of distribution, mean of
 distribution and variance of distribution.
 
-**Example**: Prnj.WtInit.Mean
+**Example**: Path.WtInit.Mean
 
 **WtScale:** *{ Abs: 1 Rel: 1}*
 
 // whether weights are rescaled, Abs is absolute scaling of a weight, Rel is relative to other projections.
 
-**Example**: Prjn.WtScale.Abs
+**Example**: Path.WtScale.Abs
 
 **Learn:** {
 
@@ -426,15 +426,15 @@ distribution and variance of distribution.
 // whether Learning ison, learning rate, and starting value if changing learning rate over
 training.
 
-**Example**: Prjn.Learn.Learn
+**Example**: Path.Learn.Learn
 
-**Example**: Prjn.Learn.Lrate
+**Example**: Path.Learn.Lrate
 
 
 *XCal: { MLrn: 1 SetLLrn: true LLrn: 0 DRev: 0.1 DThr: 0.0001 LrnThr: 0.01 }*
 // whether both Hebbian and error correcting learning are used. **See the Paramset example below for how to set parameters for Hebbian, error-correcting learning and combined.**
 
-**Example**: Prjn.Learn.XCal.MLrn
+**Example**: Path.Learn.XCal.MLrn
 
   WtSig: { Gain: 6 Off: 1 SoftBound: true }
 
@@ -455,11 +455,11 @@ var ParamSets = params.Sets{
 
 	"Network": &params.Sheet{
 		
-		{Sel: "Prjn", Desc: "no extra learning factors",
+		{Sel: "Path", Desc: "no extra learning factors",
 			Params: params.Params{
-				"Prjn.Learn.Norm.On": "false",
-				"Prjn.Learn.Momentum.On": "false",
-				"Prjn.Learn.WtBal.On": "false",
+				"Path.Learn.Norm.On": "false",
+				"Path.Learn.Momentum.On": "false",
+				"Path.Learn.WtBal.On": "false",
 					}},
 		
 		{Sel: "Layer", Desc: "needs some special inhibition and learning params",
@@ -482,11 +482,11 @@ var ParamSets = params.Sets{
 
 	"Network": &params.Sheet{
 	
-		{Sel: "Prjn", Desc: "",
+		{Sel: "Path", Desc: "",
 			Params: params.Params{
-				"Prjn.Learn.XCal.MLrn": "0",
-				"Prjn.Learn.XCal.SetLLrn": "true",
-				"Prjn.Learn.XCal.LLrn": "1",
+				"Path.Learn.XCal.MLrn": "0",
+				"Path.Learn.XCal.SetLLrn": "true",
+				"Path.Learn.XCal.LLrn": "1",
 	}},
 	},
 	}},
@@ -495,11 +495,11 @@ var ParamSets = params.Sets{
 
 	"Network": &params.Sheet{
 
-	        {Sel: "Prjn", Desc: "",
+	        {Sel: "Path", Desc: "",
 			Params: params.Params{
-				"Prjn.Learn.XCal.MLrn": "1",
-				"Prjn.Learn.XCal.SetLLrn": "true",
-				"Prjn.Learn.XCal.LLrn": "0",
+				"Path.Learn.XCal.MLrn": "1",
+				"Path.Learn.XCal.SetLLrn": "true",
+				"Path.Learn.XCal.LLrn": "0",
 
 	}},
 	},
@@ -508,11 +508,11 @@ var ParamSets = params.Sets{
 {Name: "Hebb+ErrorDriven", Desc: "Mixed Hebbian and error-correcting learning params", Sheets: params.Sheets{
 	"Network": &params.Sheet{
 
-	        {Sel: "Prjn", Desc: "",
+	        {Sel: "Path", Desc: "",
 			Params: params.Params{
-				"Prjn.Learn.XCal.MLrn":    "1",
-				"Prjn.Learn.XCal.SetLLrn": "false",
-				"Prjn.Learn.XCal.LLrn":    "1",
+				"Path.Learn.XCal.MLrn":    "1",
+				"Path.Learn.XCal.SetLLrn": "false",
+				"Path.Learn.XCal.LLrn":    "1",
  
 ```
 
