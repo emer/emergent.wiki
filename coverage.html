@@ -3460,27 +3460,29 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 stepChoose.SetCurrentValue(cur)</span>
         }
 
-        <span class="cov0" title="0">tree.AddAt(p, "loop-mode", func(w *core.Switches) </span><span class="cov0" title="0">{
-                w.SetType(core.SwitchSegmentedButton)
-                w.Mutex = true
-                w.SetEnums(modes...)
-                w.SelectValue(curMode)
-                w.FinalStyler(func(s *styles.Style) </span><span class="cov0" title="0">{
-                        s.Grow.Set(0, 0)
-                }</span>)
-                <span class="cov0" title="0">w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                        curMode = w.SelectedItem().Value.(enums.Enum)
-                        st := loops.Stacks[curMode]
-                        if st != nil </span><span class="cov0" title="0">{
-                                curStep = st.StepLevel
-                        }</span>
-                        <span class="cov0" title="0">updateSteps()
-                        stepChoose.Update()
-                        stepN := st.Loops[curStep].StepCount
-                        stepNSpin.SetValue(float32(stepN))
-                        stepNSpin.Update()</span>
+        <span class="cov0" title="0">if len(modes) &gt; 1 </span><span class="cov0" title="0">{
+                tree.AddAt(p, "loop-mode", func(w *core.Switches) </span><span class="cov0" title="0">{
+                        w.SetType(core.SwitchSegmentedButton)
+                        w.Mutex = true
+                        w.SetEnums(modes...)
+                        w.SelectValue(curMode)
+                        w.FinalStyler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                                s.Grow.Set(0, 0)
+                        }</span>)
+                        <span class="cov0" title="0">w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                                curMode = w.SelectedItem().Value.(enums.Enum)
+                                st := loops.Stacks[curMode]
+                                if st != nil </span><span class="cov0" title="0">{
+                                        curStep = st.StepLevel
+                                }</span>
+                                <span class="cov0" title="0">updateSteps()
+                                stepChoose.Update()
+                                stepN := st.Loops[curStep].StepCount
+                                stepNSpin.SetValue(float32(stepN))
+                                stepNSpin.Update()</span>
+                        })
                 })
-        })
+        }
 
         <span class="cov0" title="0">gui.AddToolbarItem(p, ToolbarItem{Label: "Init",
                 Icon:    icons.Update,
