@@ -3416,6 +3416,7 @@ package egui
 import (
         "cmp"
         "slices"
+        "strings"
 
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
@@ -3430,8 +3431,15 @@ import (
 
 // AddLooperCtrl adds toolbar control for looper.Stacks with Init, Run, Step controls,
 // with selector for which stack is being controlled.
-func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="cov0" title="0">{
-        modes := make([]enums.Enum, len(loops.Stacks))
+// A prefix can optionally be provided if multiple loops are used.
+func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...string) <span class="cov0" title="0">{
+        pfx := ""
+        lblpfx := ""
+        if len(prefix) == 1 </span><span class="cov0" title="0">{
+                pfx = strings.ToLower(prefix[0]) + "-"
+                lblpfx = prefix[0] + " "
+        }</span>
+        <span class="cov0" title="0">modes := make([]enums.Enum, len(loops.Stacks))
         var stepChoose *core.Chooser
         var stepNSpin *core.Spinner
         i := 0
@@ -3461,7 +3469,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
         }
 
         <span class="cov0" title="0">if len(modes) &gt; 1 </span><span class="cov0" title="0">{
-                tree.AddAt(p, "loop-mode", func(w *core.Switches) </span><span class="cov0" title="0">{
+                tree.AddAt(p, pfx+"loop-mode", func(w *core.Switches) </span><span class="cov0" title="0">{
                         w.SetType(core.SwitchSegmentedButton)
                         w.Mutex = true
                         w.SetEnums(modes...)
@@ -3484,7 +3492,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 })
         }
 
-        <span class="cov0" title="0">gui.AddToolbarItem(p, ToolbarItem{Label: "Init",
+        <span class="cov0" title="0">gui.AddToolbarItem(p, ToolbarItem{Label: lblpfx + "Init",
                 Icon:    icons.Update,
                 Tooltip: "Initializes running and state for current mode.",
                 Active:  ActiveStopped,
@@ -3493,7 +3501,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 }</span>,
         })
 
-        <span class="cov0" title="0">gui.AddToolbarItem(p, ToolbarItem{Label: "Stop",
+        <span class="cov0" title="0">gui.AddToolbarItem(p, ToolbarItem{Label: lblpfx + "Stop",
                 Icon:    icons.Stop,
                 Tooltip: "Interrupts current running. Will pick back up where it left off.",
                 Active:  ActiveRunning,
@@ -3504,7 +3512,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 }</span>,
         })
 
-        <span class="cov0" title="0">tree.AddAt(p, "loop-run", func(w *core.Button) </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">tree.AddAt(p, pfx+"loop-run", func(w *core.Button) </span><span class="cov0" title="0">{
                 tb := gui.Toolbar
                 w.SetText("Run").SetIcon(icons.PlayArrow).
                         SetTooltip("Run the current mode, picking up from where it left off last time (Init to restart)")
@@ -3521,7 +3529,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 })
         })
 
-        <span class="cov0" title="0">tree.AddAt(p, "loop-step", func(w *core.Button) </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">tree.AddAt(p, pfx+"loop-step", func(w *core.Button) </span><span class="cov0" title="0">{
                 tb := gui.Toolbar
                 w.SetText("Step").SetIcon(icons.SkipNext).
                         SetTooltip("Step the current mode, according to the following step level and N")
@@ -3543,7 +3551,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 })
         })
 
-        <span class="cov0" title="0">tree.AddAt(p, "step-level", func(w *core.Chooser) </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">tree.AddAt(p, pfx+"step-level", func(w *core.Chooser) </span><span class="cov0" title="0">{
                 stepChoose = w
                 updateSteps()
                 w.SetCurrentValue(curStep.String())
@@ -3561,7 +3569,7 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks) <span class="c
                 })
         })
 
-        <span class="cov0" title="0">tree.AddAt(p, "step-n", func(w *core.Spinner) </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">tree.AddAt(p, pfx+"step-n", func(w *core.Spinner) </span><span class="cov0" title="0">{
                 stepNSpin = w
                 w.SetStep(1).SetMin(1).SetValue(1)
                 w.SetTooltip("number of iterations per step")
