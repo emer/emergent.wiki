@@ -3330,7 +3330,8 @@ func (gui *GUI) UpdateWindow() <span class="cov0" title="0">{
         if gui.Toolbar != nil </span><span class="cov0" title="0">{
                 gui.Toolbar.Restyle()
         }</span>
-        <span class="cov0" title="0">gui.Body.Scene.NeedsRender()</span>
+        <span class="cov0" title="0">gui.SimForm.Update()
+        gui.Body.Scene.NeedsRender()</span>
         // todo: could update other stuff but not really necessary
 }
 
