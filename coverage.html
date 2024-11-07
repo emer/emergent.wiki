@@ -3479,7 +3479,11 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
                                 s.Grow.Set(0, 0)
                         }</span>)
                         <span class="cov0" title="0">w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
-                                curMode = w.SelectedItem().Value.(enums.Enum)
+                                sel := w.SelectedItem()
+                                if sel == nil || sel.Value == nil </span><span class="cov0" title="0">{
+                                        return
+                                }</span>
+                                <span class="cov0" title="0">curMode = sel.Value.(enums.Enum)
                                 st := loops.Stacks[curMode]
                                 if st != nil </span><span class="cov0" title="0">{
                                         curStep = st.StepLevel
@@ -3558,7 +3562,10 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
                 w.SetCurrentValue(curStep.String())
                 w.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
                         st := loops.Stacks[curMode]
-                        cs := stepChoose.CurrentItem.Value.(string)
+                        if w.CurrentItem.Value == nil </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+                        <span class="cov0" title="0">cs := w.CurrentItem.Value.(string)
                         for _, l := range st.Order </span><span class="cov0" title="0">{
                                 if l.String() == cs </span><span class="cov0" title="0">{
                                         st.StepLevel = l
