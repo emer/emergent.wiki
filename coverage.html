@@ -1924,7 +1924,7 @@ func (gui *GUI) MakeBody(sim any, appname, title, about string) <span class="cov
         core.NoSentenceCaseFor = append(core.NoSentenceCaseFor, "github.com/emer")
 
         gui.Body = core.NewBody(appname).SetTitle(title)
-        // gui.Body.App().About = about
+        core.AppAbout = about
         split := core.NewSplits(gui.Body)
         split.Name = "split"
         gui.Splits = split
@@ -1946,7 +1946,7 @@ func (gui *GUI) MakeBody(sim any, appname, title, about string) <span class="cov
         <span class="cov0" title="0">gui.Files = lab.NewDataTree(fform)
         tabs := lab.NewTabs(split)
         gui.Tabs = tabs
-        lab.CurTabber = tabs
+        lab.Lab = tabs
         tabs.Name = "tabs"
         gui.Files.Tabber = tabs
         split.SetTiles(core.TileSplit, core.TileSpan)
@@ -5714,7 +5714,7 @@ import (
         "cogentcore.org/lab/table"
 )
 
-func ConfigPCAPlot(plt *plotcore.PlotEditor, dt *table.Table, nm string) <span class="cov0" title="0">{
+func ConfigPCAPlot(plt *plotcore.Editor, dt *table.Table, nm string) <span class="cov0" title="0">{
         // plt.Options.Title = nm
         // col1 := dt.ColumnName(1)
         // plt.Options.XAxis = col1
@@ -5729,7 +5729,7 @@ func ConfigPCAPlot(plt *plotcore.PlotEditor, dt *table.Table, nm string) <span c
 
 // ClusterPlot does one cluster plot on given table column name
 // and label name
-// func ClusterPlot(plt *plotcore.PlotEditor, ix *table.Table, colNm, lblNm string, dfunc cluster.MetricFunc) {
+// func ClusterPlot(plt *plotcore.Editor, ix *table.Table, colNm, lblNm string, dfunc cluster.MetricFunc) {
 // nm, _ := ix.Table.MetaData["name"]
 // smat := &amp;simat.SimMat{}
 // smat.TableColumnStd(ix, colNm, lblNm, false, metric.Euclidean)
@@ -5786,7 +5786,7 @@ type Stats struct {
         SimMats map[string]*tensor.Float64
 
         // analysis plots -- created by analysis routines
-        Plots map[string]*plotcore.PlotEditor
+        Plots map[string]*plotcore.Editor
 
         // activation-based receptive fields
         // ActRFs actrf.RFs `display:"no-inline"`
@@ -5813,7 +5813,7 @@ func (st *Stats) Init() <span class="cov0" title="0">{
         st.F64Tensors = make(map[string]*tensor.Float64)
         st.IntTensors = make(map[string]*tensor.Int)
         // st.SimMats = make(map[string]*simat.SimMat)
-        st.Plots = make(map[string]*plotcore.PlotEditor)
+        st.Plots = make(map[string]*plotcore.Editor)
         st.LinDecoders = make(map[string]*decoder.Linear)
         st.SoftMaxDecoders = make(map[string]*decoder.SoftMax)
         st.Timers = make(map[string]*timer.Time)
@@ -6125,11 +6125,11 @@ func (st *Stats) SimMat(name string) *simat.SimMat {
 }
 */
 
-// Plot returns an plotcore.PlotEditor of given name, creating if not yet made
-func (st *Stats) Plot(name string) *plotcore.PlotEditor <span class="cov0" title="0">{
+// Plot returns an plotcore.Editor of given name, creating if not yet made
+func (st *Stats) Plot(name string) *plotcore.Editor <span class="cov0" title="0">{
         pl, has := st.Plots[name]
         if !has </span><span class="cov0" title="0">{
-                pl = plotcore.NewPlotEditor()
+                pl = plotcore.NewEditor()
                 pl.Name = name // any Ki obj needs this
                 st.Plots[name] = pl
         }</span>
@@ -9313,7 +9313,7 @@ func (nd *NetData) WriteJSON(w io.Writer) error <span class="cov0" title="0">{
 // currently selected unit, saving data to the [tensorfs.CurRoot]/NetView
 // directory.
 // Useful for replaying detailed trace for units of interest.
-func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotcore.PlotEditor) <span class="cov0" title="0">{ //types:add
+func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotcore.Editor) <span class="cov0" title="0">{ //types:add
         nd := &amp;nv.Data
         if nd.PathLay == "" || nd.PathUnIndex &lt; 0 </span><span class="cov0" title="0">{
                 fmt.Printf("NetView:PlotSelectedUnit -- no unit selected\n")
@@ -9333,20 +9333,20 @@ func (nv *NetView) PlotSelectedUnit() (*table.Table, *plotcore.PlotEditor) <span
                         min = 0 // netview uses -1..1 but not great for graphs unless needed
                 }</span>
                 <span class="cov0" title="0">dc := dt.Column(vnm)
-                plot.AddStylerTo(dc, func(s *plot.Style) </span><span class="cov0" title="0">{
+                plot.AddStyle(dc, func(s *plot.Style) </span><span class="cov0" title="0">{
                         s.On = disp
                         s.Range.SetMin(float64(min)).SetMax(float64(vp.Range.Max))
                 }</span>)
         }
-        <span class="cov0" title="0">if tensorfs.CurRoot != nil &amp;&amp; lab.CurTabber != nil </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if tensorfs.CurRoot != nil &amp;&amp; lab.Lab != nil </span><span class="cov0" title="0">{
                 dir := tensorfs.CurRoot.Dir("NetView")
                 udir := dir.Dir(selnm)
                 tensorfs.DirFromTable(udir, dt)
-                plt := lab.CurTabber.AsLab().PlotTensorFS(udir)
+                plt := lab.Lab.PlotTensorFS(udir)
                 return dt, plt
         }</span> else<span class="cov0" title="0"> {
                 b := core.NewBody("netview-selectedunit").SetTitle("NetView SelectedUnit Plot: " + selnm)
-                plt := plotcore.NewPlotEditor(b)
+                plt := plotcore.NewEditor(b)
                 plt.SetTable(dt)
                 b.AddTopBar(func(bar *core.Frame) </span><span class="cov0" title="0">{
                         core.NewToolbar(bar).Maker(plt.MakeToolbar)
@@ -9374,7 +9374,7 @@ func (nd *NetData) SelectedUnitTable(di int) *table.Table <span class="cov0" tit
 
         dt := table.New()
         metadata.SetName(dt, "NetView: "+selnm)
-        metadata.SetTo(dt, "read-only", true)
+        metadata.Set(dt, "read-only", true)
         tensor.SetPrecision(dt, 4)
 
         ln := nd.Ring.Len
