@@ -9440,7 +9440,7 @@ import (
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/styles"
         "cogentcore.org/core/system"
-        "cogentcore.org/core/texteditor"
+        "cogentcore.org/core/text/textcore"
         "cogentcore.org/core/tree"
         "cogentcore.org/core/types"
         "cogentcore.org/core/xyz"
@@ -10184,14 +10184,14 @@ func (nv *NetView) OpenWeights(filename core.Filename) <span class="cov0" title=
 // are not at their default values in the network.  Useful for setting params.
 func (nv *NetView) ShowNonDefaultParams() string <span class="cov0" title="0">{ //types:add
         nds := nv.Net.AsEmer().NonDefaultParams()
-        texteditor.TextDialog(nv, "Non Default Params: "+nv.Name, nds)
+        textcore.TextDialog(nv, "Non Default Params: "+nv.Name, nds)
         return nds
 }</span>
 
 // ShowAllParams shows a dialog of all the parameters in the network.
 func (nv *NetView) ShowAllParams() string <span class="cov0" title="0">{ //types:add
         nds := nv.Net.AsEmer().AllParams()
-        texteditor.TextDialog(nv, "All Params: "+nv.Name, nds)
+        textcore.TextDialog(nv, "All Params: "+nv.Name, nds)
         return nds
 }</span>
 
@@ -10199,7 +10199,7 @@ func (nv *NetView) ShowAllParams() string <span class="cov0" title="0">{ //types
 // of the most important layer-level params (specific to each algorithm)
 func (nv *NetView) ShowKeyLayerParams() string <span class="cov0" title="0">{ //types:add
         nds := nv.Net.KeyLayerParams()
-        texteditor.TextDialog(nv, "Key Layer Params: "+nv.Name, nds)
+        textcore.TextDialog(nv, "Key Layer Params: "+nv.Name, nds)
         return nds
 }</span>
 
@@ -10207,7 +10207,7 @@ func (nv *NetView) ShowKeyLayerParams() string <span class="cov0" title="0">{ //
 // of the most important pathway-level params (specific to each algorithm)
 func (nv *NetView) ShowKeyPathParams() string <span class="cov0" title="0">{ //types:add
         nds := nv.Net.KeyPathParams()
-        texteditor.TextDialog(nv, "Key Path Params: "+nv.Name, nds)
+        textcore.TextDialog(nv, "Key Path Params: "+nv.Name, nds)
         return nds
 }</span>
 </pre>
@@ -10422,7 +10422,7 @@ import (
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/colors"
         "cogentcore.org/core/math32"
-        "cogentcore.org/core/styles"
+        "cogentcore.org/core/text/text"
         "cogentcore.org/core/tree"
         "cogentcore.org/core/types"
         "cogentcore.org/core/xyz"
@@ -10513,8 +10513,8 @@ func (nv *NetView) UpdateLayers() <span class="cov0" title="0">{
                 txt.SetText(ly.Label())
                 txt.Pose.Scale = math32.Vector3Scalar(nv.Options.LayerNameSize).Div(lg.Pose.Scale)
                 txt.Styles.Background = colors.Uniform(colors.Transparent)
-                txt.Styles.Text.Align = styles.Start
-                txt.Styles.Text.AlignV = styles.Start</span>
+                txt.Styles.Text.Align = text.Start
+                txt.Styles.Text.AlignV = text.Start</span>
         }
         <span class="cov0" title="0">nv.UpdatePaths()
         sw.XYZ.SetNeedsUpdate()
