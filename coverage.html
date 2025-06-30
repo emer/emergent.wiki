@@ -191,13 +191,13 @@
 				
 				<option value="file67">github.com/emer/emergent/v2/netview/viewupdt.go (0.0%)</option>
 				
-				<option value="file68">github.com/emer/emergent/v2/params/apply.go (64.7%)</option>
+				<option value="file68">github.com/emer/emergent/v2/params/apply.go (60.0%)</option>
 				
 				<option value="file69">github.com/emer/emergent/v2/params/params.go (0.0%)</option>
 				
 				<option value="file70">github.com/emer/emergent/v2/params/print.go (0.0%)</option>
 				
-				<option value="file71">github.com/emer/emergent/v2/params/styler.go (0.0%)</option>
+				<option value="file71">github.com/emer/emergent/v2/params/styler.go (100.0%)</option>
 				
 				<option value="file72">github.com/emer/emergent/v2/paths/circle.go (0.0%)</option>
 				
@@ -11763,6 +11763,7 @@ import (
         "errors"
         "fmt"
         "log"
+        "slices"
         "strings"
 )
 
@@ -11791,17 +11792,11 @@ func (ps *Sel[T]) SelMatch(obj T) bool <span class="cov8" title="1">{
         <span class="cov0" title="0">return true</span> // type always matches
 }
 
-// ClassMatch returns true if given class names.
-// handles space-separated multiple class names
+// ClassMatch returns true if given class names match.
+// Handles space-separated multiple class names.
 func ClassMatch(sel, cls string) bool <span class="cov8" title="1">{
-        clss := strings.Split(cls, " ")
-        for _, cl := range clss </span><span class="cov8" title="1">{
-                if strings.TrimSpace(cl) == sel </span><span class="cov8" title="1">{
-                        return true
-                }</span>
-        }
-        <span class="cov8" title="1">return false</span>
-}
+        return slices.Contains(strings.Fields(cls), sel)
+}</span>
 
 ////////  Sheet
 
@@ -12117,7 +12112,10 @@ func printStructInline(parPath string, ident int, v any,
 
 package params
 
-import "strings"
+import (
+        "slices"
+        "strings"
+)
 
 // Styler must be implemented by any object that parameters are
 // applied to, to provide the .Class and #Name selector functionality.
@@ -12138,16 +12136,14 @@ type Styler interface {
 // AddClass is a helper function that adds given class(es) to current
 // class string, ensuring it is not a duplicate of existing, and properly
 // adding spaces.
-func AddClass(cur string, class ...string) string <span class="cov0" title="0">{
-        cls := strings.Join(class, " ")
-        if ClassMatch(cur, cls) </span><span class="cov0" title="0">{
-                return cur
-        }</span>
-        <span class="cov0" title="0">cur = strings.TrimSpace(cur)
-        if len(cur) == 0 </span><span class="cov0" title="0">{
-                return cls
-        }</span>
-        <span class="cov0" title="0">return cur + " " + cls</span>
+func AddClass(cur string, class ...string) string <span class="cov8" title="1">{
+        nc := strings.Fields(cur)
+        for _, cl := range class </span><span class="cov8" title="1">{
+                if !slices.Contains(nc, cl) </span><span class="cov8" title="1">{
+                        nc = append(nc, cl)
+                }</span>
+        }
+        <span class="cov8" title="1">return strings.Join(nc, " ")</span>
 }
 </pre>
 		
