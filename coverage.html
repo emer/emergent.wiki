@@ -1922,13 +1922,24 @@ package egui
 //go:generate core generate -add-types
 
 import (
+        "embed"
+        "fmt"
         "io/fs"
+        "net/http"
+        "strings"
         "sync"
 
+        "cogentcore.org/core/base/errors"
+        "cogentcore.org/core/base/fileinfo/mimedata"
+        "cogentcore.org/core/base/labels"
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/events"
+        "cogentcore.org/core/htmlcore"
         "cogentcore.org/core/styles"
+        "cogentcore.org/core/styles/abilities"
+        "cogentcore.org/core/system"
+        "cogentcore.org/core/text/textcore"
         "cogentcore.org/core/tree"
         _ "cogentcore.org/lab/gosl/slbool/slboolcore" // include to get gui views
         "cogentcore.org/lab/lab"
@@ -1954,6 +1965,9 @@ type GUI struct {
 
         // Body is the entire content of the sim window.
         Body *core.Body `display:"-"`
+
+        // Readme is the sim readme frame
+        Readme *core.Frame `display:"-"`
 
         // OnStop is called when running is stopped through the GUI,
         // via the Stopped method. It should update the network view for example.
@@ -2051,8 +2065,8 @@ func NewGUIBody(b tree.Node, sim any, fsroot fs.FS, appname, title, about string
 // a [core.Form] editor of the given sim object, and a filetree for the data filesystem
 // rooted at fsroot, and with given app name, title, and about information.
 // The first arg is an optional existing [core.Body] to make into: if nil then
-// a new body is made first.
-func (gui *GUI) MakeBody(b tree.Node, sim any, fsroot fs.FS, appname, title, about string) <span class="cov0" title="0">{
+// a new body is made first. It takes an optional fs with a README.md file.
+func (gui *GUI) MakeBody(b tree.Node, sim any, fsroot fs.FS, appname, title, about string, readme ...embed.FS) <span class="cov0" title="0">{
         gui.StopLevel = etime.NoTime // corresponds to the first level typically
         core.NoSentenceCaseFor = append(core.NoSentenceCaseFor, "github.com/emer")
         if b == nil </span><span class="cov0" title="0">{
@@ -2098,8 +2112,121 @@ func (gui *GUI) MakeBody(b tree.Node, sim any, fsroot fs.FS, appname, title, abo
         gui.CycleUpdateInterval = 10
         gui.UpdateFiles()
         gui.Files.Tabber = tabs
-        split.SetTiles(core.TileSplit, core.TileSpan)
-        split.SetSplits(.2, .5, .8)</span>
+
+        if len(readme) &gt; 0 </span><span class="cov0" title="0">{
+                gui.addReadme(readme[0], split)
+        }</span> else<span class="cov0" title="0"> {
+                split.SetTiles(core.TileSplit, core.TileSpan)
+                split.SetSplits(.2, .5, .8)
+        }</span>
+}
+
+func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits) <span class="cov0" title="0">{
+        gui.Readme = core.NewFrame(split)
+        gui.Readme.Name = "readme"
+
+        split.SetTiles(core.TileSplit, core.TileSpan, core.TileSpan)
+        split.SetSplits(.2, .5, .5, .3)
+
+        ctx := htmlcore.NewContext()
+
+        ctx.GetURL = func(rawURL string) (*http.Response, error) </span><span class="cov0" title="0">{
+                return htmlcore.GetURLFromFS(readmefs, rawURL)
+        }</span>
+
+        <span class="cov0" title="0">ctx.AddWikilinkHandler(gui.readmeWikilink("sim"))
+
+        ctx.OpenURL = gui.readmeOpenURL
+
+        eds := []*textcore.Editor{}
+
+        ctx.ElementHandlers["sim-question"] = func(ctx *htmlcore.Context) bool </span><span class="cov0" title="0">{
+                ed := textcore.NewEditor(ctx.BlockParent)
+                ed.Lines.Settings.LineNumbers = false
+                eds = append(eds, ed)
+                id := htmlcore.GetAttr(ctx.Node, "id")
+                ed.SetName(id)
+                return true
+        }</span>
+
+        <span class="cov0" title="0">core.NewButton(gui.Readme).SetText("Copy answers").OnClick(func(e events.Event) </span><span class="cov0" title="0">{
+                clipboard := gui.Readme.Clipboard()
+                var ab strings.Builder
+                for _, ed := range eds </span><span class="cov0" title="0">{
+                        ab.WriteString("## Question " + ed.Name + "\n" + ed.Lines.String() + "\n")
+                }</span>
+                <span class="cov0" title="0">answers := ab.String()
+                md := mimedata.NewText(answers)
+                clipboard.Write(md)
+                core.MessageSnackbar(gui.Body, "Answers copied to clipboard")</span>
+        })
+
+        <span class="cov0" title="0">readme, err := readmefs.ReadFile("README.md")
+
+        if errors.Log(err) == nil </span><span class="cov0" title="0">{
+                htmlcore.ReadMDString(ctx, gui.Readme, string(readme))
+        }</span>
+}
+
+func (gui *GUI) readmeWikilink(prefix string) htmlcore.WikilinkHandler <span class="cov0" title="0">{
+        return func(text string) (url string, label string) </span><span class="cov0" title="0">{
+                if !strings.HasPrefix(text, prefix+":") </span><span class="cov0" title="0">{
+                        return "", ""
+                }</span>
+                <span class="cov0" title="0">text = strings.TrimPrefix(text, prefix+":")
+                url = prefix + "://" + text
+                if strings.Contains(text, "/") </span><span class="cov0" title="0">{
+                        _, text, _ = strings.Cut(text, "/")
+                }</span>
+                <span class="cov0" title="0">return url, text</span>
+        }
+}
+
+// readmeOpenURL Parses URL, highlights linked button or opens URL
+func (gui *GUI) readmeOpenURL(url string) <span class="cov0" title="0">{
+        focusSet := false
+        if !strings.HasPrefix(url, "sim://") </span><span class="cov0" title="0">{
+                system.TheApp.OpenURL(url)
+                return
+        }</span>
+
+        <span class="cov0" title="0">text := strings.TrimPrefix(url, "sim://")
+        var pathPrefix string = ""
+        hasPath := false
+        if strings.Contains(text, "/") </span><span class="cov0" title="0">{
+                pathPrefix, text, hasPath = strings.Cut(text, "/")
+        }</span>
+
+        <span class="cov0" title="0">gui.Body.Scene.WidgetWalkDown(func(cw core.Widget, cwb *core.WidgetBase) bool </span><span class="cov0" title="0">{
+                if focusSet </span><span class="cov0" title="0">{
+                        return tree.Break
+                }</span>
+                <span class="cov0" title="0">if !hasPath &amp;&amp; !cwb.IsDisplayable() </span><span class="cov0" title="0">{
+                        return tree.Break
+                }</span>
+                <span class="cov0" title="0">if hasPath &amp;&amp; !strings.Contains(cw.AsTree().Path(), pathPrefix) </span><span class="cov0" title="0">{
+                        return tree.Continue
+                }</span>
+                <span class="cov0" title="0">label := labels.ToLabel(cw)
+                if !strings.EqualFold(label, text) </span><span class="cov0" title="0">{
+                        return tree.Continue
+                }</span>
+                <span class="cov0" title="0">if cwb.AbilityIs(abilities.Focusable) </span><span class="cov0" title="0">{
+                        cwb.SetFocus()
+                        focusSet = true
+                        return tree.Break
+                }</span>
+                <span class="cov0" title="0">next := core.AsWidget(tree.Next(cwb))
+                if next.AbilityIs(abilities.Focusable) </span><span class="cov0" title="0">{
+                        next.SetFocus()
+                        focusSet = true
+                        return tree.Break
+                }</span>
+                <span class="cov0" title="0">return tree.Continue</span>
+        })
+        <span class="cov0" title="0">if !focusSet </span><span class="cov0" title="0">{
+                core.ErrorSnackbar(gui.Body, fmt.Errorf("invalid sim url %q", url))
+        }</span>
 }
 
 // AddNetView adds NetView in tab with given name
@@ -9740,7 +9867,7 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
         }</span>)
 
         <span class="cov0" title="0">tree.AddChildAt(nv, "tbar", func(w *core.Toolbar) </span><span class="cov0" title="0">{
-                w.FinalStyler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
                         s.Wrap = true
                 }</span>)
                 <span class="cov0" title="0">w.Maker(nv.MakeToolbar)</span>
@@ -9776,8 +9903,11 @@ func (nv *NetView) Init() <span class="cov0" title="0">{
                 })
         })
         <span class="cov0" title="0">tree.AddChildAt(nv, "vbar", func(w *core.Toolbar) </span><span class="cov0" title="0">{
-                w.Maker(nv.MakeViewbar)
-        }</span>)
+                w.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                        s.Wrap = true
+                }</span>)
+                <span class="cov0" title="0">w.Maker(nv.MakeViewbar)</span>
+        })
 }
 
 // SetNet sets the network to view and updates view
