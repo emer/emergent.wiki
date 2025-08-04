@@ -135,7 +135,7 @@
 				
 				<option value="file39">github.com/emer/emergent/v2/esg/item.go (64.2%)</option>
 				
-				<option value="file40">github.com/emer/emergent/v2/esg/parse.go (75.3%)</option>
+				<option value="file40">github.com/emer/emergent/v2/esg/parse.go (75.7%)</option>
 				
 				<option value="file41">github.com/emer/emergent/v2/esg/rule.go (40.7%)</option>
 				
@@ -235,7 +235,7 @@
 				
 				<option value="file89">github.com/emer/emergent/v2/popcode/popcode1d.go (84.5%)</option>
 				
-				<option value="file90">github.com/emer/emergent/v2/popcode/popcode2d.go (73.1%)</option>
+				<option value="file90">github.com/emer/emergent/v2/popcode/popcode2d.go (74.0%)</option>
 				
 				<option value="file91">github.com/emer/emergent/v2/popcode/ring.go (94.4%)</option>
 				
@@ -247,7 +247,7 @@
 				
 				<option value="file95">github.com/emer/emergent/v2/ringidx/ringidx.go (0.0%)</option>
 				
-				<option value="file96">github.com/emer/emergent/v2/weights/cpp.go (58.1%)</option>
+				<option value="file96">github.com/emer/emergent/v2/weights/cpp.go (60.8%)</option>
 				
 				<option value="file97">github.com/emer/emergent/v2/weights/json.go (0.0%)</option>
 				
@@ -2696,9 +2696,9 @@ package emer
 import (
         "fmt"
         "io"
-        "log"
         "math"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/slicesx"
         "cogentcore.org/core/math32"
         "cogentcore.org/lab/tensor"
@@ -3039,8 +3039,7 @@ func (ly *LayerBase) UnitValues(vals *[]float32, varNm string, di int) error <sp
 func (ly *LayerBase) UnitValuesTensor(tsr tensor.Values, varNm string, di int) error <span class="cov0" title="0">{
         if tsr == nil </span><span class="cov0" title="0">{
                 err := fmt.Errorf("emer.UnitValuesTensor: Tensor is nil")
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">nn := ly.NumUnits()
         tsr.SetShapeSizes(ly.Shape.Sizes...)
@@ -3083,8 +3082,7 @@ func (ly *LayerBase) UnitValuesSampleTensor(tsr tensor.Values, varNm string, di 
         }</span>
         <span class="cov0" title="0">if tsr == nil </span><span class="cov0" title="0">{
                 err := fmt.Errorf("emer.UnitValuesSampleTensor: Tensor is nil")
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">if tsr.Len() != nu </span><span class="cov0" title="0">{
                 rs := ly.GetSampleShape()
@@ -3244,7 +3242,6 @@ package emer
 import (
         "fmt"
         "io"
-        "log"
         "os"
         "strings"
 
@@ -3609,11 +3606,8 @@ func (nt *NetworkBase) ParamsString(nonDefault bool) string <span class="cov0" t
 func (nt *NetworkBase) SaveParams(nonDefault bool, filename core.Filename) error <span class="cov0" title="0">{
         str := nt.ParamsString(nonDefault)
         err := os.WriteFile(string(filename), []byte(str), 0666)
-        if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-        }</span>
-        <span class="cov0" title="0">return err</span>
-}
+        return errors.Log(err)
+}</span>
 
 // SetRandSeed sets random seed and calls ResetRandSeed
 func (nt *NetworkBase) SetRandSeed(seed int64) <span class="cov0" title="0">{
@@ -3830,7 +3824,6 @@ import (
         "fmt"
         "io"
         "io/fs"
-        "log"
         "os"
         "path/filepath"
         "sort"
@@ -3848,8 +3841,7 @@ func (nt *NetworkBase) SaveWeightsJSON(filename core.Filename) error <span class
         fp, err := os.Create(string(filename))
         defer fp.Close()
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(string(filename))
         if ext == ".gz" </span><span class="cov0" title="0">{
@@ -3870,16 +3862,14 @@ func (nt *NetworkBase) OpenWeightsJSON(filename core.Filename) error <span class
         fp, err := os.Open(string(filename))
         defer fp.Close()
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(string(filename))
         if ext == ".gz" </span><span class="cov0" title="0">{
                 gzr, err := gzip.NewReader(fp)
                 defer gzr.Close()
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Println(err)
-                        return err
+                        return errors.Log(err)
                 }</span>
                 <span class="cov0" title="0">return nt.EmerNetwork.ReadWeightsJSON(gzr)</span>
         } else<span class="cov0" title="0"> {
@@ -3894,16 +3884,14 @@ func (nt *NetworkBase) OpenWeightsFS(fsys fs.FS, filename string) error <span cl
         fp, err := fsys.Open(filename)
         defer fp.Close()
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(filename)
         if ext == ".gz" </span><span class="cov0" title="0">{
                 gzr, err := gzip.NewReader(fp)
                 defer gzr.Close()
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Println(err)
-                        return err
+                        return errors.Log(err)
                 }</span>
                 <span class="cov0" title="0">return nt.EmerNetwork.ReadWeightsJSON(gzr)</span>
         } else<span class="cov0" title="0"> {
@@ -3967,7 +3955,7 @@ func (nt *NetworkBase) ReadWeightsJSON(r io.Reader) error <span class="cov0" tit
         }</span>
         <span class="cov0" title="0">err = nt.SetWeights(nw)
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
+                errors.Log(err)
         }</span>
         <span class="cov0" title="0">return err</span>
 }
@@ -4267,7 +4255,7 @@ package env
 
 import (
         "fmt"
-        "log"
+        "log/slog"
         "math/rand"
 
         "cogentcore.org/lab/base/randx"
@@ -4409,7 +4397,7 @@ func (ft *FixedTable) Step() bool <span class="cov0" title="0">{
 func (ft *FixedTable) State(element string) tensor.Values <span class="cov0" title="0">{
         et := ft.Table.Column(element).RowTensor(ft.Row())
         if et == nil </span><span class="cov0" title="0">{
-                log.Println("FixedTable.State -- could not find element:", element)
+                slog.Error("FixedTable.State: could not find", "element", element)
         }</span>
         <span class="cov0" title="0">return et</span>
 }
@@ -4430,7 +4418,7 @@ package env
 
 import (
         "fmt"
-        "log"
+        "log/slog"
         "math"
 
         "cogentcore.org/lab/base/randx"
@@ -4600,7 +4588,7 @@ func (ft *FreqTable) Step() bool <span class="cov0" title="0">{
 func (ft *FreqTable) State(element string) tensor.Values <span class="cov0" title="0">{
         et := ft.Table.Column(element).RowTensor(ft.Row())
         if et == nil </span><span class="cov0" title="0">{
-                log.Println("FreqTable.State -- could not find element:", element)
+                slog.Error("FreqTable.State: could not find:", "element", element)
         }</span>
         <span class="cov0" title="0">return et</span>
 }
@@ -4621,7 +4609,7 @@ package env
 
 import (
         "fmt"
-        "log"
+        "log/slog"
         "math/rand"
 
         "cogentcore.org/lab/base/randx"
@@ -4765,7 +4753,7 @@ func (ft *MPIFixedTable) Step() bool <span class="cov0" title="0">{
 func (ft *MPIFixedTable) State(element string) tensor.Values <span class="cov0" title="0">{
         et := ft.Table.Column(element).RowTensor(ft.Row())
         if et == nil </span><span class="cov0" title="0">{
-                log.Println("MPIFixedTable.State -- could not find element:", element)
+                slog.Error("MPIFixedTable.State: could not find:", "element", element)
         }</span>
         <span class="cov0" title="0">return et</span>
 }
@@ -5305,19 +5293,19 @@ import (
         "bufio"
         "fmt"
         "io"
-        "log"
         "os"
         "strconv"
         "strings"
+
+        "cogentcore.org/core/base/errors"
 )
 
 // OpenRules reads in a text file with rules, line-by-line simple parser
 func (rls *Rules) OpenRules(fname string) []error <span class="cov8" title="1">{
         fp, err := os.Open(fname)
         defer fp.Close()
-        if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return nil
+        if errors.Log(err) != nil </span><span class="cov0" title="0">{
+                return []error{err}
         }</span>
         <span class="cov8" title="1">return rls.ReadRules(fp)</span>
 }
@@ -9031,7 +9019,6 @@ import (
         "encoding/json"
         "fmt"
         "io"
-        "log"
         "math"
         "os"
         "path/filepath"
@@ -9565,16 +9552,14 @@ func (nd *NetData) OpenJSON(filename core.Filename) error <span class="cov0" tit
         fp, err := os.Open(string(filename))
         defer fp.Close()
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(string(filename))
         if ext == ".gz" </span><span class="cov0" title="0">{
                 gzr, err := gzip.NewReader(fp)
                 defer gzr.Close()
                 if err != nil </span><span class="cov0" title="0">{
-                        log.Println(err)
-                        return err
+                        return errors.Log(err)
                 }</span>
                 <span class="cov0" title="0">return nd.ReadJSON(gzr)</span>
         } else<span class="cov0" title="0"> {
@@ -9587,8 +9572,7 @@ func (nd *NetData) SaveJSON(filename core.Filename) error <span class="cov0" tit
         fp, err := os.Create(string(filename))
         defer fp.Close()
         if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov0" title="0">ext := filepath.Ext(string(filename))
         if ext == ".gz" </span><span class="cov0" title="0">{
@@ -9618,8 +9602,7 @@ func (nd *NetData) ReadJSON(r io.Reader) error <span class="cov0" title="0">{
         <span class="cov0" title="0">if err == nil || err == io.EOF </span><span class="cov0" title="0">{
                 return nil
         }</span>
-        <span class="cov0" title="0">log.Println(err)
-        return err</span>
+        <span class="cov0" title="0">return errors.Log(err)</span>
 }
 
 // NaNSub is used to replace NaN values for saving -- JSON doesn't handle nan's
@@ -9636,11 +9619,7 @@ func (nd *NetData) WriteJSON(w io.Writer) error <span class="cov0" title="0">{
         }
         <span class="cov0" title="0">enc := json.NewEncoder(w)
         enc.SetIndent("", " ")
-        err := enc.Encode(nd)
-        if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-        }</span>
-        <span class="cov0" title="0">return err</span>
+        return errors.Log(enc.Encode(nd))</span>
 }
 
 // func (ld *LayData) MarshalJSON() ([]byte, error) {
@@ -12078,7 +12057,7 @@ package params
 import (
         "errors"
         "fmt"
-        "log"
+        "log/slog"
         "slices"
         "strings"
 )
@@ -12154,7 +12133,7 @@ func (ps *Sheet[T]) SelNoMatchWarn(sheetName, objName string) error <span class=
         }
         <span class="cov0" title="0">if msg != "" </span><span class="cov0" title="0">{
                 msg = fmt.Sprintf("param.Sheet from Sheet: %s for object: %s had the following non-matching Selectors:\n%s", sheetName, objName, msg)
-                log.Println(msg) // todo: slog?
+                slog.Warn(msg)
                 return errors.New(msg)
         }</span>
         <span class="cov0" title="0">return nil</span>
@@ -13580,8 +13559,8 @@ package paths
 
 import (
         "fmt"
-        "log"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/math32/vecint"
@@ -13820,8 +13799,7 @@ func (pt *PoolTile) TopoWeights(send, recv *tensor.Shape, wts *tensor.Float32) e
                 }</span>
         }
         <span class="cov0" title="0">err := fmt.Errorf("PoolTile:TopoWeights no Gauss or Sig params turned on")
-        log.Println(err)
-        return err</span>
+        return errors.Log(err)</span>
 }
 
 /////////////////////////////////////////////////////
@@ -14276,8 +14254,8 @@ package paths
 
 import (
         "fmt"
-        "log"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/math32/minmax"
         "cogentcore.org/core/math32/vecint"
@@ -14545,8 +14523,7 @@ func (pt *PoolTileSub) TopoWeights(send, recv *tensor.Shape, wts *tensor.Float32
                 }</span>
         }
         <span class="cov0" title="0">err := fmt.Errorf("PoolTileSub:TopoWeights no Gauss or Sig params turned on")
-        log.Println(err)
-        return err</span>
+        return errors.Log(err)</span>
 }
 
 // GaussOff turns off gaussian weights
@@ -15820,9 +15797,9 @@ package popcode
 
 import (
         "fmt"
-        "log"
         "sort"
 
+        "cogentcore.org/core/base/errors"
         "cogentcore.org/core/math32"
         "cogentcore.org/lab/tensor"
 )
@@ -15895,8 +15872,7 @@ func (pc *TwoD) SetRange(min, max, sigma float32) <span class="cov0" title="0">{
 func (pc *TwoD) Encode(pat tensor.Tensor, val math32.Vector2, add bool) error <span class="cov8" title="1">{
         if pat.NumDims() != 2 </span><span class="cov0" title="0">{
                 err := fmt.Errorf("popcode.TwoD Encode: pattern must have 2 dimensions")
-                log.Println(err)
-                return err
+                return errors.Log(err)
         }</span>
         <span class="cov8" title="1">if pc.Clip </span><span class="cov8" title="1">{
                 val.Clamp(pc.Min, pc.Max)
@@ -15979,8 +15955,7 @@ func (pc *TwoD) EncodeImpl(pat tensor.Tensor, val math32.Vector2, add bool) erro
 func (pc *TwoD) Decode(pat tensor.Tensor) (math32.Vector2, error) <span class="cov8" title="1">{
         if pat.NumDims() != 2 </span><span class="cov0" title="0">{
                 err := fmt.Errorf("popcode.TwoD Decode: pattern must have 2 dimensions")
-                log.Println(err)
-                return math32.Vector2{}, err
+                return math32.Vector2{}, errors.Log(err)
         }</span>
         <span class="cov8" title="1">if pc.WrapX || pc.WrapY </span><span class="cov8" title="1">{
                 ny := pat.DimSize(0)
@@ -16129,8 +16104,7 @@ func (pc *TwoD) Values(valsX, valsY *[]float32, nx, ny int) <span class="cov8" t
 func (pc *TwoD) DecodeNPeaks(pat tensor.Tensor, nvals, width int) ([]math32.Vector2, error) <span class="cov8" title="1">{
         if pat.NumDims() != 2 </span><span class="cov0" title="0">{
                 err := fmt.Errorf("popcode.TwoD DecodeNPeaks: pattern must have 2 dimensions")
-                log.Println(err)
-                return nil, err
+                return nil, errors.Log(err)
         }</span>
         <span class="cov8" title="1">rng := pc.Max.Sub(pc.Min)
         ny := pat.DimSize(0)
@@ -16879,12 +16853,12 @@ package weights
 
 import (
         "bufio"
-        "errors"
         "fmt"
         "io"
-        "log"
         "strconv"
         "strings"
+
+        "cogentcore.org/core/base/errors"
 )
 
 // NetReadCpp reads weights for entire network from old emergent C++ format
@@ -16899,7 +16873,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                 skipnext bool
                 cidx     int
                 err      error
-                errlist  []error
+                errs     []error
         )
         scan := bufio.NewScanner(r) // line at a time
         for scan.Scan() </span><span class="cov8" title="1">{
@@ -16936,7 +16910,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         uss := strings.Split(us, " ") // includes unit name
                         ri, err = strconv.Atoi(uss[0])
                         if err != nil </span><span class="cov0" title="0">{
-                                errlist = append(errlist, err)
+                                errs = append(errs, err)
                         }</span>
                         <span class="cov8" title="1">continue</span>
                 case strings.HasPrefix(bs, "&lt;Cg "):<span class="cov8" title="1">
@@ -16944,7 +16918,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         css := strings.Split(cs, " ")
                         pi, err = strconv.Atoi(css[0])
                         if err != nil </span><span class="cov0" title="0">{
-                                errlist = append(errlist, err)
+                                errs = append(errs, err)
                         }</span>
                         <span class="cov8" title="1">fm := strings.TrimPrefix(css[1], "From:")
                         if len(lw.Paths) &lt; pi+1 </span><span class="cov8" title="1">{
@@ -16956,7 +16930,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         us := strings.TrimSuffix(strings.TrimPrefix(bs, "&lt;Cn "), "&gt;")
                         nc, err := strconv.Atoi(us)
                         if err != nil </span><span class="cov0" title="0">{
-                                errlist = append(errlist, err)
+                                errs = append(errs, err)
                         }</span>
                         <span class="cov8" title="1">if len(pw.Rs) &lt; ri+1 </span><span class="cov8" title="1">{
                                 pw.Rs = append(pw.Rs, Recv{Ri: ri, N: nc})
@@ -16973,8 +16947,7 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         kvl := strings.Split(bs, " ")
                         if len(kvl) != 2 </span><span class="cov0" title="0">{
                                 err = fmt.Errorf("NetReadCpp: unrecognized input: %v", bs)
-                                errlist = append(errlist, err)
-                                log.Println(err)
+                                errs = append(errs, err)
                                 continue</span>
                         }
                         <span class="cov0" title="0">ky := strings.TrimPrefix(kvl[0], "&lt;")
@@ -16999,11 +16972,11 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         case 2:<span class="cov8" title="1">
                                 si, err := strconv.Atoi(siwts[0])
                                 if err != nil </span><span class="cov0" title="0">{
-                                        errlist = append(errlist, err)
+                                        errs = append(errs, err)
                                 }</span>
                                 <span class="cov8" title="1">wt, err := strconv.ParseFloat(siwts[1], 32)
                                 if err != nil </span><span class="cov0" title="0">{
-                                        errlist = append(errlist, err)
+                                        errs = append(errs, err)
                                 }</span>
                                 <span class="cov8" title="1">rw.Si[cidx] = si
                                 rw.Wt[cidx] = float32(wt)
@@ -17012,15 +16985,15 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                         case 3:<span class="cov0" title="0">
                                 si, err := strconv.Atoi(siwts[0])
                                 if err != nil </span><span class="cov0" title="0">{
-                                        errlist = append(errlist, err)
+                                        errs = append(errs, err)
                                 }</span>
                                 <span class="cov0" title="0">wt, err := strconv.ParseFloat(siwts[1], 32)
                                 if err != nil </span><span class="cov0" title="0">{
-                                        errlist = append(errlist, err)
+                                        errs = append(errs, err)
                                 }</span>
                                 <span class="cov0" title="0">scale, err := strconv.ParseFloat(siwts[2], 32)
                                 if err != nil </span><span class="cov0" title="0">{
-                                        errlist = append(errlist, err)
+                                        errs = append(errs, err)
                                 }</span>
                                 <span class="cov0" title="0">rw.Si[cidx] = si
                                 rw.Wt[cidx] = float32(wt)
@@ -17028,21 +17001,12 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
                                 cidx++</span>
                         default:<span class="cov0" title="0">
                                 err = fmt.Errorf("NetReadCpp: unrecognized input: %v", bs)
-                                errlist = append(errlist, err)
-                                log.Println(err)
+                                errs = append(errs, err)
                                 continue</span>
                         }
                 }
         }
-        <span class="cov8" title="1">var eall error
-        if len(errlist) &gt; 0 </span><span class="cov0" title="0">{
-                es := ""
-                for _, er := range errlist </span><span class="cov0" title="0">{
-                        es = es + er.Error() + "\n"
-                }</span>
-                <span class="cov0" title="0">eall = errors.New(es)</span>
-        }
-        <span class="cov8" title="1">return nw, eall</span>
+        <span class="cov8" title="1">return nw, errors.Log(errors.Join(errs...))</span>
 }
 </pre>
 		
@@ -17053,9 +17017,10 @@ func NetReadCpp(r io.Reader) (*Network, error) <span class="cov8" title="1">{
 package weights
 
 import (
-        "encoding/json"
         "io"
-        "log"
+
+        "cogentcore.org/core/base/errors"
+        "cogentcore.org/core/base/iox/jsonx"
 )
 
 // Prec is the precision for weight output in text formats.
@@ -17066,44 +17031,23 @@ var Prec = 4
 // NetReadJSON reads weights for entire network in a JSON format into Network structure
 func NetReadJSON(r io.Reader) (*Network, error) <span class="cov0" title="0">{
         nw := &amp;Network{}
-        dec := json.NewDecoder(r)
-        err := dec.Decode(nw) // this is way to do it on reader instead of bytes
-        if err == io.EOF </span><span class="cov0" title="0">{
-                return nil, nil
-        }</span>
-        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-        }</span>
-        <span class="cov0" title="0">return nw, nil</span>
-}
+        err := errors.Log(jsonx.Read(nw, r))
+        return nw, err
+}</span>
 
 // LayReadJSON reads weights for layer in a JSON format into Layer structure
 func LayReadJSON(r io.Reader) (*Layer, error) <span class="cov0" title="0">{
         lw := &amp;Layer{}
-        dec := json.NewDecoder(r)
-        err := dec.Decode(lw) // this is way to do it on reader instead of bytes
-        if err == io.EOF </span><span class="cov0" title="0">{
-                return nil, nil
-        }</span>
-        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-        }</span>
-        <span class="cov0" title="0">return lw, nil</span>
-}
+        err := errors.Log(jsonx.Read(lw, r))
+        return lw, err
+}</span>
 
 // PathReadJSON reads weights for path in a JSON format into Path structure
 func PathReadJSON(r io.Reader) (*Path, error) <span class="cov0" title="0">{
         pw := &amp;Path{}
-        dec := json.NewDecoder(r)
-        err := dec.Decode(pw) // this is way to do it on reader instead of bytes
-        if err == io.EOF </span><span class="cov0" title="0">{
-                return nil, nil
-        }</span>
-        <span class="cov0" title="0">if err != nil </span><span class="cov0" title="0">{
-                log.Println(err)
-        }</span>
-        <span class="cov0" title="0">return pw, nil</span>
-}
+        err := errors.Log(jsonx.Read(pw, r))
+        return pw, err
+}</span>
 </pre>
 		
 		<pre class="file" id="file98" style="display: none">// Copyright (c) 2019, The Emergent Authors. All rights reserved.
