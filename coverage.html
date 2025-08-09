@@ -2155,8 +2155,12 @@ func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits, appname string)
                 id := htmlcore.GetAttr(ctx.Node, "id")
                 ed.SetName(id)
 
+                ed.Styler(func(s *styles.Style) </span><span class="cov0" title="0">{
+                        s.Min.Y.Em(10)
+                }</span>)
+
                 // used with Embed in shared context so need appname in filename to avoid conflicts
-                saveFile := filepath.Join(core.TheApp.AppDataDir(), appname+"-"+"q"+id+".md")
+                <span class="cov0" title="0">saveFile := filepath.Join(core.TheApp.AppDataDir(), appname+"-"+"q"+id+".md")
                 err := ed.Lines.Open(saveFile)
                 if err != nil </span><span class="cov0" title="0">{
                         if errors.Is(err, fs.ErrNotExist) </span><span class="cov0" title="0">{
