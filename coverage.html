@@ -1932,6 +1932,8 @@ import (
         "fmt"
         "io/fs"
         "net/http"
+        "os"
+        "path/filepath"
         "strings"
         "sync"
 
@@ -2120,14 +2122,14 @@ func (gui *GUI) MakeBody(b tree.Node, sim any, fsroot fs.FS, appname, title, abo
         gui.Files.Tabber = tabs
 
         if len(readme) &gt; 0 </span><span class="cov0" title="0">{
-                gui.addReadme(readme[0], split)
+                gui.addReadme(readme[0], split, appname)
         }</span> else<span class="cov0" title="0"> {
                 split.SetTiles(core.TileSplit, core.TileSpan)
                 split.SetSplits(.2, .5, .8)
         }</span>
 }
 
-func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits) <span class="cov0" title="0">{
+func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits, appname string) <span class="cov0" title="0">{
         gui.Readme = core.NewFrame(split)
         gui.Readme.Name = "readme"
 
@@ -2152,8 +2154,28 @@ func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits) <span class="co
                 eds = append(eds, ed)
                 id := htmlcore.GetAttr(ctx.Node, "id")
                 ed.SetName(id)
-                return true
-        }</span>
+
+                // used with Embed in shared context so need appname in filename to avoid conflicts
+                saveFile := filepath.Join(core.TheApp.AppDataDir(), appname+"-"+"q"+id+".md")
+                err := ed.Lines.Open(saveFile)
+                if err != nil </span><span class="cov0" title="0">{
+                        if errors.Is(err, fs.ErrNotExist) </span><span class="cov0" title="0">{
+                                err := os.WriteFile(saveFile, nil, 0666)
+                                core.ErrorSnackbar(ed, err, "Error creating answer file")
+                                if err == nil </span><span class="cov0" title="0">{
+                                        err := ed.Lines.Open(saveFile)
+                                        core.ErrorSnackbar(ed, err, "Error loading answer")
+                                }</span>
+                        } else<span class="cov0" title="0"> {
+                                core.ErrorSnackbar(ed, err, "Error loading answer")
+                        }</span>
+                }
+                <span class="cov0" title="0">ed.OnChange(func(e events.Event) </span><span class="cov0" title="0">{
+                        core.ErrorSnackbar(ed, ed.SaveQuiet(), "Error saving answer")
+                }</span>)
+
+                <span class="cov0" title="0">return true</span>
+        }
 
         <span class="cov0" title="0">core.NewButton(gui.Readme).SetText("Copy answers").OnClick(func(e events.Event) </span><span class="cov0" title="0">{
                 clipboard := gui.Readme.Clipboard()
