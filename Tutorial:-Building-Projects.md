@@ -1728,7 +1728,7 @@ func (ss *Sim) ConfigTstTrlLog(dt *etable.Table) {
 
 **Lesion proportion of the Neurons in a layer**
 ```Go
-net.LayerByName("LayerName").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+net.LayerByName("LayerName").LesionNeurons(prop)
 ```
 
         prop – proportion of neurons to lesion, ranges from 0 to 1
@@ -1825,31 +1825,28 @@ func (ss *Sim) LesionNetImpl(net *leabra.Network, les LesionTypes, prop float32)
 	switch les {
 	case NoLesion:
 	case SemanticsFull:
-		net.LayerByName("OShidden").SetOff(true)
-		net.LayerByName("Semantics").SetOff(true)
-		net.LayerByName("SPhidden").SetOff(true)
+		net.LayerByName("OShidden").Off = true
+		net.LayerByName("Semantics").Off = true
+		net.LayerByName("SPhidden").Off = true
 	case DirectFull:
-		net.LayerByName("OPhidden").SetOff(true)
-
+		net.LayerByName("OPhidden").Off = true
 	case OShidden:
-		net.LayerByName("OShidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
-
+		net.LayerByName("OShidden").LesionNeurons(prop)
 	case SPhidden:
-		net.LayerByName("SPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
-
+		net.LayerByName("SPhidden").LesionNeurons(prop)
 	case OPhidden:
-		net.LayerByName("OPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+		net.LayerByName("OPhidden").LesionNeurons(prop)
 	case OShidDirectFull:
-		net.LayerByName("OPhidden").SetOff(true)
-		net.LayerByName("OShidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+		net.LayerByName("OPhidden").Off = true
+		net.LayerByName("OShidden").LesionNeurons(prop)
 	case SPhidDirectFull:
-		net.LayerByName("OPhidden").SetOff(true)
-		net.LayerByName("SPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+		net.LayerByName("OPhidden").Off = true
+		net.LayerByName("SPhidden").LesionNeurons(prop)
 	case OPhidSemanticsFull:
-		net.LayerByName("OShidden").SetOff(true)
-		net.LayerByName("Semantics").SetOff(true)
-		net.LayerByName("SPhidden").SetOff(true)
-		net.LayerByName("OPhidden").(leabra.LeabraLayer).AsLeabra().LesionNeurons(prop)
+		net.LayerByName("OShidden").Off = true
+		net.LayerByName("Semantics").Off = true
+		net.LayerByName("SPhidden").Off = true
+		net.LayerByName("OPhidden").Off = true
 	}
 }
 ```
