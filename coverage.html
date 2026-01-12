@@ -4440,10 +4440,6 @@ func (ft *FixedTable) State(element string) tensor.Values <span class="cov0" tit
         <span class="cov0" title="0">return et</span>
 }
 
-func (ft *FixedTable) Action(element string, input tensor.Values) {<span class="cov0" title="0">
-        // nop
-}</span>
-
 // Compile-time check that implements Env interface
 var _ Env = (*FixedTable)(nil)
 </pre>
@@ -4631,10 +4627,6 @@ func (ft *FreqTable) State(element string) tensor.Values <span class="cov0" titl
         <span class="cov0" title="0">return et</span>
 }
 
-func (ft *FreqTable) Action(element string, input tensor.Values) {<span class="cov0" title="0">
-        // nop
-}</span>
-
 // Compile-time check that implements Env interface
 var _ Env = (*FreqTable)(nil)
 </pre>
@@ -4795,10 +4787,6 @@ func (ft *MPIFixedTable) State(element string) tensor.Values <span class="cov0" 
         }</span>
         <span class="cov0" title="0">return et</span>
 }
-
-func (ft *MPIFixedTable) Action(element string, input tensor.Values) {<span class="cov0" title="0">
-        // nop
-}</span>
 
 // Compile-time check that implements Env interface
 var _ Env = (*MPIFixedTable)(nil)
