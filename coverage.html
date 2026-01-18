@@ -85,7 +85,7 @@
 				
 				<option value="file14">github.com/emer/emergent/v2/decoder/vote.go (50.0%)</option>
 				
-				<option value="file15">github.com/emer/emergent/v2/edge/edge.go (77.8%)</option>
+				<option value="file15">github.com/emer/emergent/v2/edge/edge.go (0.0%)</option>
 				
 				<option value="file16">github.com/emer/emergent/v2/edge/wrapmindist.go (0.0%)</option>
 				
@@ -129,17 +129,17 @@
 				
 				<option value="file36">github.com/emer/emergent/v2/env/mpifixed.go (0.0%)</option>
 				
-				<option value="file37">github.com/emer/emergent/v2/esg/conds.go (62.8%)</option>
+				<option value="file37">github.com/emer/emergent/v2/esg/conds.go (30.8%)</option>
 				
 				<option value="file38">github.com/emer/emergent/v2/esg/enumgen.go (0.0%)</option>
 				
-				<option value="file39">github.com/emer/emergent/v2/esg/item.go (64.2%)</option>
+				<option value="file39">github.com/emer/emergent/v2/esg/item.go (31.3%)</option>
 				
 				<option value="file40">github.com/emer/emergent/v2/esg/parse.go (75.7%)</option>
 				
-				<option value="file41">github.com/emer/emergent/v2/esg/rule.go (40.7%)</option>
+				<option value="file41">github.com/emer/emergent/v2/esg/rule.go (10.6%)</option>
 				
-				<option value="file42">github.com/emer/emergent/v2/esg/rules.go (51.0%)</option>
+				<option value="file42">github.com/emer/emergent/v2/esg/rules.go (30.6%)</option>
 				
 				<option value="file43">github.com/emer/emergent/v2/etime/enumgen.go (0.0%)</option>
 				
@@ -155,7 +155,7 @@
 				
 				<option value="file49">github.com/emer/emergent/v2/looper/funcs.go (23.3%)</option>
 				
-				<option value="file50">github.com/emer/emergent/v2/looper/levels/enumgen.go (11.1%)</option>
+				<option value="file50">github.com/emer/emergent/v2/looper/levels/enumgen.go (0.0%)</option>
 				
 				<option value="file51">github.com/emer/emergent/v2/looper/loop.go (28.2%)</option>
 				
@@ -1697,20 +1697,20 @@ package edge
 
 // Edge returns coordinate value based on either wrapping or clipping at the edge
 // and if not wrapping, if it should be clipped (ignored)
-func Edge(ci, max int, wrap bool) (int, bool) <span class="cov8" title="1">{
-        if ci &lt; 0 </span><span class="cov8" title="1">{
-                if wrap </span><span class="cov8" title="1">{
+func Edge(ci, max int, wrap bool) (int, bool) <span class="cov0" title="0">{
+        if ci &lt; 0 </span><span class="cov0" title="0">{
+                if wrap </span><span class="cov0" title="0">{
                         return (max + ci) % max, false
                 }</span>
                 <span class="cov0" title="0">return 0, true</span>
         }
-        <span class="cov8" title="1">if ci &gt;= max </span><span class="cov8" title="1">{
-                if wrap </span><span class="cov8" title="1">{
+        <span class="cov0" title="0">if ci &gt;= max </span><span class="cov0" title="0">{
+                if wrap </span><span class="cov0" title="0">{
                         return (ci - max) % max, false
                 }</span>
                 <span class="cov0" title="0">return max - 1, true</span>
         }
-        <span class="cov8" title="1">return ci, false</span>
+        <span class="cov0" title="0">return ci, false</span>
 }
 </pre>
 		
@@ -4818,40 +4818,40 @@ func (cs *Conds) String() string <span class="cov0" title="0">{
 }
 
 // True returns true if conditional expression is true
-func (cs *Conds) Eval(rls *Rules) bool <span class="cov8" title="1">{
+func (cs *Conds) Eval(rls *Rules) bool <span class="cov0" title="0">{
         cval := true
         hasCval := false
         lastBin := CondElsN // binary op
         lastNot := false
-        for ci := range *cs </span><span class="cov8" title="1">{
+        for ci := range *cs </span><span class="cov0" title="0">{
                 cd := (*cs)[ci]
                 switch cd.El </span>{
-                case And, Or:<span class="cov8" title="1">
+                case And, Or:<span class="cov0" title="0">
                         lastBin = cd.El</span>
                 case Not:<span class="cov0" title="0">
                         lastNot = true</span>
-                default:<span class="cov8" title="1">
+                default:<span class="cov0" title="0">
                         tst := cd.Eval(rls)
                         if lastNot </span><span class="cov0" title="0">{
                                 tst = !tst
                                 lastNot = false
                         }</span>
-                        <span class="cov8" title="1">if !hasCval </span><span class="cov8" title="1">{
+                        <span class="cov0" title="0">if !hasCval </span><span class="cov0" title="0">{
                                 cval = tst
                                 hasCval = true
                                 continue</span>
                         }
-                        <span class="cov8" title="1">hasCval = true
+                        <span class="cov0" title="0">hasCval = true
                         switch lastBin </span>{
-                        case And:<span class="cov8" title="1">
+                        case And:<span class="cov0" title="0">
                                 cval = cval &amp;&amp; tst</span>
-                        case Or:<span class="cov8" title="1">
+                        case Or:<span class="cov0" title="0">
                                 cval = cval || tst</span>
                         }
-                        <span class="cov8" title="1">lastBin = CondElsN</span>
+                        <span class="cov0" title="0">lastBin = CondElsN</span>
                 }
         }
-        <span class="cov8" title="1">return cval</span>
+        <span class="cov0" title="0">return cval</span>
 }
 
 // Validate checks for errors in expression
@@ -4925,15 +4925,15 @@ func (cd *Cond) String() string <span class="cov0" title="0">{
 }
 
 // True returns true if conditional expression is true
-func (cd *Cond) Eval(rls *Rules) bool <span class="cov8" title="1">{
-        if cd.El == CRule </span><span class="cov8" title="1">{
+func (cd *Cond) Eval(rls *Rules) bool <span class="cov0" title="0">{
+        if cd.El == CRule </span><span class="cov0" title="0">{
                 if cd.Rule[0] == '\'' </span><span class="cov0" title="0">{
                         return rls.HasOutput(cd.Rule)
-                }</span> else<span class="cov8" title="1"> {
+                }</span> else<span class="cov0" title="0"> {
                         return rls.HasFired(cd.Rule)
                 }</span>
         }
-        <span class="cov8" title="1">if cd.El == SubCond &amp;&amp; cd.Conds != nil </span><span class="cov8" title="1">{
+        <span class="cov0" title="0">if cd.El == SubCond &amp;&amp; cd.Conds != nil </span><span class="cov0" title="0">{
                 return cd.Conds.Eval(rls)
         }</span>
         <span class="cov0" title="0">return false</span>
@@ -5158,14 +5158,14 @@ func (it *Item) String() string <span class="cov0" title="0">{
 }
 
 // Gen generates expression according to the item
-func (it *Item) Gen(rl *Rule, rls *Rules) <span class="cov8" title="1">{
-        if it.SubRule != nil </span><span class="cov8" title="1">{
+func (it *Item) Gen(rl *Rule, rls *Rules) <span class="cov0" title="0">{
+        if it.SubRule != nil </span><span class="cov0" title="0">{
                 it.State.Set(rls, "") // no value
                 it.SubRule.Gen(rls)
         }</span>
-        <span class="cov8" title="1">if len(it.Elems) &gt; 0 </span><span class="cov8" title="1">{
+        <span class="cov0" title="0">if len(it.Elems) &gt; 0 </span><span class="cov0" title="0">{
                 it.State.Set(rls, it.Elems[0].Value)
-                for i := range it.Elems </span><span class="cov8" title="1">{
+                for i := range it.Elems </span><span class="cov0" title="0">{
                         el := &amp;it.Elems[i]
                         el.Gen(rl, rls)
                 }</span>
@@ -5173,7 +5173,7 @@ func (it *Item) Gen(rl *Rule, rls *Rules) <span class="cov8" title="1">{
 }
 
 // CondTrue evalutes whether the condition is true
-func (it *Item) CondEval(rl *Rule, rls *Rules) bool <span class="cov8" title="1">{
+func (it *Item) CondEval(rl *Rule, rls *Rules) bool <span class="cov0" title="0">{
         return it.Cond.Eval(rls)
 }</span>
 
@@ -5224,16 +5224,16 @@ func (el *Elem) String() string <span class="cov0" title="0">{
 }
 
 // Gen generates expression according to the element
-func (el *Elem) Gen(rl *Rule, rls *Rules) <span class="cov8" title="1">{
+func (el *Elem) Gen(rl *Rule, rls *Rules) <span class="cov0" title="0">{
         switch el.El </span>{
-        case RuleEl:<span class="cov8" title="1">
+        case RuleEl:<span class="cov0" title="0">
                 rl, _ := rls.Rule(el.Value)
                 rl.Gen(rls)</span>
-        case TokenEl:<span class="cov8" title="1">
+        case TokenEl:<span class="cov0" title="0">
                 if rls.Trace </span><span class="cov0" title="0">{
                         fmt.Printf("Rule: %v added Token output: %v\n", rl.Name, el.Value)
                 }</span>
-                <span class="cov8" title="1">rls.AddOutput(el.Value)</span>
+                <span class="cov0" title="0">rls.AddOutput(el.Value)</span>
         }
 }
 
@@ -5282,20 +5282,20 @@ func (ss *State) Add(name, val string) <span class="cov8" title="1">{
 }
 
 // Set sets state in rules States map, using given value for any items that have empty values
-func (ss *State) Set(rls *Rules, val string) bool <span class="cov8" title="1">{
-        if len(*ss) == 0 </span><span class="cov8" title="1">{
+func (ss *State) Set(rls *Rules, val string) bool <span class="cov0" title="0">{
+        if len(*ss) == 0 </span><span class="cov0" title="0">{
                 return false
         }</span>
-        <span class="cov8" title="1">for k, v := range *ss </span><span class="cov8" title="1">{
-                if v == "" </span><span class="cov8" title="1">{
+        <span class="cov0" title="0">for k, v := range *ss </span><span class="cov0" title="0">{
+                if v == "" </span><span class="cov0" title="0">{
                         v = val
                 }</span>
-                <span class="cov8" title="1">rls.States[k] = v
+                <span class="cov0" title="0">rls.States[k] = v
                 if rls.Trace </span><span class="cov0" title="0">{
                         fmt.Printf("Set State: %v = %v\n", k, v)
                 }</span>
         }
-        <span class="cov8" title="1">return true</span>
+        <span class="cov0" title="0">return true</span>
 }
 
 // TrimQualifiers removes any :X qualifiers after state values
@@ -5679,41 +5679,41 @@ func (rl *Rule) Init() <span class="cov0" title="0">{
 
 // Gen generates expression according to the rule, appending output
 // to the rls.Output array
-func (rl *Rule) Gen(rls *Rules) <span class="cov8" title="1">{
+func (rl *Rule) Gen(rls *Rules) <span class="cov0" title="0">{
         rls.SetFired(rl.Name)
         rl.State.Set(rls, rl.Name)
         if rls.Trace </span><span class="cov0" title="0">{
                 fmt.Printf("Fired Rule: %v\n", rl.Name)
         }</span>
-        <span class="cov8" title="1">if rl.RepeatP &gt; 0 &amp;&amp; rl.PrevIndex &gt;= 0 </span><span class="cov8" title="1">{
+        <span class="cov0" title="0">if rl.RepeatP &gt; 0 &amp;&amp; rl.PrevIndex &gt;= 0 </span><span class="cov0" title="0">{
                 rpt := randx.BoolP32(rl.RepeatP)
-                if rpt </span><span class="cov8" title="1">{
+                if rpt </span><span class="cov0" title="0">{
                         if rls.Trace </span><span class="cov0" title="0">{
                                 fmt.Printf("Selected item: %v due to RepeatP = %v\n", rl.PrevIndex, rl.RepeatP)
                         }</span>
-                        <span class="cov8" title="1">rl.Items[rl.PrevIndex].Gen(rl, rls)
+                        <span class="cov0" title="0">rl.Items[rl.PrevIndex].Gen(rl, rls)
                         return</span>
                 }
         }
-        <span class="cov8" title="1">switch rl.Type </span>{
-        case UniformItems:<span class="cov8" title="1">
+        <span class="cov0" title="0">switch rl.Type </span>{
+        case UniformItems:<span class="cov0" title="0">
                 no := len(rl.Items)
                 opt := rand.Intn(no)
                 if rls.Trace </span><span class="cov0" title="0">{
                         fmt.Printf("Selected item: %v from: %v uniform random\n", opt, no)
                 }</span>
-                <span class="cov8" title="1">rl.PrevIndex = opt
+                <span class="cov0" title="0">rl.PrevIndex = opt
                 rl.Items[opt].Gen(rl, rls)</span>
-        case ProbItems:<span class="cov8" title="1">
+        case ProbItems:<span class="cov0" title="0">
                 pv := rand.Float32()
                 sum := float32(0)
-                for ii, it := range rl.Items </span><span class="cov8" title="1">{
+                for ii, it := range rl.Items </span><span class="cov0" title="0">{
                         sum += it.Prob
-                        if pv &lt; sum </span><span class="cov8" title="1">{ // note: lower values already excluded
+                        if pv &lt; sum </span><span class="cov0" title="0">{ // note: lower values already excluded
                                 if rls.Trace </span><span class="cov0" title="0">{
                                         fmt.Printf("Selected item: %v using rnd val: %v sum: %v\n", ii, pv, sum)
                                 }</span>
-                                <span class="cov8" title="1">rl.PrevIndex = ii
+                                <span class="cov0" title="0">rl.PrevIndex = ii
                                 it.Gen(rl, rls)
                                 return</span>
                         }
@@ -5722,25 +5722,25 @@ func (rl *Rule) Gen(rls *Rules) <span class="cov8" title="1">{
                 if rls.Trace </span><span class="cov0" title="0">{
                         fmt.Printf("No items selected using rnd val: %v sum: %v\n", pv, sum)
                 }</span>
-        case CondItems:<span class="cov8" title="1">
+        case CondItems:<span class="cov0" title="0">
                 var copts []int
-                for ii, it := range rl.Items </span><span class="cov8" title="1">{
-                        if it.CondEval(rl, rls) </span><span class="cov8" title="1">{
+                for ii, it := range rl.Items </span><span class="cov0" title="0">{
+                        if it.CondEval(rl, rls) </span><span class="cov0" title="0">{
                                 copts = append(copts, ii)
                         }</span>
                 }
-                <span class="cov8" title="1">no := len(copts)
+                <span class="cov0" title="0">no := len(copts)
                 if no == 0 </span><span class="cov0" title="0">{
                         if rls.Trace </span><span class="cov0" title="0">{
                                 fmt.Printf("No items match Conds\n")
                         }</span>
                         <span class="cov0" title="0">return</span>
                 }
-                <span class="cov8" title="1">opt := rand.Intn(no)
+                <span class="cov0" title="0">opt := rand.Intn(no)
                 if rls.Trace </span><span class="cov0" title="0">{
                         fmt.Printf("Selected item: %v from: %v matching Conds\n", copts[opt], no)
                 }</span>
-                <span class="cov8" title="1">rl.PrevIndex = copts[opt]
+                <span class="cov0" title="0">rl.PrevIndex = copts[opt]
                 rl.Items[copts[opt]].Gen(rl, rls)</span>
         case SequentialItems:<span class="cov0" title="0">
                 no := len(rl.Items)
@@ -5890,14 +5890,14 @@ type Rules struct { //git:add
 
 // Gen generates one expression according to the rules.
 // returns the token output, which is also avail as rls.Output
-func (rls *Rules) Gen() []string <span class="cov8" title="1">{
+func (rls *Rules) Gen() []string <span class="cov0" title="0">{
         rls.Fired = make(map[string]bool)
         rls.States = make(State)
         rls.Output = nil
         if rls.Trace </span><span class="cov0" title="0">{
                 fmt.Printf("\n#########################\nRules: %v starting Gen\n", rls.Name)
         }</span>
-        <span class="cov8" title="1">rls.Top.Gen(rls)
+        <span class="cov0" title="0">rls.Top.Gen(rls)
         return rls.Output</span>
 }
 
@@ -5956,7 +5956,7 @@ func (rls *Rules) Rule(name string) (*Rule, error) <span class="cov8" title="1">
 }
 
 // HasFired returns true if rule of given name has fired
-func (rls *Rules) HasFired(name string) bool <span class="cov8" title="1">{
+func (rls *Rules) HasFired(name string) bool <span class="cov0" title="0">{
         _, has := rls.Fired[name]
         return has
 }</span>
@@ -5976,12 +5976,12 @@ func (rls *Rules) HasOutput(out string) bool <span class="cov0" title="0">{
 }
 
 // SetFired adds given rule name to map of those that fired this round
-func (rls *Rules) SetFired(name string) <span class="cov8" title="1">{
+func (rls *Rules) SetFired(name string) <span class="cov0" title="0">{
         rls.Fired[name] = true
 }</span>
 
 // AddOutput adds given string to Output array
-func (rls *Rules) AddOutput(out string) <span class="cov8" title="1">{
+func (rls *Rules) AddOutput(out string) <span class="cov0" title="0">{
         rls.Output = append(rls.Output, out)
 }</span>
 
@@ -6728,7 +6728,7 @@ func (i Modes) String() string <span class="cov0" title="0">{ return enums.Strin
 func (i *Modes) SetString(s string) error <span class="cov0" title="0">{ return enums.SetString(i, s, _ModesValueMap, "Modes") }</span>
 
 // Int64 returns the Modes value as an int64.
-func (i Modes) Int64() int64 <span class="cov8" title="1">{ return int64(i) }</span>
+func (i Modes) Int64() int64 <span class="cov0" title="0">{ return int64(i) }</span>
 
 // SetInt64 sets the Modes value from an int64.
 func (i *Modes) SetInt64(in int64) <span class="cov0" title="0">{ *i = Modes(in) }</span>
@@ -6771,7 +6771,7 @@ func (i Levels) String() string <span class="cov0" title="0">{ return enums.Stri
 func (i *Levels) SetString(s string) error <span class="cov0" title="0">{ return enums.SetString(i, s, _LevelsValueMap, "Levels") }</span>
 
 // Int64 returns the Levels value as an int64.
-func (i Levels) Int64() int64 <span class="cov8" title="1">{ return int64(i) }</span>
+func (i Levels) Int64() int64 <span class="cov0" title="0">{ return int64(i) }</span>
 
 // SetInt64 sets the Levels value from an int64.
 func (i *Levels) SetInt64(in int64) <span class="cov0" title="0">{ *i = Levels(in) }</span>
