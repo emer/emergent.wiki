@@ -1,6 +1,6 @@
 # Installation
 
-See [cogent core install](https://www.cogentcore.org/core/setup/install) instructions for general installation instructions. 
+See [cogent core install](https://www.cogentcore.org/core/install) instructions for general installation instructions. 
 
 # Tutorial for installing leabra
 
