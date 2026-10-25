@@ -1794,7 +1794,6 @@ import (
         "cogentcore.org/core/base/reflectx"
         "cogentcore.org/core/core"
         "cogentcore.org/core/styles"
-        "cogentcore.org/core/system"
         "cogentcore.org/core/text/textcore"
 )
 
@@ -1849,9 +1848,7 @@ func (bc *BaseConfig) IncludesPtr() *[]string { <span class="cov0" title="0">ret
 
 // BaseDefaults sets default values not specified by struct tags.
 // It is called automatically by [NewConfig].
-func (bc *BaseConfig) BaseDefaults() {
-        <span class="cov0" title="0">bc.GPU = core.TheApp.Platform() != system.Web // GPU compute not fully working on web yet
-</span>        // bc.GPU = true
+func (bc *BaseConfig) BaseDefaults() {<span class="cov0" title="0"></span>
 }
 
 // ScriptFieldWidget is a core FieldWidget function to use a text Editor
@@ -2592,10 +2589,13 @@ func RunSim[S, C any](cfg *C) error {
 
 // Embed runs a sim with the default config, embedding it under the given parent node.
 // It returns the resulting sim. *S must implement [Sim][C] (interface [Sim]
-// parameterized by config type C).
+// parameterized by config type C). The configFun is an optional configuration function
+// run before calling ConfigSim with the new configuration, allowing the embedding to
+// set configuration and other parameters, which otherwise happen via config.toml in
+// the non-embed case.
 //
 // See also [Run] and [RunSim].
-func Embed[S, C any](parent tree.Node) *S { //yaegi:add
+func Embed[S, C any](parent tree.Node, configFun func(sim *S, cfg *C)) *S { //yaegi:add
         <span class="cov0" title="0">cfgC, cfg := NewConfig[C]()
 </span>
         <span class="cov0" title="0">cfg.AsBaseConfig().GUI = true // force GUI on
@@ -2604,11 +2604,14 @@ func Embed[S, C any](parent tree.Node) *S { //yaegi:add
         sim := any(simS).(Sim[C])
 </span>
         <span class="cov0" title="0">sim.SetConfig(cfgC)
-        sim.ConfigSim()
+        if configFun != nil </span>{
+                <span class="cov0" title="0">configFun(simS, cfgC)
+</span>        }
+        <span class="cov0" title="0">sim.ConfigSim()
         sim.Init()
         sim.ConfigGUI(parent)
-        return simS
-</span>}
+        return simS</span>
+}
 </pre>
 		
 		<pre class="file" id="file24" style="display: none">// Copyright (c) 2022, The Emergent Authors. All rights reserved.
