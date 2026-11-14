@@ -99,7 +99,7 @@
 				
 				<option value="file21">github.com/emer/emergent/v2/egui/enumgen.go (0.0%)</option>
 				
-				<option value="file22">github.com/emer/emergent/v2/egui/gui.go (11.7%)</option>
+				<option value="file22">github.com/emer/emergent/v2/egui/gui.go (11.5%)</option>
 				
 				<option value="file23">github.com/emer/emergent/v2/egui/loopctrl.go (0.0%)</option>
 				
@@ -2223,6 +2223,17 @@ func (gui *GUI) GoUpdateToolbar() {
         defer gui.Toolbar.AsyncUnlock()
         gui.Toolbar.Restyle()</span>
 }
+
+// LockGUI locks the GUI window, to prevent GUI updates from happening
+// while key data is being updated, such as when computing stats that
+// go in a plot. Returns the unlock function (no-op for no GUI).
+// Never call from the GUI event loop (e.g., Init), which would deadlock.
+func (gui *GUI) LockGUI() func() {
+        <span class="cov0" title="0">if gui.Body == nil || !gui.Body.AsyncLockIfShown() </span>{
+                <span class="cov0" title="0">return func() </span>{<span class="cov0" title="0"></span>}
+        }
+        <span class="cov0" title="0">return gui.Body.AsyncUnlock</span>
+ }
 
 // NewGUIBody returns a new GUI, with an initialized Body by calling [gui.MakeBody].
 func NewGUIBody(b tree.Node, sim any, fsroot fs.FS, appname, title, about string) *GUI {
