@@ -235,7 +235,7 @@
 				
 				<option value="file89">github.com/emer/emergent/v2/paths/uniformrand.go (73.4%)</option>
 				
-				<option value="file90">github.com/emer/emergent/v2/popcode/popcode1d.go (84.5%)</option>
+				<option value="file90">github.com/emer/emergent/v2/popcode/popcode1d.go (67.2%)</option>
 				
 				<option value="file91">github.com/emer/emergent/v2/popcode/popcode2d.go (74.0%)</option>
 				
@@ -15611,6 +15611,45 @@ func (pc *OneD) Values(vals *[]float32, n int) {
                 <span class="cov8" title="1">trg := pc.Min + incr*float32(i)
                 (*vals)[i] = trg
 </span>        }
+}
+
+// DecodePeak decodes the peak value from a pattern of activation
+// as the greatest summed value across -/+ width around central point.
+// width is typically 1 for 3 total points, or 0 for just localist peak.
+// must have 2 or more values in pattern pat.
+func (pc *OneD) DecodePeak(pat []float32, width int) float32 {
+        <span class="cov0" title="0">n := len(pat)
+        if n &lt; 2 </span>{
+                <span class="cov0" title="0">return 0
+</span>        }
+        <span class="cov0" title="0">rng := pc.Max - pc.Min
+        incr := rng / float32(n-1)
+        mx := float32(0)
+        mxi := 0
+        for i := range pat </span>{
+                <span class="cov0" title="0">sum := float32(0)
+                ns := 0
+                for j := -width; j &lt; width; j++ </span>{
+                        <span class="cov0" title="0">if i+j &lt; 0 || i+j &gt;= n </span>{
+                                <span class="cov0" title="0">continue</span>
+                        }
+                        <span class="cov0" title="0">act := pat[i]
+                        if act &lt; pc.Thr </span>{
+                                <span class="cov0" title="0">act = 0
+</span>                        }
+                        <span class="cov0" title="0">sum += act
+                        ns++</span>
+                }
+                <span class="cov0" title="0">if ns &gt; 0 </span>{
+                        <span class="cov0" title="0">sum /= float32(ns)
+</span>                }
+                <span class="cov0" title="0">if sum &gt; mx </span>{
+                        <span class="cov0" title="0">mx = sum
+                        mxi = i
+</span>                }
+        }
+        <span class="cov0" title="0">trg := pc.Min + incr*float32(mxi)
+        return trg</span>
 }
 
 // DecodeNPeaks decodes N values from a pattern of activation
