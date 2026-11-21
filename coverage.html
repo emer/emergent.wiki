@@ -2233,7 +2233,7 @@ func (gui *GUI) LockGUI() func() {
                 <span class="cov0" title="0">return func() </span>{<span class="cov0" title="0"></span>}
         }
         <span class="cov0" title="0">return gui.Body.AsyncUnlock</span>
- }
+}
 
 // NewGUIBody returns a new GUI, with an initialized Body by calling [gui.MakeBody].
 func NewGUIBody(b tree.Node, sim any, fsroot fs.FS, appname, title, about string) *GUI {
@@ -2314,21 +2314,21 @@ func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits, appname string)
 </span>
         <span class="cov0" title="0">ctx := htmlcore.NewContext()
 </span>
-        <span class="cov0" title="0">ctx.GetURL = func(rawURL string) (*http.Response, error) </span>{
+        <span class="cov0" title="0">ctx.SetGetURL(func(rawURL string) (*http.Response, error) </span>{
                 <span class="cov0" title="0">return htmlcore.GetURLFromFS(readmefs, rawURL)
-</span>        }
+</span>        })
 
         <span class="cov0" title="0">ctx.AddWikilinkHandler(gui.readmeWikilink("sim"))
 </span>
-        <span class="cov0" title="0">ctx.OpenURL = gui.readmeOpenURL
+        <span class="cov0" title="0">ctx.SetOpenURL(gui.readmeOpenURL)
 </span>
         <span class="cov0" title="0">eds := []*textcore.Editor{}
 </span>
-        <span class="cov0" title="0">ctx.ElementHandlers["sim-question"] = func(ctx *htmlcore.Context) bool </span>{
-                <span class="cov0" title="0">ed := textcore.NewEditor(ctx.BlockParent)
+        <span class="cov0" title="0">ctx.AddElementHandler("sim-question", func(ctx *htmlcore.Context) bool </span>{
+                <span class="cov0" title="0">ed := textcore.NewEditor(ctx.BlockParent())
                 ed.Lines.Settings.LineNumbers = false
                 eds = append(eds, ed)
-                id := htmlcore.GetAttr(ctx.Node, "id")
+                id := htmlcore.GetAttr(ctx.Node(), "id")
                 ed.SetName(id)
 </span>
                 <span class="cov0" title="0">ed.Styler(func(s *styles.Style) </span>{
@@ -2355,7 +2355,7 @@ func (gui *GUI) addReadme(readmefs embed.FS, split *core.Splits, appname string)
 </span>                })
 
                 <span class="cov0" title="0">return true</span>
-        }
+        })
 
         <span class="cov0" title="0">core.NewButton(gui.Readme).SetText("Copy answers").OnClick(func(e events.Event) </span>{
                 <span class="cov0" title="0">clipboard := gui.Readme.Clipboard()
