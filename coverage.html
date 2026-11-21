@@ -167,7 +167,7 @@
 				
 				<option value="file55">github.com/emer/emergent/v2/looper/stack.go (50.0%)</option>
 				
-				<option value="file56">github.com/emer/emergent/v2/looper/stacks.go (30.9%)</option>
+				<option value="file56">github.com/emer/emergent/v2/looper/stacks.go (40.8%)</option>
 				
 				<option value="file57">github.com/emer/emergent/v2/mvmemergent/gen_github_com_emer_emergent_v2_egui.go (100.0%)</option>
 				
@@ -2503,6 +2503,9 @@ import (
 // AddLooperCtrl adds toolbar control for looper.Stacks with Init, Run, Step controls,
 // with selector for which stack is being controlled.
 // A prefix can optionally be provided if multiple loops are used.
+// The controls show the step level and count of the loops, so if the
+// loops are configured again (in place, keeping the same pointer), call
+// Update on the Toolbar to show their new settings.
 func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...string) {
         <span class="cov0" title="0">gui.addLooper(loops)
         pfx := ""
@@ -2546,7 +2549,12 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
                         w.Mutex = true
                         w.SetEnums(modes...)
                         w.SelectValue(curMode)
-                        w.FinalStyler(func(s *styles.Style) </span>{
+                        w.Updater(func() </span>{
+                                <span class="cov0" title="0">if _, ok := loops.Stacks[curMode]; ok </span>{
+                                        <span class="cov0" title="0">w.SelectValue(curMode)
+</span>                                }
+                        })
+                        <span class="cov0" title="0">w.FinalStyler(func(s *styles.Style) </span>{
                                 <span class="cov0" title="0">s.Grow.Set(0, 0)
 </span>                        })
                         <span class="cov0" title="0">w.OnChange(func(e events.Event) </span>{
@@ -2631,7 +2639,13 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
                 <span class="cov0" title="0">stepChoose = w
                 updateSteps()
                 w.SetCurrentValue(curStep.String())
-                w.OnChange(func(e events.Event) </span>{
+                w.Updater(func() </span>{ // the loops may have been configured again
+                        <span class="cov0" title="0">if st := loops.Stacks[curMode]; st != nil </span>{
+                                <span class="cov0" title="0">curStep = st.StepLevel
+                                updateSteps()
+</span>                        }
+                })
+                <span class="cov0" title="0">w.OnChange(func(e events.Event) </span>{
                         <span class="cov0" title="0">st := loops.Stacks[curMode]
                         if w.CurrentItem.Value == nil </span>{
                                 <span class="cov0" title="0">return
@@ -2652,7 +2666,14 @@ func (gui *GUI) AddLooperCtrl(p *tree.Plan, loops *looper.Stacks, prefix ...stri
                 <span class="cov0" title="0">stepNSpin = w
                 w.SetStep(1).SetMin(1).SetValue(1)
                 w.SetTooltip("number of iterations per step")
-                w.OnChange(func(e events.Event) </span>{
+                w.Updater(func() </span>{
+                        <span class="cov0" title="0">if st := loops.Stacks[curMode]; st != nil </span>{
+                                <span class="cov0" title="0">if lp := st.Loops[st.StepLevel]; lp != nil </span>{
+                                        <span class="cov0" title="0">w.SetValue(float32(lp.StepCount))
+</span>                                }
+                        }
+                })
+                <span class="cov0" title="0">w.OnChange(func(e events.Event) </span>{
                         <span class="cov0" title="0">st := loops.Stacks[curMode]
                         if st != nil </span>{
                                 <span class="cov0" title="0">st.StepCount = int(w.Value)
@@ -7568,6 +7589,28 @@ func NewStacks() *Stacks {
         return ls
 </span>}
 
+// RecycleStacks returns stacks to configure, recycling the given existing
+// stacks if not nil: it resets them in place to a new state, keeping the
+// same pointer, because the GUI looper controls and other closures (e.g.,
+// for stats) keep a pointer to them. It also returns a copy of the
+// previous stacks (nil if there were none), to pass to
+// [Stacks.CopyStepSettings] after configuring the new ones, to keep the
+// step settings of the GUI. If ls is nil, it returns [NewStacks].
+// This is for configuring the loops of a sim again, e.g., with a new config:
+//
+//        ls, prev := looper.RecycleStacks(ss.Loops)
+//        ss.Loops = ls
+//        ... configure ls ...
+//        ls.CopyStepSettings(prev)
+func RecycleStacks(ls *Stacks) (cur, prev *Stacks) {
+        <span class="cov8" title="1">if ls == nil </span>{
+                <span class="cov8" title="1">return NewStacks(), nil
+</span>        }
+        <span class="cov8" title="1">pls := *ls
+        *ls = *NewStacks()
+        return ls, &amp;pls</span>
+}
+
 // newInit initializes the state of the stacks, to be called on a newly created object.
 func (ls *Stacks) newInit() {
         <span class="cov8" title="1">ls.Stacks = map[enums.Enum]*Stack{}
@@ -7642,6 +7685,33 @@ func (ls *Stacks) AddStack(mode, stepLevel enums.Enum) *Stack {
         ls.Stacks[mode] = st
         return st
 </span>}
+
+// CopyStepSettings copies the step settings (as set in the GUI looper
+// controls) from the given stacks: the step level and count of each
+// stack of the same mode, and the step counts of its loops, for the
+// levels that are present in both. It is for keeping these settings
+// when the stacks are configured again, e.g., when a sim is configured
+// again with a new config: call it after configuring the new stacks.
+func (ls *Stacks) CopyStepSettings(from *Stacks) {
+        <span class="cov8" title="1">if from == nil </span>{
+                <span class="cov0" title="0">return
+</span>        }
+        <span class="cov8" title="1">for mode, st := range ls.Stacks </span>{
+                <span class="cov8" title="1">fst, ok := from.Stacks[mode]
+                if !ok </span>{
+                        <span class="cov0" title="0">continue</span>
+                }
+                <span class="cov8" title="1">for level, lp := range st.Loops </span>{
+                        <span class="cov8" title="1">if flp, ok := fst.Loops[level]; ok </span>{
+                                <span class="cov8" title="1">lp.StepCount = flp.StepCount
+</span>                        }
+                }
+                <span class="cov8" title="1">if _, ok := st.Loops[fst.StepLevel]; ok </span>{
+                        <span class="cov8" title="1">st.StepLevel = fst.StepLevel
+                        st.StepCount = fst.StepCount
+</span>                }
+        }
+}
 
 // Loop returns the Loop associated with given mode and loop level.
 func (ls *Stacks) Loop(mode, level enums.Enum) *Loop {
