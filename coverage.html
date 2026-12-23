@@ -2026,7 +2026,7 @@ const ToolGhostingN ToolGhosting = 3
 
 var _ToolGhostingValueMap = map[string]ToolGhosting{`ActiveStopped`: 0, `ActiveRunning`: 1, `ActiveAlways`: 2}
 
-var _ToolGhostingDescMap = map[ToolGhosting]string{0: ``, 1: ``, 2: ``}
+var _ToolGhostingDocMap = map[ToolGhosting]string{0: ``, 1: ``, 2: ``}
 
 var _ToolGhostingMap = map[ToolGhosting]string{0: `ActiveStopped`, 1: `ActiveRunning`, 2: `ActiveAlways`}
 
@@ -2045,8 +2045,8 @@ func (i ToolGhosting) Int64() int64 { <span class="cov0" title="0">return int64(
 // SetInt64 sets the ToolGhosting value from an int64.
 func (i *ToolGhosting) SetInt64(in int64) { <span class="cov0" title="0">*i = ToolGhosting(in) }</span>
 
-// Desc returns the description of the ToolGhosting value.
-func (i ToolGhosting) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _ToolGhostingDescMap) }</span>
+// Doc returns the description of the ToolGhosting value.
+func (i ToolGhosting) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _ToolGhostingDocMap) }</span>
 
 // ToolGhostingValues returns all possible values for the type ToolGhosting.
 func ToolGhostingValues() []ToolGhosting { <span class="cov0" title="0">return _ToolGhostingValues }</span>
@@ -5274,7 +5274,7 @@ const CondElsN CondEls = 5
 
 var _CondElsValueMap = map[string]CondEls{`CRule`: 0, `And`: 1, `Or`: 2, `Not`: 3, `SubCond`: 4}
 
-var _CondElsDescMap = map[CondEls]string{0: `CRule means Rule is name of a rule to evaluate truth value`, 1: ``, 2: ``, 3: ``, 4: `SubCond is a sub-condition expression`}
+var _CondElsDocMap = map[CondEls]string{0: `CRule means Rule is name of a rule to evaluate truth value`, 1: ``, 2: ``, 3: ``, 4: `SubCond is a sub-condition expression`}
 
 var _CondElsMap = map[CondEls]string{0: `CRule`, 1: `And`, 2: `Or`, 3: `Not`, 4: `SubCond`}
 
@@ -5293,8 +5293,8 @@ func (i CondEls) Int64() int64 { <span class="cov0" title="0">return int64(i) }<
 // SetInt64 sets the CondEls value from an int64.
 func (i *CondEls) SetInt64(in int64) { <span class="cov0" title="0">*i = CondEls(in) }</span>
 
-// Desc returns the description of the CondEls value.
-func (i CondEls) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _CondElsDescMap) }</span>
+// Doc returns the description of the CondEls value.
+func (i CondEls) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _CondElsDocMap) }</span>
 
 // CondElsValues returns all possible values for the type CondEls.
 func CondElsValues() []CondEls { <span class="cov0" title="0">return _CondElsValues }</span>
@@ -5315,7 +5315,7 @@ const ElementsN Elements = 2
 
 var _ElementsValueMap = map[string]Elements{`RuleEl`: 0, `TokenEl`: 1}
 
-var _ElementsDescMap = map[Elements]string{0: `RuleEl means Value is name of a rule`, 1: `TokenEl means Value is a token to emit`}
+var _ElementsDocMap = map[Elements]string{0: `RuleEl means Value is name of a rule`, 1: `TokenEl means Value is a token to emit`}
 
 var _ElementsMap = map[Elements]string{0: `RuleEl`, 1: `TokenEl`}
 
@@ -5334,8 +5334,8 @@ func (i Elements) Int64() int64 { <span class="cov0" title="0">return int64(i) }
 // SetInt64 sets the Elements value from an int64.
 func (i *Elements) SetInt64(in int64) { <span class="cov0" title="0">*i = Elements(in) }</span>
 
-// Desc returns the description of the Elements value.
-func (i Elements) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _ElementsDescMap) }</span>
+// Doc returns the description of the Elements value.
+func (i Elements) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _ElementsDocMap) }</span>
 
 // ElementsValues returns all possible values for the type Elements.
 func ElementsValues() []Elements { <span class="cov0" title="0">return _ElementsValues }</span>
@@ -5356,7 +5356,7 @@ const RuleTypesN RuleTypes = 5
 
 var _RuleTypesValueMap = map[string]RuleTypes{`UniformItems`: 0, `ProbItems`: 1, `CondItems`: 2, `SequentialItems`: 3, `PermutedItems`: 4}
 
-var _RuleTypesDescMap = map[RuleTypes]string{0: `UniformItems is the default mutually exclusive items chosen at uniform random`, 1: `ProbItems has specific probabilities for each item`, 2: `CondItems has conditionals for each item, indicated by ?`, 3: `SequentialItems progresses through items in sequential order, indicated by |`, 4: `PermutedItems progresses through items in permuted order, indicated by $`}
+var _RuleTypesDocMap = map[RuleTypes]string{0: `UniformItems is the default mutually exclusive items chosen at uniform random`, 1: `ProbItems has specific probabilities for each item`, 2: `CondItems has conditionals for each item, indicated by ?`, 3: `SequentialItems progresses through items in sequential order, indicated by |`, 4: `PermutedItems progresses through items in permuted order, indicated by $`}
 
 var _RuleTypesMap = map[RuleTypes]string{0: `UniformItems`, 1: `ProbItems`, 2: `CondItems`, 3: `SequentialItems`, 4: `PermutedItems`}
 
@@ -5375,8 +5375,8 @@ func (i RuleTypes) Int64() int64 { <span class="cov0" title="0">return int64(i) 
 // SetInt64 sets the RuleTypes value from an int64.
 func (i *RuleTypes) SetInt64(in int64) { <span class="cov0" title="0">*i = RuleTypes(in) }</span>
 
-// Desc returns the description of the RuleTypes value.
-func (i RuleTypes) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _RuleTypesDescMap) }</span>
+// Doc returns the description of the RuleTypes value.
+func (i RuleTypes) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _RuleTypesDocMap) }</span>
 
 // RuleTypesValues returns all possible values for the type RuleTypes.
 func RuleTypesValues() []RuleTypes { <span class="cov0" title="0">return _RuleTypesValues }</span>
@@ -5714,7 +5714,7 @@ func (rls *Rules) ReadRules(r io.Reader) []error {
                         <span class="cov8" title="1">sz := len(rstack)
                         if sz &gt; 0 </span>{
                                 <span class="cov8" title="1">cr, ci := rls.ParseAddItem(rstack, sp)
-                                ci.SubRule = &amp;Rule{Name: cr.Name + "SubRule", Desc: desc, Type: typ, RepeatP: rptp}
+                                ci.SubRule = &amp;Rule{Name: cr.Name + "SubRule", Doc: desc, Type: typ, RepeatP: rptp}
                                 rstack = append(rstack, ci.SubRule)
                                 ncond := nsp - 1
                                 if typ == CondItems </span>{
@@ -5722,7 +5722,7 @@ func (rls *Rules) ReadRules(r io.Reader) []error {
 </span>                                }
                                 <span class="cov8" title="1">ci.Cond = rls.ParseConds(sp[:ncond])</span>
                         } else {
-                                <span class="cov8" title="1">nr := &amp;Rule{Name: rnm, Desc: desc, Type: typ, RepeatP: rptp}
+                                <span class="cov8" title="1">nr := &amp;Rule{Name: rnm, Doc: desc, Type: typ, RepeatP: rptp}
                                 rstack = append(rstack, nr)
                                 rls.Add(nr)
 </span>                        }
@@ -5925,7 +5925,7 @@ type Rule struct { //git:add
         Name string
 
         // description / notes on rule
-        Desc string
+        Doc string
 
         // type of rule -- how to choose the items
         Type RuleTypes
@@ -6072,8 +6072,8 @@ func (rl *Rule) String() string {
                 return str</span>
         } else {
                 <span class="cov0" title="0">str := "\n\n"
-                if rl.Desc != "" </span>{
-                        <span class="cov0" title="0">str += "// " + rl.Desc + "\n"
+                if rl.Doc != "" </span>{
+                        <span class="cov0" title="0">str += "// " + rl.Doc + "\n"
 </span>                }
                 <span class="cov0" title="0">str += rl.Name
                 switch rl.Type </span>{
@@ -6144,7 +6144,7 @@ type Rules struct { //git:add
         Name string
 
         // description of this rule collection
-        Desc string
+        Doc string
 
         // if true, will print out a trace during generation
         Trace bool
@@ -6195,8 +6195,8 @@ func (rls *Rules) Gen() []string {
 // String generates string representation of all rules
 func (rls *Rules) String() string {
         <span class="cov0" title="0">str := "Rules: " + rls.Name
-        if rls.Desc != "" </span>{
-                <span class="cov0" title="0">str += ": " + rls.Desc
+        if rls.Doc != "" </span>{
+                <span class="cov0" title="0">str += ": " + rls.Doc
 </span>        }
         <span class="cov0" title="0">str += "\n"
         for _, rl := range rls.Map </span>{
@@ -6305,7 +6305,7 @@ const ModesN Modes = 7
 
 var _ModesValueMap = map[string]Modes{`NoEvalMode`: 0, `AllModes`: 1, `Train`: 2, `Test`: 3, `Validate`: 4, `Analyze`: 5, `Debug`: 6}
 
-var _ModesDescMap = map[Modes]string{0: ``, 1: `AllModes indicates that the log should occur over all modes present in other items.`, 2: `Train is when the network is learning`, 3: `Test is when testing, typically without learning`, 4: `Validate is typically for a special held-out testing set`, 5: `Analyze is when analyzing the representations and behavior of the network`, 6: `Debug is for recording info particularly useful for debugging`}
+var _ModesDocMap = map[Modes]string{0: ``, 1: `AllModes indicates that the log should occur over all modes present in other items.`, 2: `Train is when the network is learning`, 3: `Test is when testing, typically without learning`, 4: `Validate is typically for a special held-out testing set`, 5: `Analyze is when analyzing the representations and behavior of the network`, 6: `Debug is for recording info particularly useful for debugging`}
 
 var _ModesMap = map[Modes]string{0: `NoEvalMode`, 1: `AllModes`, 2: `Train`, 3: `Test`, 4: `Validate`, 5: `Analyze`, 6: `Debug`}
 
@@ -6322,8 +6322,8 @@ func (i Modes) Int64() int64 { <span class="cov0" title="0">return int64(i) }</s
 // SetInt64 sets the Modes value from an int64.
 func (i *Modes) SetInt64(in int64) { <span class="cov0" title="0">*i = Modes(in) }</span>
 
-// Desc returns the description of the Modes value.
-func (i Modes) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _ModesDescMap) }</span>
+// Doc returns the description of the Modes value.
+func (i Modes) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _ModesDocMap) }</span>
 
 // ModesValues returns all possible values for the type Modes.
 func ModesValues() []Modes { <span class="cov0" title="0">return _ModesValues }</span>
@@ -6344,7 +6344,7 @@ const TimesN Times = 20
 
 var _TimesValueMap = map[string]Times{`NoTime`: 0, `AllTimes`: 1, `Cycle`: 2, `FastSpike`: 3, `GammaCycle`: 4, `Phase`: 5, `BetaCycle`: 6, `AlphaCycle`: 7, `ThetaCycle`: 8, `Event`: 9, `Trial`: 10, `Tick`: 11, `Sequence`: 12, `Epoch`: 13, `Block`: 14, `Condition`: 15, `Run`: 16, `Expt`: 17, `Scene`: 18, `Episode`: 19}
 
-var _TimesDescMap = map[Times]string{0: `NoTime represents a non-initialized value, or a null result`, 1: `AllTimes indicates that the log should occur over all times present in other items.`, 2: `Cycle is the finest time scale -- typically 1 msec -- a single activation update.`, 3: `FastSpike is typically 10 cycles = 10 msec (100hz) = the fastest spiking time generally observed in the brain. This can be useful for visualizing updates at a granularity in between Cycle and GammaCycle.`, 4: `GammaCycle is typically 25 cycles = 25 msec (40hz)`, 5: `Phase is typically a Minus or Plus phase, where plus phase is bursting / outcome that drives positive learning relative to prediction in minus phase. It can also be used for other time scales involving multiple Cycles.`, 6: `BetaCycle is typically 50 cycles = 50 msec (20 hz) = one beta-frequency cycle. Gating in the basal ganglia and associated updating in prefrontal cortex occurs at this frequency.`, 7: `AlphaCycle is typically 100 cycles = 100 msec (10 hz) = one alpha-frequency cycle.`, 8: `ThetaCycle is typically 200 cycles = 200 msec (5 hz) = two alpha-frequency cycles. This is the modal duration of a saccade, the update frequency of medial temporal lobe episodic memory, and the minimal predictive learning cycle (perceive an Alpha 1, predict on 2).`, 9: `Event is the smallest unit of naturalistic experience that coheres unto itself (e.g., something that could be described in a sentence). Typically this is on the time scale of a few seconds: e.g., reaching for something, catching a ball.`, 10: `Trial is one unit of behavior in an experiment -- it is typically environmentally defined instead of endogenously defined in terms of basic brain rhythms. In the minimal case it could be one ThetaCycle, but could be multiple, and could encompass multiple Events (e.g., one event is fixation, next is stimulus, last is response)`, 11: `Tick is one step in a sequence -- often it is useful to have Trial count up throughout the entire Epoch but also include a Tick to count trials within a Sequence`, 12: `Sequence is a sequential group of Trials (not always needed).`, 13: `Epoch is used in two different contexts. In machine learning, it represents a collection of Trials, Sequences or Events that constitute a &amp;#34;representative sample&amp;#34; of the environment. In the simplest case, it is the entire collection of Trials used for training. In electrophysiology, it is a timing window used for organizing the analysis of electrode data.`, 14: `Block is a collection of Trials, Sequences or Events, often used in experiments when conditions are varied across blocks.`, 15: `Condition is a collection of Blocks that share the same set of parameters. This is intermediate between Block and Run levels. Aggregation of stats at this level is based on the last 5 rows by default.`, 16: `Run is a complete run of a model / subject, from training to testing, etc. Often multiple runs are done in an Expt to obtain statistics over initial random weights etc. Aggregation of stats at this level is based on the last 5 rows by default.`, 17: `Expt is an entire experiment -- multiple Runs through a given protocol / set of parameters.`, 18: `Scene is a sequence of events that constitutes the next larger-scale coherent unit of naturalistic experience corresponding e.g., to a scene in a movie. Typically consists of events that all take place in one location over e.g., a minute or so. This could be a paragraph or a page or so in a book.`, 19: `Episode is a sequence of scenes that constitutes the next larger-scale unit of naturalistic experience e.g., going to the grocery store or eating at a restaurant, attending a wedding or other &amp;#34;event&amp;#34;. This could be a chapter in a book.`}
+var _TimesDocMap = map[Times]string{0: `NoTime represents a non-initialized value, or a null result`, 1: `AllTimes indicates that the log should occur over all times present in other items.`, 2: `Cycle is the finest time scale -- typically 1 msec -- a single activation update.`, 3: `FastSpike is typically 10 cycles = 10 msec (100hz) = the fastest spiking time generally observed in the brain. This can be useful for visualizing updates at a granularity in between Cycle and GammaCycle.`, 4: `GammaCycle is typically 25 cycles = 25 msec (40hz)`, 5: `Phase is typically a Minus or Plus phase, where plus phase is bursting / outcome that drives positive learning relative to prediction in minus phase. It can also be used for other time scales involving multiple Cycles.`, 6: `BetaCycle is typically 50 cycles = 50 msec (20 hz) = one beta-frequency cycle. Gating in the basal ganglia and associated updating in prefrontal cortex occurs at this frequency.`, 7: `AlphaCycle is typically 100 cycles = 100 msec (10 hz) = one alpha-frequency cycle.`, 8: `ThetaCycle is typically 200 cycles = 200 msec (5 hz) = two alpha-frequency cycles. This is the modal duration of a saccade, the update frequency of medial temporal lobe episodic memory, and the minimal predictive learning cycle (perceive an Alpha 1, predict on 2).`, 9: `Event is the smallest unit of naturalistic experience that coheres unto itself (e.g., something that could be described in a sentence). Typically this is on the time scale of a few seconds: e.g., reaching for something, catching a ball.`, 10: `Trial is one unit of behavior in an experiment -- it is typically environmentally defined instead of endogenously defined in terms of basic brain rhythms. In the minimal case it could be one ThetaCycle, but could be multiple, and could encompass multiple Events (e.g., one event is fixation, next is stimulus, last is response)`, 11: `Tick is one step in a sequence -- often it is useful to have Trial count up throughout the entire Epoch but also include a Tick to count trials within a Sequence`, 12: `Sequence is a sequential group of Trials (not always needed).`, 13: `Epoch is used in two different contexts. In machine learning, it represents a collection of Trials, Sequences or Events that constitute a &amp;#34;representative sample&amp;#34; of the environment. In the simplest case, it is the entire collection of Trials used for training. In electrophysiology, it is a timing window used for organizing the analysis of electrode data.`, 14: `Block is a collection of Trials, Sequences or Events, often used in experiments when conditions are varied across blocks.`, 15: `Condition is a collection of Blocks that share the same set of parameters. This is intermediate between Block and Run levels. Aggregation of stats at this level is based on the last 5 rows by default.`, 16: `Run is a complete run of a model / subject, from training to testing, etc. Often multiple runs are done in an Expt to obtain statistics over initial random weights etc. Aggregation of stats at this level is based on the last 5 rows by default.`, 17: `Expt is an entire experiment -- multiple Runs through a given protocol / set of parameters.`, 18: `Scene is a sequence of events that constitutes the next larger-scale coherent unit of naturalistic experience corresponding e.g., to a scene in a movie. Typically consists of events that all take place in one location over e.g., a minute or so. This could be a paragraph or a page or so in a book.`, 19: `Episode is a sequence of scenes that constitutes the next larger-scale unit of naturalistic experience e.g., going to the grocery store or eating at a restaurant, attending a wedding or other &amp;#34;event&amp;#34;. This could be a chapter in a book.`}
 
 var _TimesMap = map[Times]string{0: `NoTime`, 1: `AllTimes`, 2: `Cycle`, 3: `FastSpike`, 4: `GammaCycle`, 5: `Phase`, 6: `BetaCycle`, 7: `AlphaCycle`, 8: `ThetaCycle`, 9: `Event`, 10: `Trial`, 11: `Tick`, 12: `Sequence`, 13: `Epoch`, 14: `Block`, 15: `Condition`, 16: `Run`, 17: `Expt`, 18: `Scene`, 19: `Episode`}
 
@@ -6361,8 +6361,8 @@ func (i Times) Int64() int64 { <span class="cov0" title="0">return int64(i) }</s
 // SetInt64 sets the Times value from an int64.
 func (i *Times) SetInt64(in int64) { <span class="cov0" title="0">*i = Times(in) }</span>
 
-// Desc returns the description of the Times value.
-func (i Times) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _TimesDescMap) }</span>
+// Doc returns the description of the Times value.
+func (i Times) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _TimesDocMap) }</span>
 
 // TimesValues returns all possible values for the type Times.
 func TimesValues() []Times { <span class="cov0" title="0">return _TimesValues }</span>
@@ -7011,7 +7011,7 @@ const ModesN Modes = 2
 
 var _ModesValueMap = map[string]Modes{`Train`: 0, `Test`: 1}
 
-var _ModesDescMap = map[Modes]string{0: ``, 1: ``}
+var _ModesDocMap = map[Modes]string{0: ``, 1: ``}
 
 var _ModesMap = map[Modes]string{0: `Train`, 1: `Test`}
 
@@ -7028,8 +7028,8 @@ func (i Modes) Int64() int64 { <span class="cov0" title="0">return int64(i) }</s
 // SetInt64 sets the Modes value from an int64.
 func (i *Modes) SetInt64(in int64) { <span class="cov0" title="0">*i = Modes(in) }</span>
 
-// Desc returns the description of the Modes value.
-func (i Modes) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _ModesDescMap) }</span>
+// Doc returns the description of the Modes value.
+func (i Modes) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _ModesDocMap) }</span>
 
 // ModesValues returns all possible values for the type Modes.
 func ModesValues() []Modes { <span class="cov0" title="0">return _ModesValues }</span>
@@ -7054,7 +7054,7 @@ const LevelsN Levels = 4
 
 var _LevelsValueMap = map[string]Levels{`Cycle`: 0, `Trial`: 1, `Epoch`: 2, `Run`: 3}
 
-var _LevelsDescMap = map[Levels]string{0: ``, 1: ``, 2: ``, 3: ``}
+var _LevelsDocMap = map[Levels]string{0: ``, 1: ``, 2: ``, 3: ``}
 
 var _LevelsMap = map[Levels]string{0: `Cycle`, 1: `Trial`, 2: `Epoch`, 3: `Run`}
 
@@ -7071,8 +7071,8 @@ func (i Levels) Int64() int64 { <span class="cov0" title="0">return int64(i) }</
 // SetInt64 sets the Levels value from an int64.
 func (i *Levels) SetInt64(in int64) { <span class="cov0" title="0">*i = Levels(in) }</span>
 
-// Desc returns the description of the Levels value.
-func (i Levels) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _LevelsDescMap) }</span>
+// Doc returns the description of the Levels value.
+func (i Levels) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _LevelsDocMap) }</span>
 
 // LevelsValues returns all possible values for the type Levels.
 func LevelsValues() []Levels { <span class="cov0" title="0">return _LevelsValues }</span>
@@ -12100,7 +12100,7 @@ const TweakTypesN TweakTypes = 2
 
 var _TweakTypesValueMap = map[string]TweakTypes{`Increment`: 0, `Log`: 1}
 
-var _TweakTypesDescMap = map[TweakTypes]string{0: `Increment increments around current value, e.g., if .5, generates .4 and .6`, 1: `Log uses the quasi-log scheme: 1, 2, 5, 10 etc, which only applies if value is one of those numbers.`}
+var _TweakTypesDocMap = map[TweakTypes]string{0: `Increment increments around current value, e.g., if .5, generates .4 and .6`, 1: `Log uses the quasi-log scheme: 1, 2, 5, 10 etc, which only applies if value is one of those numbers.`}
 
 var _TweakTypesMap = map[TweakTypes]string{0: `Increment`, 1: `Log`}
 
@@ -12119,8 +12119,8 @@ func (i TweakTypes) Int64() int64 { <span class="cov0" title="0">return int64(i)
 // SetInt64 sets the TweakTypes value from an int64.
 func (i *TweakTypes) SetInt64(in int64) { <span class="cov0" title="0">*i = TweakTypes(in) }</span>
 
-// Desc returns the description of the TweakTypes value.
-func (i TweakTypes) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _TweakTypesDescMap) }</span>
+// Doc returns the description of the TweakTypes value.
+func (i TweakTypes) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _TweakTypesDocMap) }</span>
 
 // TweakTypesValues returns all possible values for the type TweakTypes.
 func TweakTypesValues() []TweakTypes { <span class="cov0" title="0">return _TweakTypesValues }</span>
@@ -16491,7 +16491,7 @@ const RelationsN Relations = 7
 
 var _RelationsValueMap = map[string]Relations{`NoRel`: 0, `RightOf`: 1, `LeftOf`: 2, `Behind`: 3, `FrontOf`: 4, `Above`: 5, `Below`: 6}
 
-var _RelationsDescMap = map[Relations]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``}
+var _RelationsDocMap = map[Relations]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``, 5: ``, 6: ``}
 
 var _RelationsMap = map[Relations]string{0: `NoRel`, 1: `RightOf`, 2: `LeftOf`, 3: `Behind`, 4: `FrontOf`, 5: `Above`, 6: `Below`}
 
@@ -16510,8 +16510,8 @@ func (i Relations) Int64() int64 { <span class="cov0" title="0">return int64(i) 
 // SetInt64 sets the Relations value from an int64.
 func (i *Relations) SetInt64(in int64) { <span class="cov0" title="0">*i = Relations(in) }</span>
 
-// Desc returns the description of the Relations value.
-func (i Relations) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _RelationsDescMap) }</span>
+// Doc returns the description of the Relations value.
+func (i Relations) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _RelationsDocMap) }</span>
 
 // RelationsValues returns all possible values for the type Relations.
 func RelationsValues() []Relations { <span class="cov0" title="0">return _RelationsValues }</span>
@@ -16534,7 +16534,7 @@ const XAlignsN XAligns = 3
 
 var _XAlignsValueMap = map[string]XAligns{`Left`: 0, `Middle`: 1, `Right`: 2}
 
-var _XAlignsDescMap = map[XAligns]string{0: ``, 1: ``, 2: ``}
+var _XAlignsDocMap = map[XAligns]string{0: ``, 1: ``, 2: ``}
 
 var _XAlignsMap = map[XAligns]string{0: `Left`, 1: `Middle`, 2: `Right`}
 
@@ -16553,8 +16553,8 @@ func (i XAligns) Int64() int64 { <span class="cov0" title="0">return int64(i) }<
 // SetInt64 sets the XAligns value from an int64.
 func (i *XAligns) SetInt64(in int64) { <span class="cov0" title="0">*i = XAligns(in) }</span>
 
-// Desc returns the description of the XAligns value.
-func (i XAligns) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _XAlignsDescMap) }</span>
+// Doc returns the description of the XAligns value.
+func (i XAligns) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _XAlignsDocMap) }</span>
 
 // XAlignsValues returns all possible values for the type XAligns.
 func XAlignsValues() []XAligns { <span class="cov0" title="0">return _XAlignsValues }</span>
@@ -16575,7 +16575,7 @@ const YAlignsN YAligns = 3
 
 var _YAlignsValueMap = map[string]YAligns{`Front`: 0, `Center`: 1, `Back`: 2}
 
-var _YAlignsDescMap = map[YAligns]string{0: ``, 1: ``, 2: ``}
+var _YAlignsDocMap = map[YAligns]string{0: ``, 1: ``, 2: ``}
 
 var _YAlignsMap = map[YAligns]string{0: `Front`, 1: `Center`, 2: `Back`}
 
@@ -16594,8 +16594,8 @@ func (i YAligns) Int64() int64 { <span class="cov0" title="0">return int64(i) }<
 // SetInt64 sets the YAligns value from an int64.
 func (i *YAligns) SetInt64(in int64) { <span class="cov0" title="0">*i = YAligns(in) }</span>
 
-// Desc returns the description of the YAligns value.
-func (i YAligns) Desc() string { <span class="cov0" title="0">return enums.Desc(i, _YAlignsDescMap) }</span>
+// Doc returns the description of the YAligns value.
+func (i YAligns) Doc() string { <span class="cov0" title="0">return enums.Doc(i, _YAlignsDocMap) }</span>
 
 // YAlignsValues returns all possible values for the type YAligns.
 func YAlignsValues() []YAligns { <span class="cov0" title="0">return _YAlignsValues }</span>
